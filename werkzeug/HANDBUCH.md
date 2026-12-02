@@ -360,6 +360,8 @@ Alles steht an **einer** Stelle: `quelle/gruenwissen.html`, Skript `<script id="
 - **BLS 4.0 für 36 Fertigprodukte** (`q: 'B'`, `bq`, alte USDA-Nummer `qu`; Ballaststoffe bleiben USDA), Werte `vorrat_belege/bls_fertigprodukte.json`, Skript `vorrat_belege/tools/bls_fertig.py`, Bericht `BLS_ABGLEICH.md` Abschnitt 3. **Dinkelmehl getrennt:** `dinkelmehl` = Type 630 (BLS C234000), neu `dinkelvk` = Dinkel-Vollkorn (USDA). Katalog jetzt 158.
 - Radio-Hinweis in „Region“ nennt jetzt die SR-Frequenzseiten statt Wikipedia.
 
+**Nachtrag 02.12.2026 (live):** Rezept R-23 `rotkohlnudeln` „Rotkohl-Nudel-Auflauf mit Frischkäse-Soße“ nach neun Bildschirmfotos (mix-dich-gluecklich.de; Titel der Vorlage nicht sichtbar, Arbeitstitel; Schritte 1, 2, 8 der Vorlage und Thermomix-Variante fehlen auf den Fotos, Kirschmarmelade-Schritt als ❓). Fünf Reiter wie R-22; „Was drin steckt“ als Nährwert-Überschlag aus BLS 4.0 (keine Angaben in der Vorlage). Zeichnungen `werkzeug/z_rotkohlnudeln.js`, Generator `werkzeug/gen/rezepte/gen_rotkohlnudeln.py`. Rezepte untereinander lassen sich nicht verlinken (kein Link-Typ) – als Text „(R-20)“ genannt.
+
 **Wartet auf Toms Freigabe:** kompakte Ampel-Übersicht (Zusammenfassung „x fehlt · y knapp · z gut“, am Handy zwei Kacheln nebeneinander, neue Kacheln „Nährstoffe“ und „Haltbarkeit“). Stand im Zweig `vorschau-ampel` (auf main aufgebaut) und im Vorschau-Artefakt; live mit `git merge --ff-only vorschau-ampel` (vorher ggf. auf main neu aufsetzen), einbauen, Test, Artefakt.
 
 **Offen wie bisher:** Warn-App-Aussage des Landes (saarland.de blockt), weitere Notfalltreffpunkte, Störungsnummern weiterer Netzbetreiber, Test am echten iPhone/iPad/Android, Druck aus der installierten App am Gerät (nur im Browser-Test geprüft).
