@@ -375,6 +375,8 @@ Alles steht an **einer** Stelle: `quelle/gruenwissen.html`, Skript `<script id="
 
 **Zum Einstieg im neuen Chat genügt:** „Quellwissen: Lies die Übergabe im HANDBUCH (Stand 03.12.2026, mittags) und …“ – dann den Wunsch nennen (z. B. „trag die Marken beim älteren Nehls-Gespräch nach“ oder ein neues Transkript hochladen).
 
+**Kurzfassung im Skill:** Auf Toms Wunsch steht eine Kurz-Übergabe zusätzlich am Ende des Skills `quellwissen` (Abschnitt „Kurz-Übergabe“). Bei jeder neuen Übergabe beide ändern: hier ausführlich, im Skill per Vorschlag die Kurzfassung ersetzen.
+
 **Live** (main, Artefakt https://claude.ai/artifact/4S4cX2HVguLaU8dmgRpXC4, Pages geprüft). Plan: Tom ist seit 03.12.2026 wieder auf **Pro** – alles selbst erledigen, ein Thema je Sitzung, Helfer nur für große, abgeschlossene Pakete.
 
 **1. Neues Video: A-01 Nehls `grenzwerte`** – „Vorsicht, Lithium und Vitamin D: Die Grenzwerte schaden“ (54 Min., Transkript von Tom, nicht im Repo).
