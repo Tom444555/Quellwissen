@@ -371,21 +371,36 @@ Alles steht an **einer** Stelle: `quelle/gruenwissen.html`, Skript `<script id="
 - Erledigt am 12.11. spät: Regenauer-Reiter „Kernideen“ (jetzt 11 Leitgedanken) und „Seine Sicht“ um die drei REALTALK-Gespräche ergänzt (`werkzeug/gen/regenauer/ergaenzen_kernideen.py`, nur aus den vorhandenen Auswertungen, keine neue Recherche).
 - Noch offen aus früheren Übergaben: Skill `quellwissen` um A-11, A-12 und Nehls als Sammelstelle ergänzen (propose_skills); Veröffentlichungsdaten der REALTALK-Videos; sonst wie „Übergabe 12.11.2026 (Vormittag 2)“.
 
-## Übergabe für einen neuen Chat (Stand 03.12.2026)
+## Übergabe für einen neuen Chat (Stand 03.12.2026, mittags)
 
-**Live seit 03.12.2026** (main, Artefakt, Pages geprüft):
-- **A-01 Nehls, neues Video `grenzwerte`** – „Vorsicht, Lithium und Vitamin D: Die Grenzwerte schaden“ (54 Min., Transkript von Tom). Vier Reiter im **neuen Aufbau** (siehe „Folgen-Modul“): 5 Themenkarten, 18 Abschnitte, 28 Zeitachsen-Einträge, 4 Verzeichnisse, 8 Diagramme (davon ein Kurs-Diagramm NATO-Quote), 41 Abgleich-Punkte (13 deckt sich · 18 teils · 5 Unterschied · 5 offen), Prüfstand mit 7 + 3 Zeilen, zwei Skizzen. Eintrag in „Was ist neu“.
-- **Der neue Aufbau ist ab jetzt Standard für jedes neue Video** (Toms Freigabe „Bau es mal so ein“). Vorlage `werkzeug/vorlagen/auftrag_folge.md` hat dazu oben einen Abschnitt; Skill-Regel 18 angepasst (Vorschlag an Tom gesendet).
-- Recherche: Enquete, Geld und offene Gesundheitspunkte von einem Helfer (Notizen `werkzeug/gen/nehls/grenzwerte_fakten_helfer.json`, jede Quelle mit „geöffnet ja/nein“); von mir nachgeprüft über PubMed: Rabenberg 2018, Kessing 2017, Colchero 2016/2017, Jolliffe 2022, Nehls 2016; per Abruf: Correctiv (Drosten 2014), WHO-Übersicht, EFSA 2012; per Suche: hib 392/2022 und 402/2026, Steuerschätzung Oktober 2025, Lauterbach-Beitrag.
-- **Offen ❓ (steht auch im Eintrag unter „Offen geblieben“):** Name des Gesprächspartners und Datum; Lithium-Zufuhr in Deutschland; Anfragen und Antworten der EU-Kommission zu Lithium; Schreiben der Hirnliga; Statistik 5 %/50 % Omega-3-Präparate; Herleitung 183,7 Mrd. Euro und 27 Cent; Steuereinnahmen des Bundes allein (BMF-Seite ließ sich nicht abrufen); Einstufung von Lithium im WHO-Bericht 1996 nur an der Übersichtsseite geprüft; STIKO-Datum für Schwangere; Abstimmung zum AfD-Antrag 19/20118; Wortlaut des Lauterbach-Beitrags.
+**Zum Einstieg im neuen Chat genügt:** „Quellwissen: Lies die Übergabe im HANDBUCH (Stand 03.12.2026, mittags) und …“ – dann den Wunsch nennen (z. B. „trag die Marken beim älteren Nehls-Gespräch nach“ oder ein neues Transkript hochladen).
+
+**Live** (main, Artefakt https://claude.ai/artifact/4S4cX2HVguLaU8dmgRpXC4, Pages geprüft). Plan: Tom ist seit 03.12.2026 wieder auf **Pro** – alles selbst erledigen, ein Thema je Sitzung, Helfer nur für große, abgeschlossene Pakete.
+
+**1. Neues Video: A-01 Nehls `grenzwerte`** – „Vorsicht, Lithium und Vitamin D: Die Grenzwerte schaden“ (54 Min., Transkript von Tom, nicht im Repo).
+- Vier Reiter im neuen Aufbau: 5 Themenkarten, 18 Abschnitte (Diagramm im Abschnitt), 28 Zeitachsen-Einträge, 4 Verzeichnisse, 8 Diagramme (eines davon Kurs-Diagramm NATO-Quote), 41 Abgleich-Punkte (13 deckt sich · 18 teils · 5 Unterschied · 5 offen), Prüfstand 7 + 3 Zeilen, zwei Skizzen, Eintrag in „Was ist neu“.
+- Generator `werkzeug/gen/nehls/gen_grenzwerte.py` (ein Lauf baut alles neu, wiederholbar), Skizzen `werkzeug/gen/nehls/z_grenzwerte.js`, Helfer-Notizen `werkzeug/gen/nehls/grenzwerte_fakten_helfer.json`.
+- Recherche: Enquete, Geld und offene Gesundheitspunkte von einem Helfer (jede Quelle mit „geöffnet ja/nein“). Selbst nachgeprüft – über PubMed: Rabenberg 2018, Kessing 2017, Colchero 2016/2017, Jolliffe 2022, Nehls 2016; per Abruf: Correctiv (Drosten 2014), WHO-Übersicht, EFSA 2012; per Suche: hib 392/2022 und 402/2026, Steuerschätzung Oktober 2025, Lauterbach-Beitrag.
+- **Offen ❓ (steht auch im Eintrag unter „Offen geblieben“):** Name des Gesprächspartners und Datum; Lithium-Zufuhr in Deutschland; Anfragen und Antworten der EU-Kommission zu Lithium; Schreiben der Hirnliga; Statistik 5 %/50 % Omega-3-Präparate; Herleitung 183,7 Mrd. Euro und 27 Cent; Steuereinnahmen des Bundes allein (bundesfinanzministerium.de ließ sich nicht abrufen); Lithium im WHO-Bericht 1996 nur an der Übersichtsseite geprüft; STIKO-Datum für Schwangere; Abstimmung zum AfD-Antrag 19/20118; Wortlaut des Lauterbach-Beitrags.
 - **Weggelassen (Regel):** Bemerkung über das Privatleben eines Politikers [0:11], unbelegte Bemerkung über Einkünfte eines Wissenschaftlers [0:07], Herstellername [0:39].
-- Nur im Browser-Test geprüft (420 px und 1100 px, hell/dunkel stichprobenhaft), nicht am echten Gerät.
 
-**Wartet weiter auf Toms Freigabe:** kompakte Ampel-Übersicht im Planer (Zweig `vorschau-ampel`, vor dem Zusammenführen auf main neu aufsetzen – main ist seit 03.12. weiter).
+**2. Neuer Aufbau ist Standard** (Toms Freigabe „Bau es mal so ein“) – Beschreibung im Abschnitt „Folgen-Modul“, Punkt „Neuer Aufbau – Standard“; Vorlage `werkzeug/vorlagen/auftrag_folge.md` hat oben einen Abschnitt dazu; Skill-Regel 18 ist angepasst.
 
-**Nachtrag 03.12.2026 mittags (live):** Auf Toms Wunsch alle 29 älteren Folgen auf den neuen Aufbau umgestellt (Skript `umbau_neuer_aufbau.py`, nur Darstellung; siehe „Folgen-Modul“). Geprüft per Durchlauf aller 30 Folgen × 4 Reiter bei 420 px (kein Querlauf, alle Diagramm-Tafeln zeichnen, keine leeren Klappen, keine JS-Fehler).
+**3. Alle 29 älteren Folgen umgestellt** (Toms Wunsch „alle anderen im Stil nachbessern“) – mit `python3 werkzeug/vorlagen/umbau_neuer_aufbau.py [autor [kürzel]]`: nur Darstellung, kein Satz geändert. Betroffen: A-01 `realtalk25`, A-04 (2), A-08 (9), A-09 (3), A-10 (1), A-11 (5), A-12 (8). Eintrag in „Was ist neu“.
+- **Fehlt dort noch:** die Marke je Abgleich-Punkt (deckt sich · teils · Unterschied · offen) – rund 650 Punkte, nie automatisch vergeben. Solange gibt es bei diesen Folgen im Überblick kein „Abgleich auf einen Blick“ und auf den Themenkarten keine Zähler.
+- **Nicht umgestellt:** A-03 Krall `video` (nur ein Reiter) und die älteren Zusammenfassungen in den Reitern „Videos“ (A-01, A-04) – dafür braucht es die Transkripte noch einmal.
 
-**Mögliche nächste Schritte (erst nach Toms Wunsch):** Stand je Abgleich-Punkt für die älteren Folgen vergeben (rund 650 Punkte, je Sammelstelle eine Sitzung; am besten je Folge 20–30 Punkte lesen, Stand setzen, 6–8 als `top` für den Überblick, dann `bilanz` im Überblick ergänzen und `st` je Themenkarte zählen); „⚡ In Kürze“ auf vier Zeilen kürzen; Diagramme in die Abschnitte hängen (`dazu`); A-03 Krall und die Reiter „Videos“ neu auswerten (Transkripte nötig); offene Punkte oben nachrecherchieren.
+**Prüfen nach jeder Änderung am Folgen-Modul:** `bash werkzeug/alles.sh` (OK), dann `werkzeug/vorlagen/folgen_durchlauf.js` (alle Folgen bei 420 px; Aufruf steht im Dateikopf; muss „Probleme 0 … JS-Fehler 0“ melden). Bisher nur im Browser-Test geprüft, nicht am echten iPhone/iPad/Android.
+
+**Nächste Schritte – erst nach Toms Wunsch, je Punkt eine eigene Sitzung:**
+1. **Marken nachtragen**, zuerst A-01 `realtalk25` (34 Punkte): je Punkt Aussage und Daten lesen, `st` setzen (im Zweifel „teils“ oder „offen“, kein Urteil, wer Recht hat), 6–8 Punkte mit `top`, dann im Überblick `bilanz` (`zeige` 6–8) ergänzen und `st` je Themenkarte zählen. Danach Sammelstelle für Sammelstelle (A-04, A-09, A-10, A-11, A-12, A-08).
+2. Bei den älteren Folgen „⚡ In Kürze“ auf vier Zeilen kürzen und passende Diagramme in die Abschnitte hängen (`dazu`).
+3. A-03 Krall und die Reiter „Videos“ neu auswerten (Transkripte nötig).
+4. Offene Punkte des Nehls-Videos nachrecherchieren (Liste oben).
+
+**Wartet weiter auf Toms Freigabe:** kompakte Ampel-Übersicht im Planer (Zweig `vorschau-ampel`; vor dem Zusammenführen auf main neu aufsetzen – main ist seit 03.12. zwei Schritte weiter). Das Vorschau-Artefakt zeigt noch den Stand vom Vormittag des 03.12.
+
+**Nicht möglich in der Sitzung vom 03.12.:** Projekt-Dokument „Selbstversorgung/ Pflanzenkunde“ aktualisieren (Werkzeug fehlte).
 
 ## Übergabe 27.11.2026 (früh)
 
