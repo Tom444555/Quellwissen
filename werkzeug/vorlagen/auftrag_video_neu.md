@@ -41,7 +41,7 @@ Aufbau je Reiter genau wie im HANDBUCH („Neuer Aufbau – Standard“) und im 
 - Themenbaum-Wurzel höchstens rund 22 Zeichen; in Baum-Knoten keine `{{…}}`-Links. In Zeichnungen kein „µ“.
 
 ## Zwei Zeichnungen `z_<K>.js`
-Wie in auftrag_folge.md beschrieben (Funktionsnamen `<K>_<name>`, Seed-Basis wird dir genannt): eine Skizze zum Kerngedanken des Gastes („Darstellung laut Hüther, schematisch“) und eine zu belegten Daten oder Abläufen. Mit `node -e` und Ersatz-Helfern testen.
+Wie in auftrag_folge.md beschrieben (Funktionsnamen `<K>_<name>`, Seed-Basis wird dir genannt): eine Skizze zum Kerngedanken des Gastes („Darstellung laut Hüther, schematisch“) und eine zu belegten Daten oder Abläufen. Mit `node -e` und Ersatz-Helfern testen. Achtung: `R(x)` rundet eine Zahl (kein Zufall!), Zufallszahlen liefert `rnd()` (0 bis 1); `R()` ohne Wert ergibt in der App NaN und die Teile verschwinden.
 
 ## Testen
 Kopiere die Quelle in deinen Ordner (`cp quelle/gruenwissen.html <ordner>/test.html`). Fehlt dort der Autor `huether`, lege ihn NUR in der Kopie als Minimal-Eintrag an (id `huether`, Reiter `person`, `folgen`, `web`, `quellen` mit einem `quellen`-Baustein). Dann aus dem Repo-Hauptordner: `QW_Q=<ordner>/test.html python3 <ordner>/gen_<K>.py` – zweimal (wiederholbar). Prüfe: Daten-JSON lädt; jede `teile`-Zeile hat einen Abschnitt mit gleicher Zeitspanne; alle `th` kommen in den Themen vor; `kurs`-Punkte aufsteigend; illu-Ids = Funktionsnamen; kein `{{…}}` im Baum.
