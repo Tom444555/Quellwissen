@@ -24,6 +24,13 @@ LUX12 = D("10.1017/S0007114511007161"); LUX13 = D("10.1007/s00394-012-0421-6")
 HOLLIS = D("10.1542/peds.2015-1669"); BORSCHE = D("10.3390/nu13103596"); MEMON = D("10.1192/bjp.2020.128")
 HIBBELN = D("10.1016/s0165-0327%2801%2900374-3"); STARK = D("10.1016/j.plipres.2016.05.001"); HEANEY = D("10.1093/ajcn/77.1.204")
 L = lambda t, u: "[%s](%s)" % (t, u)
+# Nachrecherche 03.12.2026 (offene Punkte)
+AEB_SCHW = "https://www.aerzteblatt.de/n127150"; RKI38 = "https://edoc.rki.de/bitstream/handle/176904/8746.2/EB-38-STIKO-Schwangere-und-Stillende-NEU.pdf"
+WHO96_TOC = "https://search.mnlink.org/Record/d94e865e-7695-439c-ad10-998811d4eef7/TOC"
+ESUT = "https://esut.de/en/2026/07/meldungen/72572/entwurf-haushalt-2027-5554-milliarden-euro-ausgaben/"
+TSP = "https://www.tagesspiegel.de/politik/rente-rustung-rekordschulden-funf-zahlen-um-klingbeils-haushalt-zu-verstehen-15810399.html"
+BREG_ST = "https://www.bundesregierung.de/breg-de/aktuelles/ergebnisse-steuerschaetzung-2390700"
+BT20709 = "https://dserver.bundestag.de/btd/19/207/1920709.pdf"; BT20118 = "https://dserver.bundestag.de/btd/19/201/1920118.pdf"
 
 # ---------- Abgleich-Punkte (g deckt sich · t teils · u Unterschied · o offen) ----------
 P = [
@@ -141,14 +148,14 @@ P += [
       s="Der Bericht erschien am 30.07.2021: 469 Fälle, 74 % vollständig geimpft, ähnliche Ct-Werte (22,8 und 21,5). Von 5 Krankenhausfällen waren 4 geimpft; Intensivfälle nennt der Bericht nicht, Todesfälle gab es keine. Die Maskenempfehlung kam am 27.07.2021. Die Autoren schreiben, die Daten erlaubten keinen Schluss auf die Wirksamkeit der Impfung, weil in dem Bezirk 69 % geimpft waren.",
       q=L("CDC, Wochenbericht MMWR", MMWR) + " · " + L("CDC, Erklärung vom 30.07.2021", CDC_ST)),
  dict(th="Enquete", f="0:10", st="t", a="Die STIKO war gegen die Impfung von Kindern und Schwangeren; Spahn trieb sie politisch voran.",
-      s="Für 12- bis 17-Jährige ohne Vorerkrankung gab es bis zum 16.08.2021 keine allgemeine Empfehlung der STIKO. Die Gesundheitsminister von Bund und Ländern beschlossen am 02.08.2021 Impfangebote für alle ab 12 Jahren, mit ärztlicher Aufklärung; die STIKO folgte am 16.08.2021 auf Grundlage neuer Daten. Für Schwangere empfahl sie die Impfung im September 2021 ❓ (Datum nicht am Original geprüft).",
-      q=L("Bundesregierung, August 2021", BREG12)),
+      s="Für 12- bis 17-Jährige ohne Vorerkrankung gab es bis zum 16.08.2021 keine allgemeine Empfehlung der STIKO. Die Gesundheitsminister von Bund und Ländern beschlossen am 02.08.2021 Impfangebote für alle ab 12 Jahren, mit ärztlicher Aufklärung; die STIKO folgte am 16.08.2021 auf Grundlage neuer Daten. Für Schwangere ab dem zweiten Schwangerschaftsdrittel und für Stillende sprach sie die Empfehlung am 10.09.2021 aus; veröffentlicht wurde sie am 17.09.2021 (Epidemiologisches Bulletin 38/2021). Bis dahin galt sie nur für Schwangere mit Vorerkrankungen oder erhöhtem Risiko, nach ärztlicher Beratung.",
+      q=L("Bundesregierung, August 2021", BREG12) + " · " + L("Ärzteblatt, 10.09.2021", AEB_SCHW) + " · " + L("RKI, Epidemiologisches Bulletin 38/2021", RKI38)),
  dict(th="Lithium", f="0:25", st="o", a="Die Deutschen nehmen im Schnitt nur ein Dreißigstel Milligramm Lithium am Tag auf.",
       s="❓ Bundesweite Daten zur Lithium-Zufuhr in Deutschland wurden nicht gefunden. Die Verbraucherzentrale spricht von sehr geringen Mengen aus Wasser und Nahrung. Eine niederländische Messung an Nierentransplantierten fand im Tagesurin im Median rund 0,02 mg [eigene Umrechnung aus 3,03 Mikromol] – eine ähnliche Größenordnung, aber keine Zahl für Deutschland.",
       q=L("Verbraucherzentrale NRW", VZNRW) + " · " + L("Post u. a. 2023, über PubMed", POST)),
  dict(th="Lithium", f="0:26", st="t", a="Die WHO führt Lithium nicht bei den möglicherweise essenziellen, sondern bei den „hochtoxischen“ Spurenelementen.",
-      s="Der WHO-Bericht von 1996 teilt 19 Spurenelemente in drei Gruppen: lebensnotwendig, wahrscheinlich lebensnotwendig und „möglicherweise giftig“ – wobei Stoffe der dritten Gruppe in kleinen Mengen auch lebensnotwendige Aufgaben haben können. Dass Lithium in der dritten Gruppe steht, zeigt die Übersichtsseite der WHO nicht ❓ (am Bericht selbst nicht geprüft).",
-      q=L("WHO, Übersicht zum Bericht von 1996", WHO96)),
+      s="Der WHO-Bericht von 1996 teilt 19 Spurenelemente in drei Gruppen: lebensnotwendig, wahrscheinlich lebensnotwendig und „möglicherweise giftig“ – wobei Stoffe der dritten Gruppe in kleinen Mengen auch lebensnotwendige Aufgaben haben können. Das Inhaltsverzeichnis führt Lithium als eigenes Kapitel hinter Fluorid, Blei, Cadmium, Quecksilber, Arsen und Aluminium und vor Zinn – also bei den acht Elementen der dritten Gruppe [eigene Zuordnung nach dem Inhaltsverzeichnis: 6 + 5 + 8 = 19]. Das Wort „hochtoxisch“ steht in der Beschreibung der WHO nicht; der Wortlaut des Lithium-Kapitels ❓ wurde nicht eingesehen.",
+      q=L("WHO, Übersicht zum Bericht von 1996", WHO96) + " · " + L("Inhaltsverzeichnis des Berichts (Bibliothekskatalog)", WHO96_TOC)),
  dict(th="Lithium", f="0:28", st="o", a="Die Hirnliga warnt ältere Menschen in Briefen vor Lithium und bittet zugleich um Spenden.",
       s="❓ Ein solches Schreiben oder eine Stellungnahme der Hirnliga zu Lithium wurde bei der Suche nicht gefunden."),
  dict(th="Lithium", f="0:23", st="o", a="Die EU-Kommission antwortete auf die Anfragen: Die EFSA müsse erst bewerten; nötig seien Anträge und Studien.",
@@ -166,11 +173,11 @@ P += [
  dict(th="Geld", f="0:32", st="o", a="Rund 27 Cent mehr je Softdrink würden diese Mehrwertsteuer ersetzen.",
       s="❓ Die Rechnung wird im Gespräch nicht hergeleitet und ist hier nicht nachgerechnet; dafür fehlt die verkaufte Menge."),
  dict(th="Geld", f="0:33", st="t", top=1, a="Die NATO hat 5 % der Wirtschaftsleistung für die Rüstung durchgesetzt; für Deutschland sind das 2030 rund 183,7 Mrd. Euro im Jahr.",
-      s="Beschlossen wurden am 25.06.2025 in Den Haag 5 % bis 2035: mindestens 3,5 % für die Kernverteidigung und bis zu 1,5 % für verteidigungsnahe Ausgaben wie Infrastruktur. Die Bundesregierung plante im Juni 2025 für 2029 mit 152,8 Mrd. Euro (3,5 %). Die Zahl 183,7 Mrd. Euro für 2030 wurde in den Quellen nicht gefunden ❓.",
-      q=L("NATO, Erklärung von Den Haag", NATO_HAAG) + " · " + L("ZDFheute, 23.06.2025", ZDF)),
+      s="Beschlossen wurden am 25.06.2025 in Den Haag 5 % bis 2035: mindestens 3,5 % für die Kernverteidigung und bis zu 1,5 % für verteidigungsnahe Ausgaben wie Infrastruktur. Die Bundesregierung plante im Juni 2025 für 2029 mit 152,8 Mrd. Euro (3,5 %). Die Zahl 183,7 Mrd. Euro steht im Finanzplan der Bundesregierung bis 2030 als Verteidigungsetat für das Jahr 2030 (Berichte vom Juli 2026). Sie gehört zum Ziel von 3,5 % für die Kernverteidigung, das Deutschland schon 2029 erreichen will – nicht zu den vollen 5 %.",
+      q=L("NATO, Erklärung von Den Haag", NATO_HAAG) + " · " + L("ZDFheute, 23.06.2025", ZDF) + " · " + L("ESUT, Juli 2026: Finanzplan bis 2030", ESUT) + " · " + L("Tagesspiegel: Fünf Zahlen zum Haushalt", TSP)),
  dict(th="Geld", f="0:34", st="t", a="Das sind 47 bis 48 Cent von jedem Steuer-Euro.",
-      s="Gemessen an allen Steuereinnahmen von Bund, Ländern und Gemeinden (2025: rund 991 Mrd. Euro; Schätzung für 2030: rund 1.155 Mrd. Euro) wären 183,7 Mrd. Euro etwa 16 bis 19 Cent je Euro [eigene Rechnung]. In die Nähe von 47 Cent käme man nur mit den Steuern des Bundes allein ❓ – dieser Wert wurde nicht abgerufen.",
-      q=L("BMF, Steuerschätzung Oktober 2025", BMF_ST)),
+      s="Gemessen an allen Steuereinnahmen von Bund, Ländern und Gemeinden (2025: rund 991 Mrd. Euro; Schätzung für 2030: rund 1.155 Mrd. Euro) wären 183,7 Mrd. Euro etwa 16 bis 19 Cent je Euro [eigene Rechnung]. Auf die Steuern des Bundes allein bezogen passt die Zahl: Auf den Bund entfielen 2025 rund 390 Mrd. Euro; 183,7 Mrd. Euro sind davon rund 47 % [eigene Rechnung]. Dabei stehen Ausgaben des Jahres 2030 neben Einnahmen des Jahres 2025; die Steuern des Bundes für 2030 ❓ wurden nicht abgerufen.",
+      q=L("BMF, Steuerschätzung Oktober 2025", BMF_ST) + " · " + L("Bundesregierung zur Steuerschätzung, Oktober 2025", BREG_ST)),
  dict(th="Geld", f="0:34", st="g", a="[Gesprächspartner] Derzeit gibt Deutschland rund 2 % der Wirtschaftsleistung für Verteidigung aus.",
       s="Passt: Die NATO nennt für 2024 geschätzt 2,0 % (2014: 1,16 %; 2023: 1,61 %). Die Planung der Bundesregierung für 2025 lag bei 2,4 %.",
       q=L("NATO, Verteidigungsausgaben 2014–2025", NATO_PDF) + " · " + L("ZDFheute, 23.06.2025", ZDF)),
@@ -183,8 +190,8 @@ P += [
       s="Einen solchen Beitrag gab es: Lauterbach schrieb zu einer US-Studie über Vitamin D und Corona-Tests, Vitamin-D-Mangel sei auch bei anderen Infektionen ein Risikofaktor und schwäche die Abwehr. Wortlaut und genaues Datum sind hier nicht am Original geprüft ❓.",
       q=L("Altmetric, Beiträge zur Studie", ALTM) + " · " + L("heidelberg24", HD24)),
  dict(th="Vitamin D", f="0:51", st="t", a="Die AfD beantragte im Juni 2020 im Bundestag, Vitamin D breit zu messen und die Versorgung zu bezuschussen; alle anderen lehnten ab.",
-      s="Den Antrag gab es (Drucksache 19/20118, Juni 2020): Abwehrkräfte mit Vitamin D stärken, über die Folgen eines Mangels aufklären, die Versorgung verbessern. Breite Messungen und ein Zuschuss stehen in der Kurzmeldung des Bundestags nicht; das Abstimmungsergebnis wurde nicht geprüft ❓.",
-      q=L("Bundestag, hib 645/2020", HIB_VD)),
+      s="Den Antrag gab es (Drucksache 19/20118, Juni 2020): Abwehrkräfte mit Vitamin D stärken, über die Folgen eines Mangels aufklären, die Versorgung verbessern. Breite Messungen und ein Zuschuss stehen in der Kurzmeldung des Bundestags nicht; Der Gesundheitsausschuss empfahl am 01.07.2020 die Ablehnung – mit den Stimmen von CDU/CSU, SPD, FDP, Linken und Grünen gegen die AfD. Die Abstimmung im Plenum ❓ wurde nicht nachgelesen.",
+      q=L("Bundestag, hib 645/2020", HIB_VD) + " · " + L("Antrag, Drucksache 19/20118", BT20118) + " · " + L("Beschlussempfehlung, Drucksache 19/20709", BT20709)),
  dict(th="Vitamin D", f="0:51", st="u", a="Dass Vitamin D vor Ansteckung und schwerem Verlauf schützt, wurde „komplett ignoriert“.",
       s="Untersucht wurde es: Eine britische Studie mit Zufallszuteilung und 6.200 Teilnehmenden (CORONAVIT, 2022) bot Vitamin-D-Test und Präparat an und fand dadurch weder weniger Atemwegsinfekte noch weniger Covid-19. Zuvor hatten Beobachtungsstudien Zusammenhänge zwischen niedrigen Werten und schweren Verläufen gezeigt.",
       q=L("Jolliffe u. a. 2022, über PubMed", JOLL)),
@@ -289,7 +296,7 @@ steck = tab(["🗂 Steckbrief", ""],
     ["Kanal", "Dr. Michael Nehls (YouTube) – " + L("Video ansehen", URL)],
     ["Gesprächspartner", "❓ im Transkript nicht genannt. Hinweise aus dem Gespräch: Arzt mit eigenen Patienten, lebt in der Schweiz, hat ein Buch über Omega-3 und eine Masterarbeit zu Vitamin D geschrieben, verschickt einen Newsletter."],
     ["Länge", "54 Min."],
-    ["Datum", "2026 ❓ – im Transkript steht kein Datum (abgerufen am 03.12.2026); aufgenommen nach dem 15.12.2025, dem Tag der Befragung von Jens Spahn"],
+    ["Datum", "2026 ❓ – im Transkript steht kein Datum (abgerufen am 03.12.2026); aufgenommen nach dem 15.12.2025, dem Tag der Befragung von Jens Spahn; die genannten 183,7 Mrd. Euro stehen im Finanzplan bis 2030, über den im Juli 2026 berichtet wurde"],
     ["Grundlage", "automatisch erzeugte Untertitel; Hörfehler sind berichtigt (z. B. „Litium“, „Enket“, „Hirnliger“)"],
     ["Weggelassen", "eine Bemerkung über das Privatleben eines Politikers [0:11], eine unbelegte Bemerkung über die Einkünfte eines Wissenschaftlers [0:07] und der Name eines Herstellers [0:39]"])
 
@@ -615,7 +622,7 @@ geld = {"typ": "groessen", "titel": "💶 Milliarden im Vergleich", "einheit": "
      {"n": "dieselbe Steuer laut Bundesregierung (Mai 2026)", "w": 3.5, "wt": "3,5", "art": "b", "u": "1,5 für Obst, 2,0 für Gemüse und Kartoffeln"},
      {"n": "Wehretat 2025", "w": 62.4, "wt": "62,4", "art": "b"},
      {"n": "Verteidigung 2029 nach Planung (3,5 %)", "w": 152.8, "wt": "152,8", "art": "b"},
-     {"n": "Verteidigung 2030 laut Nehls", "w": 183.7, "wt": "183,7", "art": "a", "u": "❓ Herleitung nicht gefunden"}],
+     {"n": "Verteidigung 2030 laut Nehls", "w": 183.7, "wt": "183,7", "art": "a", "u": "Verteidigungsetat 2030 im Finanzplan der Bundesregierung"}],
     "quelle": L("Bundestag, hib 402/2026", HIB26) + " · " + L("ZDFheute, 23.06.2025, nach Planung des BMF", ZDF),
     "hinweis": "Nehls’ Vergleich „vier Tage Verteidigung = ein Jahr Gemüse-Mehrwertsteuer“ geht mit seinen Zahlen rechnerisch auf [Ergänzung]."}
 nato = {"typ": "kurs", "id": K + "-nato", "titel": "📈 Verteidigungsausgaben Deutschlands (% der Wirtschaftsleistung)",
@@ -655,14 +662,16 @@ ps_stand = dict(abs_("⚖️ Stand der Belege", [
     "Offen bleiben: die Lithium-Zufuhr in Deutschland, das Schreiben der Hirnliga, die Antworten der EU-Kommission, die Statistik zu Omega-3-Präparaten, die 27 Cent je Softdrink und der Briefwechsel mit Karl Lauterbach.",
     "Ein Urteil, wer Recht hat, steht hier nicht. Die Bewertung bleibt bei dir."]), **PS)
 offen = abs_("❓ Offen geblieben", [
-    "Name des Gesprächspartners und Datum der Aufnahme: stehen nicht im Transkript.",
+    "Name des Gesprächspartners: steht nicht im Transkript und wurde am 03.12.2026 auch bei der Suche nicht gefunden.",
+    "Datum der Aufnahme: nicht genannt; nicht vor 2026, denn die genannten 183,7 Mrd. Euro stehen im Finanzplan bis 2030, über den im Juli 2026 berichtet wurde.",
     "Lithium-Zufuhr in Deutschland („ein Dreißigstel Milligramm“): keine bundesweiten Daten gefunden.",
-    "Anfragen an die EU-Kommission und deren Antworten: nicht gefunden.",
+    "Anfragen an die EU-Kommission und deren Antworten: auch bei der Nachsuche am 03.12.2026 nicht gefunden.",
     "Schreiben der Hirnliga an ältere Menschen: nicht gefunden.",
     "Statistik „5 % gegen 50 %“ bei Omega-3-Präparaten: nicht gefunden.",
-    "183,7 Mrd. Euro für 2030 und 27 Cent je Softdrink: Herleitung nicht gefunden.",
-    "Steuereinnahmen des Bundes allein (für die 47 Cent je Steuer-Euro): nicht abgerufen.",
-    "Einstufung von Lithium im WHO-Bericht von 1996: nur an der Übersichtsseite geprüft.",
+    "27 Cent je Softdrink: Herleitung nicht gefunden.",
+    "Steuereinnahmen des Bundes für 2030: nicht abgerufen (für 2025 belegt).",
+    "Wortlaut des Lithium-Kapitels im WHO-Bericht von 1996: nicht eingesehen (Einordnung nach dem Inhaltsverzeichnis).",
+    "Abstimmung im Plenum über den AfD-Antrag 19/20118: nicht nachgelesen (Empfehlung des Ausschusses belegt).",
     "Aufrufzahlen der Sitzungen, Briefwechsel mit Karl Lauterbach, Medscape-Beitrag eines Diabetologen: nicht geprüft."])
 def _links(*objs):
     aus, seh = [], set()
