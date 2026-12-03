@@ -63,7 +63,7 @@ window.QWFolge=(function(){
     const L=b.liste.slice(), kopf=L.length&&!/^(💬|📌|🔗|📚|❓)/u.test(L[0])?L.shift():'';
     return `<details class="ab-akk" data-von="${m[1]}" data-th="${esc(b.th||'')}" style="--thc:${c}">
       <summary><span class="ab-zeit">${m[1]}${m[2]?'–'+m[2]:''}</span><span class="ab-t">${esc(t)}</span>${th&&th.name[b.th]?`<span class="ab-th">${esc(th.name[b.th])}</span>`:''}<span class="ab-pf" aria-hidden="true"></span></summary>
-      <div class="ab-k">${kopf?`<p class="ab-lead">${inl(kopf)} <span class="ab-sprung">[${m[1]}]</span></p>`:''}${L.length?`<ul>${L.map(li).join('')}</ul>`:''}${b.dazu&&api.block?`<div class="ab-dazu">${b.dazu.map(x=>api.block(x,pid,rid)).join('')}</div>`:''}</div>
+      <div class="ab-k">${kopf?`<p class="ab-lead">${inl(kopf)} <span class="ab-sprung">[${m[1]}]</span></p>`:''}${L.length?`<ul>${L.map(li).join('')}</ul>`:''}${b.dazu&&api.block?`<div class="ab-dazu">${spaet(b.dazu.map(x=>api.block(x,pid,rid)).join(''))}</div>`:''}</div>
     </details>`; };
 
   /* ---- Zeitachse ---- */
@@ -129,8 +129,8 @@ window.QWFolge=(function(){
         <summary><span class="ue-fi" aria-hidden="true">${esc(f.i||'•')}</span><span class="ue-ft"><b>${esc(f.n)}</b><span class="ue-fz">${mins[i]} Min. · ${Math.round(mins[i]/ges*100)} % · ab ${esc(f.von)}</span></span><i class="ue-pf" aria-hidden="true"></i>
           ${f.satz?`<span class="ue-fs">${inl(f.satz)}</span>`:''}
           ${chips||f.folgt?`<span class="ue-chips">${chips}${f.folgt?`<span class="ue-cl">${esc(f.folgt)}</span>`:''}</span>`:''}</summary>
-        <div class="ue-fk"><ul class="ue-kern">${(f.kern||[]).map(x=>`<li>${inl(x)}</li>`).join('')}</ul>
-          <div class="ue-links"><span class="ue-zeit">[${esc(f.von)}–${esc(f.bis)}]</span><a class="fo-weg0 ue-l" href="#${esc(pid)}-${esc(k)}ab">Gespräch ›</a><a class="fo-weg0 ue-l" href="#${esc(pid)}-${esc(k)}abgleich">Abgleich ›</a></div></div>
+        <div class="ue-fk">${f.kt||b.kerntitel?`<p class="ue-kh">${esc(f.kt||b.kerntitel)}</p>`:''}<ul class="ue-kern">${(f.kern||[]).map(x=>`<li>${inl(x)}</li>`).join('')}</ul>
+          <div class="ue-links"><span class="ue-zeit">${(f.zeiten||[[f.von,f.bis]]).slice(0,5).map(z=>`[${esc(z[0])}–${esc(z[1])}]`).join(' ')}</span><a class="fo-weg0 ue-l" href="#${esc(pid)}-${esc(k)}ab">Gespräch ›</a><a class="fo-weg0 ue-l" href="#${esc(pid)}-${esc(k)}abgleich">Abgleich ›</a></div></div>
       </details>`; }).join('');
     return `<section class="ue-themen">${b.titel?`<h3 class="ue-h">${esc(b.titel)}</h3>`:''}${b.text?`<p class="ue-bt">${inl(b.text)}</p>`:''}
       <div class="ue-band">${band}</div>
@@ -161,25 +161,28 @@ window.QWFolge=(function(){
 
   /* Abgleich-Bilanz: Zählung nach Stand + Punkte (zeige = nur die ersten n mit top, zugeklappt; filter = Schalter, aufgeklappt) */
   api.bilanz=function(b,pid){ const P=b.punkte||[], n={g:0,t:0,u:0,o:0}, k=b.k||''; P.forEach(p=>{ if(n[p.st]!=null) n[p.st]++; });
-    const R=['g','t','u','o'].filter(x=>n[x]);
+    const R=['g','t','u','o'].filter(x=>n[x]), ohne=!R.length;
     const band=R.map(x=>`<i class="ue-${x}" style="flex:${n[x]} 1 0" title="${n[x]} ${ST[x][0]}"></i>`).join('');
     const zaehl=b.filter?`<button type="button" class="ue-fb" data-ue-f="" aria-pressed="true">Alle <b>${P.length}</b></button>`+R.map(x=>`<button type="button" class="ue-fb ue-${x}" data-ue-f="${x}" aria-pressed="false">${ST[x][0]}${x==='o'?' ❓':''} <b>${n[x]}</b></button>`).join(''):R.map(x=>stChip(x,n[x])).join('');
     const Z=b.zeige?P.filter(p=>p.top).slice(0,b.zeige):P;
-    const zeilen=Z.map((p,i)=>`${b.gruppen&&(i===0||Z[i-1].th!==p.th)?`<h4 class="ue-gh">${esc(p.th||'')} <small>${Z.filter(x=>x.th===p.th).length} Punkte</small></h4>`:''}<details class="ue-p" data-st="${esc(p.st)}"${b.zeige||b.zu?'':' open'}><summary><span class="ue-pk">${stChip(p.st)}<span class="ue-pth">${esc(p.th||'')}</span></span><i class="ue-pf" aria-hidden="true"></i><strong>${inl(p.a)}</strong></summary>
+    const zeilen=Z.map((p,i)=>`${b.gruppen&&(i===0||Z[i-1].th!==p.th)?`<h4 class="ue-gh">${esc(p.th||'')} <small>${Z.filter(x=>x.th===p.th).length} Punkte</small></h4>`:''}<details class="ue-p" data-st="${esc(p.st)}"${b.zeige||b.zu?'':' open'}><summary><span class="ue-pk">${p.st?stChip(p.st):''}<span class="ue-pth">${esc(p.th||'')}</span></span><i class="ue-pf" aria-hidden="true"></i><strong>${inl(p.a)}</strong></summary>
       <div class="ue-pb"><p>${inl(p.s)}</p><small>${p.f?'['+esc(p.f)+'] ':''}${p.q?inl(p.q):''}</small></div></details>`).join('');
     return `<section class="ue-bil"${b.filter?' data-ue-bil="1"':''}>${b.titel?`<h3 class="ue-h">${esc(b.titel)}</h3>`:''}${b.text?`<p class="ue-bt">${inl(b.text)}</p>`:''}
-      <div class="ue-bband">${band}</div><div class="ue-filter">${zaehl}</div>
+      ${ohne?'':`<div class="ue-bband">${band}</div><div class="ue-filter">${zaehl}</div>`}
       <div class="ue-pl">${zeilen}</div>${b.mehr?`<a class="fo-weg0 ue-l ue-mehr" href="#${esc(pid)}-${esc(k)}abgleich">${esc(b.mehr)} ›</a>`:''}</section>`; };
 
   /* Diagramm-Reiter: mehrere Bausteine, immer einer sichtbar (tafeln[{n,b}]) – nicht für kurs-Bausteine */
+  /* Kurs-Diagramme brauchen eine sichtbare Breite: in verborgenen Bereichen erst beim Öffnen zeichnen */
+  const spaet=h=>h.replace(/data-kurs="/g,'data-kurs-spaeter="');
+  const wecken=el=>{ el.querySelectorAll('[data-kurs-spaeter]').forEach(f=>{ if(f.closest('[hidden]')||f.closest('details:not([open])')) return; f.setAttribute('data-kurs',f.getAttribute('data-kurs-spaeter')); f.removeAttribute('data-kurs-spaeter'); }); if(window.QWKurs) QWKurs.init(el); };
   api.diagramme=function(b,pid,rid){ const T=b.tafeln||[], bl=x=>api.block?api.block(x,pid,rid):''; if(!T.length) return '';
     return `<section class="ue-dg" data-ue-dg="1">${b.titel?`<h3 class="ue-h">${esc(b.titel)}</h3>`:''}${b.text?`<p class="ue-bt">${inl(b.text)}</p>`:''}
       <div class="ue-tabs" role="tablist">${T.map((t,i)=>`<button type="button" role="tab" class="ue-tab" aria-selected="${i===0}">${esc(t.n)}</button>`).join('')}</div>
-      ${T.map((t,i)=>`<div class="ue-taf" role="tabpanel"${i?' hidden':''}>${bl(t.b)}</div>`).join('')}</section>`; };
+      ${T.map((t,i)=>`<div class="ue-taf" role="tabpanel"${i?' hidden':''}>${i?spaet(bl(t.b)):bl(t.b)}</div>`).join('')}</section>`; };
 
   /* Klapp-Gruppe: Bausteine hinter einer Zeile zum Aufklappen (titel, unter, offen, bloecke[]) */
   api.klapp=function(b,pid,rid){ const bl=x=>api.block?api.block(x,pid,rid):'';
-    return `<details class="ue-klapp"${b.offen?' open':''}><summary><span class="ue-kt"><b>${esc(b.titel||'')}</b>${b.unter?`<small>${esc(b.unter)}</small>`:''}</span><i class="ue-pf" aria-hidden="true"></i></summary><div class="ue-kb">${(b.bloecke||[]).map(bl).join('')}</div></details>`; };
+    return `<details class="ue-klapp"${b.offen?' open':''}><summary><span class="ue-kt"><b>${esc(b.titel||'')}</b>${b.unter?`<small>${esc(b.unter)}</small>`:''}</span><i class="ue-pf" aria-hidden="true"></i></summary><div class="ue-kb">${b.liste?`<ul class="ue-kl">${b.liste.map(li).join('')}</ul>`:''}${b.offen?(b.bloecke||[]).map(bl).join(''):spaet((b.bloecke||[]).map(bl).join(''))}</div></details>`; };
 
   api.panel=function(r,html){
     const n=(html.match(/<details class="ab-akk"/g)||[]).length;
@@ -206,7 +209,8 @@ window.QWFolge=(function(){
       z.querySelectorAll('[data-zf]').forEach(k=>k.addEventListener('click',()=>{ z.querySelectorAll('[data-zf]').forEach(x=>x.setAttribute('aria-pressed',x===k)); const f=k.dataset.zf;
         z.querySelectorAll('.za-e').forEach(e=>{ const erg=e.classList.contains('za-erg'); e.hidden=f==='orig'?erg:f==='erg'?!erg:false; }); z.querySelectorAll('.za-g').forEach(g=>g.hidden=!g.querySelector('.za-e:not([hidden])')); }));
       z.querySelectorAll('[data-zs]').forEach(k=>k.addEventListener('click',()=>{ const d=document.getElementById(k.dataset.zs); if(d&&!d.hidden){ const kp=document.querySelector('.kopf,header'), y=d.getBoundingClientRect().top+scrollY-((kp&&kp.offsetHeight)||60)-64; scrollTo({top:y,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'}); } })); });
-    main.querySelectorAll('[data-ue-dg]').forEach(g=>{ const T=[...g.querySelectorAll('.ue-tab')], P=[...g.querySelectorAll('.ue-taf')]; T.forEach((t,i)=>t.addEventListener('click',()=>{ T.forEach((x,j)=>x.setAttribute('aria-selected',j===i)); P.forEach((x,j)=>x.hidden=j!==i); })); });
+    main.querySelectorAll('[data-ue-dg]').forEach(g=>{ const T=[...g.querySelectorAll('.ue-tab')], P=[...g.querySelectorAll('.ue-taf')]; T.forEach((t,i)=>t.addEventListener('click',()=>{ T.forEach((x,j)=>x.setAttribute('aria-selected',j===i)); P.forEach((x,j)=>x.hidden=j!==i); wecken(P[i]); })); });
+    main.querySelectorAll('details.ue-klapp,details.ab-akk').forEach(d=>d.addEventListener('toggle',()=>{ if(d.open) wecken(d); }));
     main.querySelectorAll('[data-ue-ziel]').forEach(k=>k.addEventListener('click',()=>{ const d=document.getElementById(k.dataset.ueZiel); if(d){ if('open' in d) d.open=true; const kp=document.querySelector('.kopf,header'), y=d.getBoundingClientRect().top+scrollY-((kp&&kp.offsetHeight)||60)-70; scrollTo({top:y,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'}); d.classList.add('ab-blink'); setTimeout(()=>d.classList.remove('ab-blink'),1600); } }));
     main.querySelectorAll('[data-ue-bil]').forEach(s=>s.querySelectorAll('.ue-fb').forEach(k=>k.addEventListener('click',()=>{ const f=k.dataset.ueF; s.querySelectorAll('.ue-fb').forEach(x=>x.setAttribute('aria-pressed',x===k)); s.querySelectorAll('.ue-p').forEach(p=>p.hidden=!!f&&p.dataset.st!==f); })));
   };

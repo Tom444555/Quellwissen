@@ -206,8 +206,10 @@ details[open]>summary>.ue-pf{transform:rotate(225deg);margin-bottom:-4px}
 .ue-pb p{margin:0;font-size:.92rem;line-height:1.45}
 .ue-mehr{display:inline-block;margin-top:10px}
 .ue-dg,.ue-bil,.ue-klapp{min-width:0;max-width:100%}
-.ue-tabs{max-width:100%;scrollbar-width:none;-webkit-overflow-scrolling:touch;display:flex;gap:4px;padding:4px;border-radius:12px;background:color-mix(in srgb,var(--ink) 7%,transparent);margin:6px 0 0;overflow-x:auto}
-.ue-tab{flex:1 0 auto;border:0;background:none;border-radius:9px;padding:8px 10px;font:700 .84rem var(--body);color:var(--muted);cursor:pointer;min-height:38px;white-space:nowrap}
+.ue-kh{margin:0 0 4px;font:700 .72rem var(--body);text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.ue-kl{margin:2px 0 4px;padding-left:1.15em}.ue-kl li{margin:.35em 0}
+.ue-tabs{max-width:100%;flex-wrap:wrap;display:flex;gap:4px;padding:4px;border-radius:12px;background:color-mix(in srgb,var(--ink) 7%,transparent);margin:6px 0 0;overflow-x:auto}
+.ue-tab{flex:1 1 auto;border:0;background:none;border-radius:9px;padding:8px 10px;font:700 .84rem var(--body);color:var(--muted);cursor:pointer;min-height:38px;white-space:nowrap}
 .ue-tab[aria-selected="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 3px rgb(0 0 0 / .14)}
 .ue-taf>.ku-fig{margin-top:8px}
 .ue-klapp{border:1px solid var(--line);border-radius:14px;background:var(--surface);margin:8px 0;min-width:0}
