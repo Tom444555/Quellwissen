@@ -23,6 +23,12 @@ neu="""function block(b, pid, rid){
   if(b.typ==='zeitachse'||(b.typ==='tabelle'&&b.zeitachse)) return QWFolge.zeitachse(b);
   if(b.typ==='balken') return QWFolge.balken(b);
   if(b.typ==='vergleich') return QWFolge.vergleich(b);
+  if(b.typ==='themenfelder') return QWFolge.themenfelder(b,pid);
+  if(b.typ==='skala') return QWFolge.skala(b);
+  if(b.typ==='groessen') return QWFolge.groessen(b);
+  if(b.typ==='bilanz') return QWFolge.bilanz(b,pid);
+  if(b.typ==='diagramme') return QWFolge.diagramme(b,pid,rid);
+  if(b.typ==='klapp') return QWFolge.klapp(b,pid,rid);
   if(b.typ==='abschnitt'&&QWFolge.istAbschnitt(b)) return QWFolge.abschnitt(b);
   if(b.typ==='text')"""
 if 'QWFolge.folge(b,pid)' not in h:
@@ -33,8 +39,23 @@ if 'QWFolge.panel(x,' not in h:
     assert alt in h; h=h.replace(alt,neu,1)
 alt="  main.innerHTML = `\n  <div class=\"stack seitenkopf\" style=\"--tc:${T.farbe||'var(--accent)'}\">"
 if 'QWFolge.start(p,pre)' not in h:
-    assert alt in h; h=h.replace(alt,"  QWFolge.inline=inline; QWFolge.start(p,pre);\n"+alt,1)
+    assert alt in h; h=h.replace(alt,"  QWFolge.inline=inline; QWFolge.block=block; QWFolge.start(p,pre);\n"+alt,1)
 alt="initNaehrRechner(); QWKurs.init(main);\n  const tbd=main.querySelector('.tb-auto')"
 if 'QWFolge.init(main)' not in h:
     assert alt in h; h=h.replace(alt,alt.replace("QWKurs.init(main);","QWKurs.init(main); QWFolge.init(main);"),1)
+if 'QWFolge.themenfelder(b,pid)' not in h:
+    alt="  if(b.typ==='vergleich') return QWFolge.vergleich(b);\n"; assert alt in h
+    h=h.replace(alt,alt+"""  if(b.typ==='themenfelder') return QWFolge.themenfelder(b,pid);
+  if(b.typ==='skala') return QWFolge.skala(b);
+  if(b.typ==='groessen') return QWFolge.groessen(b);
+  if(b.typ==='bilanz') return QWFolge.bilanz(b,pid);
+  if(b.typ==='diagramme') return QWFolge.diagramme(b,pid,rid);
+  if(b.typ==='klapp') return QWFolge.klapp(b,pid,rid);
+""",1)
+if "QWFolge.klapp(b,pid,rid)" not in h:
+    alt="  if(b.typ==='bilanz') return QWFolge.bilanz(b,pid);\n"; assert alt in h
+    h=h.replace(alt,alt+"  if(b.typ==='diagramme') return QWFolge.diagramme(b,pid,rid);\n  if(b.typ==='klapp') return QWFolge.klapp(b,pid,rid);\n",1)
+if 'QWFolge.block=block' not in h:
+    alt="QWFolge.inline=inline; QWFolge.start(p,pre);"; assert alt in h
+    h=h.replace(alt,"QWFolge.inline=inline; QWFolge.block=block; QWFolge.start(p,pre);",1)
 open(Q,'w').write(h); print('modul ok')

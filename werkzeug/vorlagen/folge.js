@@ -1,4 +1,4 @@
-/* Quellwissen · Folgen-Modul: Kopfkarte, Gesprächsverlauf, aufklappbare Abschnitte, Zeitachse, Balken, Zahlenvergleich, Sprungmarken ins Video */
+/* Quellwissen · Folgen-Modul: Kopfkarte, Gesprächsverlauf, aufklappbare Abschnitte, Zeitachse, Balken, Zahlenvergleich, Sprungmarken ins Video; seit 03.12.2026 Überblick neu: Themenfelder, Skala, Größenordnungen, Abgleich-Bilanz */
 window.QWFolge=(function(){
   const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   const F=['#436d39','#376393','#865324','#794e7f','#8d4a43','#6e6016','#006f79','#5a6826','#605791','#8b4e32'];
@@ -20,15 +20,15 @@ window.QWFolge=(function(){
   api.folge=function(b,pid){
     const W=wege(b).map(w=>`<a class="fo-weg" href="#${esc(pid)}-${esc(w[0])}"><span class="fo-wi">${w[1]}</span><span class="fo-wt"><strong>${esc(w[2])}</strong><small>${esc(w[3]||'')}</small></span><span class="fo-wp" aria-hidden="true">›</span></a>`).join('');
     const WG=wege(b), ziel=l=>/Abschn/.test(l)?WG[0][0]:/Zeit/.test(l)?WG[1][0]:/Abgleich|Diagramm|Verl|Quelle/.test(l)?WG[2][0]:'';
-    const K=(b.kacheln||[]).map(k=>{ const z=ziel(k[1]); return z?`<a class="fo-ka fo-weg0" href="#${esc(pid)}-${esc(z)}"><strong>${esc(k[0])}</strong><span>${esc(k[1])} ›</span></a>`:`<button type="button" class="fo-ka" data-kern="1"><strong>${esc(k[0])}</strong><span>${esc(k[1])} ↓</span></button>`; }).join('');
-    return `<section class="fo-kopf">
+    const K=(b.kacheln||[]).map(k=>{ const z=ziel(k[1]); if(!z&&b.kompakt) return `<div class="fo-ka"><strong>${esc(k[0])}</strong><span>${esc(k[1])}</span></div>`; return z?`<a class="fo-ka fo-weg0" href="#${esc(pid)}-${esc(z)}"><strong>${esc(k[0])}</strong><span>${esc(k[1])} ›</span></a>`:`<button type="button" class="fo-ka" data-kern="1"><strong>${esc(k[0])}</strong><span>${esc(k[1])} ↓</span></button>`; }).join('');
+    return `<section class="fo-kopf${b.kompakt?' fo-kompakt':''}">
       <div class="fo-auge">${esc(b.art||'Podcast-Folge')}${b.kanal?' · '+esc(b.kanal):''}</div>
       <h3 class="fo-titel">${esc(b.titel)}</h3>
       <div class="fo-gast"><strong>${esc(b.gast||'')}</strong>${b.rolle?' · '+esc(b.rolle):''}</div>
       ${b.thema?`<p class="fo-thema">${inl(b.thema)}</p>`:''}
       <div class="fo-zeile">${b.datum?`<span class="fo-chip">📅 ${esc(b.datum)}</span>`:''}${b.dauer?`<span class="fo-chip">⏱ ${esc(b.dauer)}</span>`:''}${b.url?`<a class="fo-play" href="${esc(b.url)}" target="_blank" rel="noopener"><span aria-hidden="true">▶</span> Video ansehen</a>`:''}</div>
       ${K?`<div class="fo-kacheln">${K}</div>`:''}
-      <nav class="fo-wege" aria-label="Bereiche dieser Folge">${W}</nav>
+      ${b.kompakt?'':`<nav class="fo-wege" aria-label="Bereiche dieser Folge">${W}</nav>`}
     </section>`; };
 
   /* ---- Übersicht aller Folgen als Karten ---- */
@@ -112,6 +112,75 @@ window.QWFolge=(function(){
       ${b.hinweis?`<p class="fb-q">${inl(b.hinweis)}</p>`:''}</figure>`; };
 
   /* ---- Reiter fertigstellen: Werkzeugleiste + Sprungmarken ins Video ---- */
+  /* ---- Überblick neu (seit 03.12.2026): Themenfelder, Skala, Größenordnungen, Abgleich-Bilanz ---- */
+  const ST={g:['deckt sich','Gesagtes und Daten stimmen überein'],t:['teils','stimmt in Teilen überein'],u:['Unterschied','Gespräch und Fachstellen sagen Verschiedenes – ohne Urteil, wer Recht hat'],o:['offen','nicht belegt oder noch nicht geprüft']};
+  const stChip=(k,n)=>ST[k]?`<span class="ue-st ue-${k}" title="${esc(ST[k][1])}">${n!=null?`<b>${n}</b> `:''}${ST[k][0]}${k==='o'?' ❓':''}</span>`:'';
+  const leg2=(la,lb)=>`<div class="fv-leg"><span><i class="fv-a"></i>${esc(la||'Im Gespräch genannt')}</span><span><i class="fv-b"></i>${esc(lb||'Fachstellen und Studien')}</span></div>`;
+  const pz=(v,a,b)=>Math.max(0,Math.min(100,(v-a)/(b-a)*100));
+  const fuss=b=>`${b.quelle?`<p class="fb-q">Quelle: ${inl(b.quelle)}</p>`:''}${b.hinweis?`<p class="fb-q">${inl(b.hinweis)}</p>`:''}`;
+
+  /* Themenfelder: Anteile an der Gesprächszeit + eine aufklappbare Karte je Thema */
+  api.themenfelder=function(b,pid){ const L=b.felder||[], k=b.k||''; if(!L.length) return '';
+    const mins=L.map(f=>f.min!=null?f.min:Math.max(1,Math.round((sek(f.bis)-sek(f.von))/60))), ges=mins.reduce((a,x)=>a+x,0)||1;
+    const col=(f,i)=>f.farbe||F[i%F.length], zid=f=>`ue-${esc(k)}-${esc(f.k)}`;
+    const band=L.map((f,i)=>`<button type="button" class="ue-seg" data-ue-ziel="${zid(f)}" style="flex:${mins[i]} 1 0;background:${col(f,i)}" title="${esc(f.n+' · '+mins[i]+' Min.')}" aria-label="${esc(f.n+', '+mins[i]+' Minuten')}">${mins[i]>=ges*0.12?mins[i]+'′':''}</button>`).join('');
+    const karten=L.map((f,i)=>{ const st=f.st||null, chips=st?['g','t','u','o'].filter(x=>st[x]).map(x=>stChip(x,st[x])).join(''):'';
+      return `<details class="ue-feld" id="${zid(f)}" style="--thc:${col(f,i)}"${b.offen?' open':''}>
+        <summary><span class="ue-fi" aria-hidden="true">${esc(f.i||'•')}</span><span class="ue-ft"><b>${esc(f.n)}</b><span class="ue-fz">${mins[i]} Min. · ${Math.round(mins[i]/ges*100)} % · ab ${esc(f.von)}</span></span><i class="ue-pf" aria-hidden="true"></i>
+          ${f.satz?`<span class="ue-fs">${inl(f.satz)}</span>`:''}
+          ${chips||f.folgt?`<span class="ue-chips">${chips}${f.folgt?`<span class="ue-cl">${esc(f.folgt)}</span>`:''}</span>`:''}</summary>
+        <div class="ue-fk"><ul class="ue-kern">${(f.kern||[]).map(x=>`<li>${inl(x)}</li>`).join('')}</ul>
+          <div class="ue-links"><span class="ue-zeit">[${esc(f.von)}–${esc(f.bis)}]</span><a class="fo-weg0 ue-l" href="#${esc(pid)}-${esc(k)}ab">Gespräch ›</a><a class="fo-weg0 ue-l" href="#${esc(pid)}-${esc(k)}abgleich">Abgleich ›</a></div></div>
+      </details>`; }).join('');
+    return `<section class="ue-themen">${b.titel?`<h3 class="ue-h">${esc(b.titel)}</h3>`:''}${b.text?`<p class="ue-bt">${inl(b.text)}</p>`:''}
+      <div class="ue-band">${band}</div>
+      <div class="ue-felder">${karten}</div></section>`; };
+
+  /* Skala: Zonen (Einteilung einer Fachstelle) + nummerierte Marken (a = im Gespräch, b = Daten) */
+  api.skala=function(b){ const a=b.min||0, e=b.max||100, Z=b.zonen||[];
+    const M=(b.marken||[]).map((m,i)=>Object.assign({nr:i+1,x:pz(m.w!=null?m.w:(m.von+m.bis)/2,a,e)},m));
+    let von=a; const zonen=Z.map(z=>{ const bis=z.bis==null?e:z.bis, h=`<i class="ue-zo" style="left:${pz(von,a,e).toFixed(2)}%;width:${(pz(bis,a,e)-pz(von,a,e)).toFixed(2)}%;--zc:${z.f||'var(--muted)'}"></i>`; von=bis; return h; }).join('');
+    const ticks=Z.filter(z=>z.bis!=null).map(z=>`<span style="left:${pz(z.bis,a,e).toFixed(2)}%">${zahl(z.bis)}</span>`).join('');
+    const bahn=[]; const pins=M.slice().sort((p,q)=>p.x-q.x).map(m=>{ let l=bahn.findIndex(x=>m.x-x>=9); if(l<0) l=bahn.length<3?bahn.length:bahn.indexOf(Math.min(...bahn)); bahn[l]=m.x;
+      const ber=m.von!=null?`<i class="ue-ber ue-${m.art||'b'}" style="left:${pz(m.von,a,e).toFixed(2)}%;width:${(pz(m.bis,a,e)-pz(m.von,a,e)).toFixed(2)}%;bottom:${l*24+13}px"></i>`:'';
+      return `${ber}<span class="ue-pin ue-${m.art||'b'}" style="left:${m.x.toFixed(2)}%;--l:${l}">${m.nr}</span>`; }).join('');
+    const liste=M.map(m=>`<li><span class="ue-nr ue-${m.art||'b'}">${m.nr}</span><span><strong>${m.wt?esc(m.wt):(m.von!=null?zahl(m.von)+'–'+zahl(m.bis):zahl(m.w))+(b.einheit?' '+esc(b.einheit):'')}</strong> – ${inl(m.t)}${m.q?` <small>${inl(m.q)}</small>`:''}</span></li>`).join('');
+    const zl=Z.map(z=>`<span><i style="background:color-mix(in srgb,${z.f||'var(--muted)'} 50%,var(--surface))"></i>${esc(z.t)}</span>`).join('');
+    return `<figure class="ku-fig ue-sk">${b.titel?`<figcaption class="pd-titel">${esc(b.titel)}</figcaption>`:''}${leg2(b.la,b.lb)}
+      <div class="ue-sk-f" style="--bahnen:${Math.max(1,bahn.length)}"><div class="ue-sk-pins">${pins}</div><div class="ue-sk-bahn">${zonen}</div><div class="ue-sk-ticks"><span style="left:0">${zahl(a)}</span>${ticks}<span style="left:100%">${zahl(e)}${b.einheit?' '+esc(b.einheit):''}</span></div></div>
+      ${zl?`<div class="ue-sk-zl">${zl}</div>`:''}<ol class="ue-sk-l">${liste}</ol>${fuss(b)}</figure>`; };
+
+  /* Größenordnungen: Balken auf gemeinsamer Achse, wahlweise logarithmisch */
+  api.groessen=function(b){ const Z=(b.zeilen||[]).filter(z=>z.w>0); if(!Z.length) return ''; const W=Z.map(z=>z.w), log=!!b.log;
+    const lo=log?Math.log10(Math.min(...W))-0.45:0, hi=log?Math.log10(Math.max(...W))+0.06:Math.max(...W)*1.02, pos=w=>pz(log?Math.log10(w):w,lo,hi);
+    let achse='', raster='';
+    if(log){ for(let d=Math.ceil(lo);d<=Math.floor(hi);d++){ const x=pz(d,lo,hi).toFixed(2); achse+=`<span style="left:${x}%">${zahl(Math.pow(10,d),d<0?-d:0)}</span>`; raster+=`<i style="left:${x}%"></i>`; } }
+    return `<figure class="ku-fig ue-gr">${b.titel?`<figcaption class="pd-titel">${esc(b.titel)}</figcaption>`:''}${leg2(b.la,b.lb)}
+      <div class="ue-gr-l">${Z.map((z,i)=>`<div class="ue-gr-z"><div class="ue-gr-k"><span>${inl(z.n)}</span><b>${z.wt?esc(z.wt):zahl(z.w)+(b.einheit?' '+esc(b.einheit):'')}</b></div><div class="ue-gr-b"><i class="${z.art==='a'?'fv-a':'fv-b'}" style="width:${pos(z.w).toFixed(1)}%;animation-delay:${i*60}ms"></i>${raster?`<span class="ue-gr-r">${raster}</span>`:''}</div>${z.u?`<div class="ue-gr-u">${inl(z.u)}</div>`:''}</div>`).join('')}</div>
+      ${log?`<div class="ue-gr-achse">${achse}</div><p class="fb-q">${esc(b.einheit||'')} · Achse logarithmisch: von Strich zu Strich das Zehnfache</p>`:''}${fuss(b)}</figure>`; };
+
+  /* Abgleich-Bilanz: Zählung nach Stand + Punkte (zeige = nur die ersten n mit top, zugeklappt; filter = Schalter, aufgeklappt) */
+  api.bilanz=function(b,pid){ const P=b.punkte||[], n={g:0,t:0,u:0,o:0}, k=b.k||''; P.forEach(p=>{ if(n[p.st]!=null) n[p.st]++; });
+    const R=['g','t','u','o'].filter(x=>n[x]);
+    const band=R.map(x=>`<i class="ue-${x}" style="flex:${n[x]} 1 0" title="${n[x]} ${ST[x][0]}"></i>`).join('');
+    const zaehl=b.filter?`<button type="button" class="ue-fb" data-ue-f="" aria-pressed="true">Alle <b>${P.length}</b></button>`+R.map(x=>`<button type="button" class="ue-fb ue-${x}" data-ue-f="${x}" aria-pressed="false">${ST[x][0]}${x==='o'?' ❓':''} <b>${n[x]}</b></button>`).join(''):R.map(x=>stChip(x,n[x])).join('');
+    const Z=b.zeige?P.filter(p=>p.top).slice(0,b.zeige):P;
+    const zeilen=Z.map(p=>`<details class="ue-p" data-st="${esc(p.st)}"${b.zeige?'':' open'}><summary><span class="ue-pk">${stChip(p.st)}<span class="ue-pth">${esc(p.th||'')}</span></span><i class="ue-pf" aria-hidden="true"></i><strong>${inl(p.a)}</strong></summary>
+      <div class="ue-pb"><p>${inl(p.s)}</p><small>${p.f?'['+esc(p.f)+'] ':''}${p.q?inl(p.q):''}</small></div></details>`).join('');
+    return `<section class="ue-bil"${b.filter?' data-ue-bil="1"':''}>${b.titel?`<h3 class="ue-h">${esc(b.titel)}</h3>`:''}${b.text?`<p class="ue-bt">${inl(b.text)}</p>`:''}
+      <div class="ue-bband">${band}</div><div class="ue-filter">${zaehl}</div>
+      <div class="ue-pl">${zeilen}</div>${b.mehr?`<a class="fo-weg0 ue-l ue-mehr" href="#${esc(pid)}-${esc(k)}abgleich">${esc(b.mehr)} ›</a>`:''}</section>`; };
+
+  /* Diagramm-Reiter: mehrere Bausteine, immer einer sichtbar (tafeln[{n,b}]) – nicht für kurs-Bausteine */
+  api.diagramme=function(b,pid,rid){ const T=b.tafeln||[], bl=x=>api.block?api.block(x,pid,rid):''; if(!T.length) return '';
+    return `<section class="ue-dg" data-ue-dg="1">${b.titel?`<h3 class="ue-h">${esc(b.titel)}</h3>`:''}${b.text?`<p class="ue-bt">${inl(b.text)}</p>`:''}
+      <div class="ue-tabs" role="tablist">${T.map((t,i)=>`<button type="button" role="tab" class="ue-tab" aria-selected="${i===0}">${esc(t.n)}</button>`).join('')}</div>
+      ${T.map((t,i)=>`<div class="ue-taf" role="tabpanel"${i?' hidden':''}>${bl(t.b)}</div>`).join('')}</section>`; };
+
+  /* Klapp-Gruppe: Bausteine hinter einer Zeile zum Aufklappen (titel, unter, offen, bloecke[]) */
+  api.klapp=function(b,pid,rid){ const bl=x=>api.block?api.block(x,pid,rid):'';
+    return `<details class="ue-klapp"${b.offen?' open':''}><summary><span class="ue-kt"><b>${esc(b.titel||'')}</b>${b.unter?`<small>${esc(b.unter)}</small>`:''}</span><i class="ue-pf" aria-hidden="true"></i></summary><div class="ue-kb">${(b.bloecke||[]).map(bl).join('')}</div></details>`; };
+
   api.panel=function(r,html){
     const n=(html.match(/<details class="ab-akk"/g)||[]).length;
     if(n>=4) html=html.replace('<details class="ab-akk"',`<div class="ab-werk"><span>${n} Abschnitte</span><button type="button" data-ab-alle="1">Alle öffnen</button></div><details class="ab-akk"`);
@@ -137,6 +206,9 @@ window.QWFolge=(function(){
       z.querySelectorAll('[data-zf]').forEach(k=>k.addEventListener('click',()=>{ z.querySelectorAll('[data-zf]').forEach(x=>x.setAttribute('aria-pressed',x===k)); const f=k.dataset.zf;
         z.querySelectorAll('.za-e').forEach(e=>{ const erg=e.classList.contains('za-erg'); e.hidden=f==='orig'?erg:f==='erg'?!erg:false; }); z.querySelectorAll('.za-g').forEach(g=>g.hidden=!g.querySelector('.za-e:not([hidden])')); }));
       z.querySelectorAll('[data-zs]').forEach(k=>k.addEventListener('click',()=>{ const d=document.getElementById(k.dataset.zs); if(d&&!d.hidden){ const kp=document.querySelector('.kopf,header'), y=d.getBoundingClientRect().top+scrollY-((kp&&kp.offsetHeight)||60)-64; scrollTo({top:y,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'}); } })); });
+    main.querySelectorAll('[data-ue-dg]').forEach(g=>{ const T=[...g.querySelectorAll('.ue-tab')], P=[...g.querySelectorAll('.ue-taf')]; T.forEach((t,i)=>t.addEventListener('click',()=>{ T.forEach((x,j)=>x.setAttribute('aria-selected',j===i)); P.forEach((x,j)=>x.hidden=j!==i); })); });
+    main.querySelectorAll('[data-ue-ziel]').forEach(k=>k.addEventListener('click',()=>{ const d=document.getElementById(k.dataset.ueZiel); if(d){ if('open' in d) d.open=true; const kp=document.querySelector('.kopf,header'), y=d.getBoundingClientRect().top+scrollY-((kp&&kp.offsetHeight)||60)-70; scrollTo({top:y,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'}); d.classList.add('ab-blink'); setTimeout(()=>d.classList.remove('ab-blink'),1600); } }));
+    main.querySelectorAll('[data-ue-bil]').forEach(s=>s.querySelectorAll('.ue-fb').forEach(k=>k.addEventListener('click',()=>{ const f=k.dataset.ueF; s.querySelectorAll('.ue-fb').forEach(x=>x.setAttribute('aria-pressed',x===k)); s.querySelectorAll('.ue-p').forEach(p=>p.hidden=!!f&&p.dataset.st!==f); })));
   };
   return api;
 })();
