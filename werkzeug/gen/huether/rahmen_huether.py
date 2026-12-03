@@ -103,6 +103,11 @@ for r in erste:
     fo = next(b for b in r['bloecke'] if b['typ'] == 'folge')
     if not any(fo['url'] in z[-1] for z in vt): vt.append([fo['titel'], fo.get('kanal', ''), '[ansehen](%s)' % fo['url']])
     if not any(e[1] == fo['url'] for e in qe): qe.insert(0, ["Video: %s – %s (YouTube)" % (fo['titel'], fo.get('kanal', '')), fo['url']])
+ZWEIT = [["Gerald Hüther - Was uns glücklich und lebendig macht | Interview: Wir informieren uns zu Tode (zweite Fassung des Gesprächs mit Peter Samuel Jost)", "Gerald Huether", "https://www.youtube.com/watch?v=qzimchJY67Y", "jost"]]
+for t, kan, u, k in ZWEIT:
+    if any(r['id'] == k for r in erste):
+        if not any(u in z[-1] for z in vt): vt.append([t, kan, '[ansehen](%s)' % u])
+        if not any(e[1] == u for e in qe): qe.append(["Video: %s – %s (YouTube)" % (t, kan), u])
 for q in (NDS, DB, VITA, VERLAG, TAZ, AKA):
     t, u = re.match(r'\[(.+)\]\((.+)\)$', q).groups()
     if not any(e[1] == u for e in qe): qe.append([t, u])
