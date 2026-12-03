@@ -1,0 +1,538 @@
+{
+ "punkte": {
+  "E1": {
+   "stand": "Der Bundestag setzte die Enquete-Kommission am 10.07.2025 auf Antrag von CDU/CSU und SPD (Drs. 21/562) ein; Auftrag: Gesamtbild der Pandemie, ihrer Ursachen, Verläufe, Folgen und staatlichen Maßnahmen, Lehren für künftige Pandemien, Abschlussbericht bis 30.06.2027, 14 Abgeordnete und 14 Sachverständige. Am selben Tag lehnte der Bundestag den AfD-Antrag auf einen Untersuchungsausschuss (Drs. 21/573) namentlich ab (146 Ja, 450 Nein, 1 Enthaltung). Untersuchungsausschüsse (Art. 44 GG, PUAG) können Erscheinen und Aussagen von Zeugen erzwingen; § 56 GO-BT sieht für Enquete-Kommissionen keine solchen Zwangsbefugnisse vor.",
+   "st": "t",
+   "zahlen": {
+    "einsetzung": "2025-07-10",
+    "abschlussbericht_bis": "2027-06-30",
+    "afd_ua_abstimmung": {
+     "ja": 146,
+     "nein": 450,
+     "enthaltung": 1
+    }
+   },
+   "quellen": [
+    {
+     "t": "Bundestag Textarchiv KW 28/2025",
+     "u": "https://www.bundestag.de/dokumente/textarchiv/2025/kw28-de-enquete-corona-1097380",
+     "ok": true
+    },
+    {
+     "t": "bpb Lexikon: Untersuchungsausschüsse",
+     "u": "https://www.bpb.de/kurz-knapp/lexika/handwoerterbuch-politisches-system/511480/untersuchungsausschuesse/",
+     "ok": true
+    },
+    {
+     "t": "Bundestag Datenhandbuch Kap. 8.10 Enquete-Kommissionen (§ 56 GO-BT)",
+     "u": "https://BUNDESTAG.DE/resource/blob/196186/5a3df2ef61eb240a8166b1cae202cedb/Kapitel_08_10_Enquete-Kommissionen.pdf",
+     "ok": true
+    },
+    {
+     "t": "PUAG (§§ 20, 21 Zeugenpflicht/Ordnungsmittel), § 153 StGB",
+     "u": "https://www.gesetze-im-internet.de/puag/",
+     "ok": false
+    }
+   ],
+   "bemerkung": "Unterschied Enquete/Untersuchungsausschuss ist belegt. Dass die Enquete wegen des AfD-Antrags kam, belegen die Quellen nicht: Beide Anträge wurden am selben Tag beraten, die Enquete beruht auf einem Koalitionsantrag. Die PUAG-Seite konnte nicht abgerufen werden (Freigabe abgelaufen); Einzelheiten zu Vereidigung und § 153 StGB sind daher nicht geprüft."
+  },
+  "E2": {
+   "stand": "Spahn wurde am 15.12.2025 in der 12. Sitzung befragt. Laut Protokoll sagte er auf Nehls' Fragen, der Ursprung habe für den Gesundheitsminister „tatsächlich einen überschaubaren Unterschied gemacht“, ein Laborursprung sei „bis heute nicht erwiesen“. Zur Impfung: Ziel sei ein Impfstoff gegen schwere Verläufe gewesen; „Es war nie Ziel, auch der WHO nicht, …, dass es zu Infektionsschutz gegenüber Dritten kommt“.",
+   "st": "t",
+   "zahlen": {
+    "datum": "2025-12-15",
+    "sitzung": 12
+   },
+   "quellen": [
+    {
+     "t": "Wortprotokoll 12. Sitzung Enquete-Kommission Corona (S. 16–18)",
+     "u": "https://www.bundestag.de/resource/blob/1146218/2025-12-15_12-Sitzung.pdf",
+     "ok": true
+    },
+    {
+     "t": "Bundestag Textarchiv KW 51/2025",
+     "u": "https://www.bundestag.de/dokumente/textarchiv/2025/kw51-pa-enquete-12-sitzung-1128850",
+     "ok": true
+    }
+   ],
+   "bemerkung": "Die Aussage zum Fremdschutz deckt sich im Kern, bezieht sich im Protokoll aber auf das Ziel der Impfstoffentwicklung. Statt „egal“ sagte Spahn „überschaubarer Unterschied“ und fügte hinzu, ein Laborursprung sei nicht erwiesen; falls doch, folge daraus eine internationale Diskussion."
+  },
+  "E3": {
+   "stand": "Zeit und SZ berichteten am 12.03.2025, der BND habe 2020 einen Laborunfall in Wuhan mit 80–95 % Wahrscheinlichkeit für die wahrscheinlichste Ursache gehalten; das Kanzleramt sei vom BND-Präsidenten persönlich unterrichtet worden. Merkels Sprecherin wies Vertuschungsvorwürfe zurück, Kanzler Scholz äußerte sich zu nachrichtendienstlichen Erkenntnissen nicht. Das Kanzleramt ließ die Hinweise Ende 2024 von Wissenschaftlern prüfen; Drosten erklärte, ohne Zugang zu den Quelldaten fehle ihm die Grundlage für ein Urteil.",
+   "st": "t",
+   "zahlen": {
+    "wahrscheinlichkeit_labor": "80–95 % (laut Medienbericht)",
+    "bericht": "2025-03-12"
+   },
+   "quellen": [
+    {
+     "t": "Ärzteblatt, 13.03.2025",
+     "u": "https://www.aerzteblatt.de/news/bnd-bericht-zu-corona-ursprung-merkel-weist-vorwurf-der-vertuschung-zuruck",
+     "ok": true
+    }
+   ],
+   "bemerkung": "Beruht auf Medienberichten; eine amtliche Bestätigung des Inhalts durch BND oder Bundesregierung lag in den geprüften Quellen nicht vor."
+  },
+  "E4": {
+   "stand": "Nicht geprüft (Zeitrahmen). Das Interview erschien laut Sekundärberichten im Mai 2014 in der WirtschaftsWoche; Wortlaut und Link wurden nicht im Original geöffnet.",
+   "st": "o",
+   "quellen": [],
+   "bemerkung": "Originalquelle WirtschaftsWoche (wiwo.de) noch abrufen."
+  },
+  "E5": {
+   "stand": "Der Abschlussbericht des Select Subcommittee on the Coronavirus Pandemic (US-Repräsentantenhaus, 02./04.12.2024, Mehrheitsbericht) kommt zu dem Schluss, COVID-19 sei „most likely“ aus einem Labor in Wuhan entstanden, und schreibt, Fauci habe das Papier „Proximal Origin“ angestoßen. Die Pressemitteilung nennt weder die Telefonkonferenz vom 01.02.2020 noch Drosten.",
+   "st": "t",
+   "quellen": [
+    {
+     "t": "House Oversight: Final Report Select Subcommittee, Dez. 2024",
+     "u": "https://oversight.house.gov/release/final-report-covid-select-concludes-2-year-investigation-issues-500-page-final-report-on-lessons-learned-and-the-path-forward/",
+     "ok": true
+    },
+    {
+     "t": "SSCP Final Report (PDF)",
+     "u": "https://oversight.house.gov/wp-content/uploads/2024/12/12.04.2024-SSCP-FINAL-REPORT.pdf",
+     "ok": false
+    },
+    {
+     "t": "Minderheitsbericht der Demokraten",
+     "u": "https://oversightdemocrats.house.gov/news/press-releases/ranking-member-ruiz-leads-select-subcommittee-democrats-releasing-final-report",
+     "ok": false
+    }
+   ],
+   "bemerkung": "Teilnahme Drostens an der Telefonkonferenz und der genaue Inhalt der E-Mails sind in den geöffneten Quellen nicht belegt. Es handelt sich um den Bericht der Mehrheit (Republikaner); die Demokraten veröffentlichten eine abweichende Bewertung (nicht geöffnet)."
+  },
+  "E6": {
+   "stand": "Am 10.10.2022 sagte Janine Small (Pfizer, President International Developed Markets) im COVI-Sonderausschuss des EU-Parlaments auf Frage von Rob Roos, der Impfstoff sei vor der Markteinführung nicht auf Verhinderung der Übertragung getestet worden. Primärer Endpunkt der Zulassungsstudie war symptomatisches, laborbestätigtes COVID-19; die EMA nannte am 21.12.2020 95 % Wirksamkeit bei rund 44.000 Teilnehmenden und schrieb, weitere Studien müssten zeigen, ob asymptomatische Fälle verhindert werden.",
+   "st": "t",
+   "zahlen": {
+    "anhoerung": "2022-10-10",
+    "wirksamkeit_symptomatisch": "95 %",
+    "studienteilnehmer": 44000
+   },
+   "quellen": [
+    {
+     "t": "Europäisches Parlament, Pressemitteilung COVI 10.10.2022",
+     "u": "https://www.europarl.europa.eu/news/en/press-room/20221003IPR42120/covid-19-debate-with-the-pharmaceutical-industry",
+     "ok": true
+    },
+    {
+     "t": "EMA, 21.12.2020",
+     "u": "https://www.ema.europa.eu/de/news/ema-recommends-first-covid-19-vaccine-authorisation-eu",
+     "ok": true
+    },
+    {
+     "t": "Full Fact (ergänzend)",
+     "u": "https://fullfact.org/health/coronavirus-vaccine-pfizer-transmission-test/",
+     "ok": true
+    }
+   ],
+   "bemerkung": "Small sprach von „vor der Markteinführung nicht getestet“, nicht von „nie erforscht“; nach der Zulassung gab es Beobachtungsstudien zur Übertragung (nicht geprüft)."
+  },
+  "E7": {
+   "stand": "MMWR (Brown u. a.), online 30.07.2021, Heft 06.08.2021: Ausbruch nach Veranstaltungen 3.–17.07.2021 in Barnstable County; 469 Fälle bei Einwohnern von Massachusetts, davon 346 (74 %) vollständig geimpft. Median-Ct 22,77 (127 Geimpfte) vs. 21,54 (84 andere); 5 Krankenhausaufnahmen, davon 4 geimpft; keine Todesfälle (Stand 27.07.). Die Autoren betonen, Ct-Werte seien nur grob mit der Virusmenge korreliert und die Daten erlaubten keine Aussage zur Impfwirksamkeit, da bei hoher Impfquote (69 %) Geimpfte einen größeren Anteil der Fälle stellen.",
+   "st": "t",
+   "zahlen": {
+    "faelle": 469,
+    "geimpft": 346,
+    "anteil_geimpft": "74 %",
+    "ct_geimpft": 22.77,
+    "ct_andere": 21.54,
+    "krankenhaus": 5,
+    "krankenhaus_geimpft": 4,
+    "tote": 0,
+    "maskenempfehlung": "2021-07-27"
+   },
+   "quellen": [
+    {
+     "t": "CDC MMWR 70(31), Brown u. a. 2021",
+     "u": "https://www.cdc.gov/mmwr/volumes/70/wr/mm7031e2.htm",
+     "ok": true
+    },
+    {
+     "t": "CDC: Erklärung Walensky 30.07.2021",
+     "u": "https://archive.cdc.gov/www_cdc_gov/media/releases/2021/s0730-mmwr-covid-19.html",
+     "ok": true
+    }
+   ],
+   "bemerkung": "Ausbruch und Bericht stammen von Juli 2021, nicht Mai/Juni. Die Maskenempfehlung auch für Geimpfte in Gebieten mit erheblicher/hoher Übertragung kam am 27.07.2021, laut Walensky gestützt auf diese Daten. Intensivfälle werden im Bericht nicht genannt; die Krankenhausfälle sind absolute Zahlen, die die Autoren nicht als Wirksamkeitsmaß verstanden wissen wollen."
+  },
+  "E8": {
+   "stand": "Bis 16.08.2021 empfahl die STIKO die Impfung für 12- bis 17-Jährige nur bei Vorerkrankungen. Die Gesundheitsministerkonferenz beschloss am 02.08.2021 Impfangebote für alle 12- bis 17-Jährigen (mit ärztlicher Aufklärung); am 16.08.2021 aktualisierte die STIKO auf Basis neuer Daten ihre Empfehlung auf alle ab 12 Jahren. Die STIKO-Empfehlung für Schwangere folgte im September 2021.",
+   "st": "t",
+   "zahlen": {
+    "stiko_vorerkrankte": "2021-06-10",
+    "gmk_beschluss": "2021-08-02",
+    "stiko_allgemein_12_17": "2021-08-16",
+    "stiko_schwangere": "2021-09-10"
+   },
+   "quellen": [
+    {
+     "t": "Bundesregierung: Impfangebot für alle über 12 Jahre",
+     "u": "https://www.bundesregierung.de/breg-de/service/archiv-bundesregierung/impfangebot-12-jahre-1947904",
+     "ok": true
+    },
+    {
+     "t": "GMK-Beschluss 02.08.2021 (PDF)",
+     "u": "https://amt-suederbrarup.de/fileadmin/user_upload/info_33121_Anlage_3_Beschluss_Gesundheitsministerkonferenz_Impfung_von_Kindern_und_Jugendlichen_2021-08-02.pdf",
+     "ok": false
+    },
+    {
+     "t": "RKI Epidemiologisches Bulletin 33/2021",
+     "u": "https://www.rki.de/DE/Aktuelles/Publikationen/Epidemiologisches-Bulletin/2021/33_21.pdf",
+     "ok": false
+    }
+   ],
+   "bemerkung": "Daten 10.06.2021 und 10.09.2021 nicht im Original geöffnet. „Gegen die Impfung“ trifft für 12- bis 17-Jährige ohne Vorerkrankung bis August 2021 zu (keine allgemeine Empfehlung); der GMK-Beschluss ging der STIKO-Aktualisierung voraus."
+  },
+  "G1": {
+   "stand": "Den Haag, 25.06.2025: Die Bündnispartner verpflichten sich auf 5 % des BIP jährlich bis 2035, davon mindestens 3,5 % für Kernverteidigung und bis zu 1,5 % für verteidigungsbezogene Ausgaben (Infrastruktur, Resilienz u. a.); jährliche Pläne, Überprüfung 2029. Die Bundesregierung plante im Juni 2025 einen Anstieg bis 2029 auf 3,5 % des BIP (152,8 Mrd. Euro 2029; Wehretat 2025: 62,4 Mrd. Euro).",
+   "st": "t",
+   "zahlen": {
+    "ziel_gesamt": "5 % BIP bis 2035",
+    "kern": "3,5 %",
+    "verteidigungsbezogen": "1,5 %",
+    "de_2029": "152,8 Mrd. Euro / 3,5 % BIP (Planung Juni 2025)",
+    "de_2025_quote": "2,4 % BIP (Planung)"
+   },
+   "quellen": [
+    {
+     "t": "NATO: The Hague Summit Declaration, 25.06.2025",
+     "u": "https://www.nato.int/en/about-us/official-texts-and-resources/official-texts/2025/06/25/the-hague-summit-declaration",
+     "ok": true
+    },
+    {
+     "t": "ZDFheute, 23.06.2025 (Planungsunterlagen BMF)",
+     "u": "https://www.zdfheute.de/politik/deutschland/wehretat-bundeswehr-verteidigung-haushalt-anstieg-100.html",
+     "ok": true
+    },
+    {
+     "t": "BMF: Regierungsentwurf Bundeshaushalt 2027 (06.07.2026)",
+     "u": "https://www.bundesfinanzministerium.de/Content/DE/Pressemitteilungen/Finanzpolitik/2026/07/2026-07-06-regierungsentwurf-bundeshaushalt-2027.html",
+     "ok": false
+    }
+   ],
+   "bemerkung": "Zieljahr ist 2035, nicht 2030; 5 % umfassen auch 1,5 % zivil-militärische Infrastruktur. Die Zahl 183,7 Mrd. Euro für 2030 wurde nicht gefunden (BMF-Seite nicht abrufbar)."
+  },
+  "G2": {
+   "stand": "Nicht geprüft (Zeitrahmen).",
+   "st": "o",
+   "quellen": [],
+   "bemerkung": "BMF-Monatsbericht bzw. Destatis noch abrufen."
+  },
+  "G3": {
+   "stand": "Keine amtliche Schätzung geprüft (Zeitrahmen).",
+   "st": "o",
+   "quellen": []
+  },
+  "G4": {
+   "stand": "Mexiko erhebt seit 01.01.2014 eine Abgabe von 1 Peso je Liter auf gezuckerte Getränke (etwa 10 %). Colchero u. a. (BMJ 2016) fanden 2014 rund 6 % weniger Käufe als erwartet (bis Dezember 2014: 12 %); die Folgeauswertung (Health Affairs 2017) rund 7,6 % weniger über zwei Jahre.",
+   "st": "g",
+   "zahlen": {
+    "start": "2014-01-01",
+    "steuer": "1 Peso/Liter",
+    "rueckgang_2014": "-6 % (Dez. -12 %)",
+    "rueckgang_2_jahre": "-7,6 %"
+   },
+   "quellen": [
+    {
+     "t": "Colchero u. a., BMJ 2016",
+     "u": "https://doi.org/10.1136/bmj.h6704",
+     "ok": false
+    },
+    {
+     "t": "Colchero u. a., Health Affairs 2017",
+     "u": "https://doi.org/10.1377/hlthaff.2016.1231",
+     "ok": false
+    }
+   ],
+   "bemerkung": "Zahlen aus dem Fachwissen, Seiten nicht geöffnet – vor Übernahme prüfen."
+  },
+  "G5": {
+   "stand": "Siehe nato_reihe: laut NATO stieg der Anteil Deutschlands von 1,16 % (2014) auf 1,61 % (2023) und geschätzt 2,00 % (2024); für 2025 enthielt die Tabelle keinen Wert.",
+   "st": "g",
+   "quellen": [
+    {
+     "t": "NATO: Defence Expenditure of NATO Countries (2014–2025)",
+     "u": "https://nato.int/content/dam/nato/webready/documents/finance/def-exp-2025-en.pdf",
+     "ok": true
+    }
+   ]
+  },
+  "V1": {
+   "stand": "Nicht geprüft (Zeitrahmen).",
+   "st": "o",
+   "quellen": []
+  },
+  "V2": {
+   "stand": "Die AfD-Fraktion legte im Juni 2020 den Antrag Drs. 19/20118 vor (hib 22.06.2020): Abwehrkräfte mit Vitamin D stärken, Aufklärung über Folgen eines Mangels, Maßnahmen zur besseren Versorgung.",
+   "st": "t",
+   "zahlen": {
+    "drucksache": "19/20118",
+    "hib": "2020-06-22"
+   },
+   "quellen": [
+    {
+     "t": "hib 645/2020",
+     "u": "https://www.bundestag.de/webarchiv/presse/hib/2020_06/702206-702206",
+     "ok": true
+    },
+    {
+     "t": "Drucksache 19/20118",
+     "u": "https://dserver.bundestag.de/btd/19/201/1920118.pdf",
+     "ok": false
+    }
+   ],
+   "bemerkung": "Breite Messung und Zuschuss werden in der hib-Meldung nicht genannt; Abstimmungsergebnis nicht geprüft."
+  },
+  "V3": {
+   "stand": "In der randomisierten CORONAVIT-Studie (Jolliffe u. a., BMJ 2022; rund 6.200 Teilnehmende in Großbritannien) senkte ein Test-und-Behandeln-Angebot mit Vitamin D weder akute Atemwegsinfektionen noch COVID-19 signifikant.",
+   "st": "u",
+   "quellen": [
+    {
+     "t": "Jolliffe u. a., BMJ 2022 (CORONAVIT)",
+     "u": "https://doi.org/10.1136/bmj-2022-071230",
+     "ok": false
+    }
+   ],
+   "bemerkung": "Bezogen auf die im Gespräch nahegelegte Schutzwirkung. Aus Fachwissen, Seite nicht geöffnet; Cochrane-Übersicht nicht geprüft."
+  },
+  "V4": {
+   "stand": "Bundesweite Blutwerte für Erwachsene stammen aus DEGS1 (RKI, Nov. 2008 – Dez. 2011; 6.995 Personen, 18–79 Jahre): 30,2 % unter 30 nmol/l, 61,6 % unter 50 nmol/l. Daraus folgen rund 31,4 % bei 30 bis unter 50 und rund 38,4 % ab 50 nmol/l. Eine neuere bundesweite Messung bei Erwachsenen wurde nicht gefunden.",
+   "st": "g",
+   "zahlen": {
+    "erhebung": "DEGS1 2008–2011",
+    "unter_30": 30.2,
+    "30_bis_unter_50": 31.4,
+    "ab_50": 38.4,
+    "einheit": "% der Erwachsenen"
+   },
+   "quellen": [
+    {
+     "t": "Rabenberg u. a., BMC Public Health 2015 (DEGS1)",
+     "u": "https://bmcpublichealth.biomedcentral.com/articles/10.1186/s12889-015-2016-7",
+     "ok": true
+    },
+    {
+     "t": "RKI edoc: Vitamin-D-Status in Deutschland",
+     "u": "https://edoc.rki.de/handle/176904/2492",
+     "ok": false
+    }
+   ],
+   "bemerkung": "Werte für 30–<50 und ≥50 sind aus 61,6 % und 30,2 % abgeleitet."
+  },
+  "L1": {
+   "stand": "Bundesweite Daten zur Lithium-Zufuhr in Deutschland wurden nicht gefunden; BVL und Verbraucherzentrale sprechen nur von „sehr geringen Mengen“, die DGE nennt keinen Referenzwert. Eine Studie aus Kiel (Proben 2010–2012) maß Plasma-Lithium in Norddeutschland, aber keine Zufuhr; eine niederländische Studie fand bei Nierentransplantierten im Median 3,03 µmol Lithium im 24-h-Urin.",
+   "st": "o",
+   "zahlen": {
+    "urin_median_NL": "3,03 µmol/24 h (≈0,02 mg, eigene Umrechnung)"
+   },
+   "quellen": [
+    {
+     "t": "Enderle u. a., Nutrients 2020",
+     "u": "https://doi.org/10.3390/nu12082489",
+     "ok": false
+    },
+    {
+     "t": "Post u. a., Nephrol Dial Transplant 2023",
+     "u": "https://doi.org/10.1093/ndt/gfac340",
+     "ok": false
+    },
+    {
+     "t": "Verbraucherzentrale NRW, Stand 31.08.2026",
+     "u": "https://www.verbraucherzentrale.nrw/faq/lebensmittel/lithiumorotat-40582",
+     "ok": true
+    }
+   ],
+   "bemerkung": "Die Angabe 1/30 mg/Tag (≈0,033 mg) liegt in der Größenordnung der niederländischen Urinwerte, ist aber für Deutschland nicht belegt. PubMed-Abstracts gelesen, Seiten nicht per WebFetch geöffnet."
+  },
+  "L2": {
+   "stand": "Nicht im Original geprüft. Nach Fachwissen führt der WHO-Bericht (1996) Lithium in der Gruppe „potentially toxic elements, some possibly with some essential functions“ (zusammen mit Fluorid, Blei, Cadmium, Quecksilber, Arsen, Aluminium, Zinn).",
+   "st": "t",
+   "quellen": [
+    {
+     "t": "WHO 1996: Trace elements in human nutrition and health",
+     "u": "https://www.who.int/publications/i/item/9241561734",
+     "ok": false
+    }
+   ],
+   "bemerkung": "Gruppenname enthält ausdrücklich „möglicherweise mit essenziellen Funktionen“; vor Übernahme im Original prüfen."
+  },
+  "L3": {
+   "stand": "Nicht geprüft (Zeitrahmen).",
+   "st": "o",
+   "quellen": []
+  },
+  "L4": {
+   "stand": "Die Kommission beendete am 27.03.2026 das Zulassungsverfahren für Lithiumorotat-Dihydrat als neuartiges Lebensmittel (NF/2024/30250, C(2026) 1964 final), ohne Zulassung. Lithium steht nicht in Anhang II der Richtlinie 2002/46/EG; das BVL warnte im September 2026, Lebensmittel mit zugesetztem Lithium dürften nicht in Verkehr gebracht werden.",
+   "st": "t",
+   "zahlen": {
+    "beendigung": "2026-03-27",
+    "antrag": "NF/2024/30250"
+   },
+   "quellen": [
+    {
+     "t": "EU-Kommission: Decisions terminating the procedure",
+     "u": "https://food.ec.europa.eu/safety/novel-food/decisions-terminating-procedure_en",
+     "ok": true
+    },
+    {
+     "t": "Verbraucherzentrale NRW",
+     "u": "https://www.verbraucherzentrale.nrw/faq/lebensmittel/lithiumorotat-40582",
+     "ok": true
+    },
+    {
+     "t": "Pharmazeutische Zeitung, 02.09.2026 (BVL)",
+     "u": "https://www.pharmazeutische-zeitung.de/warnung-vor-nem-mit-lithium-168009/",
+     "ok": true
+    }
+   ],
+   "bemerkung": "Parlamentarische Anfragen zu Lithium (Nummern, Antworten) wurden nicht gefunden. Laut Verbraucherzentrale war Grund „in der Regel“ eine negative Sicherheitsbewertung; die Kommissionsseite nennt keinen Einzelgrund."
+  },
+  "L5": {
+   "stand": "Kessing u. a. (JAMA Psychiatry 2017, dänische Registerdaten) fanden einen nichtlinearen Zusammenhang: über 15 µg/l Lithium im Trinkwasser ging mit niedrigerer Demenzhäufigkeit einher als 2–5 µg/l, mittlere Werte (5,1–10 µg/l) mit höherer.",
+   "st": "t",
+   "quellen": [
+    {
+     "t": "Kessing u. a., JAMA Psychiatry 2017",
+     "u": "https://doi.org/10.1001/jamapsychiatry.2017.2362",
+     "ok": false
+    }
+   ],
+   "bemerkung": "Beobachtungsstudie; aus Fachwissen, Seite nicht geöffnet."
+  },
+  "O1": {
+   "stand": "Die EFSA (27.07.2012) sieht bei Erwachsenen keine Sicherheitsbedenken für ergänzend aufgenommene EPA+DHA bis 5 g pro Tag; eine Höchstmenge (UL) legte sie mangels Daten nicht fest. Für Schwangere empfehlen EFSA/DGE zusätzlich zu 250 mg EPA+DHA etwa 100–200 mg DHA pro Tag.",
+   "st": "t",
+   "zahlen": {
+    "efsa_unbedenklich_bis": "5 g EPA+DHA/Tag (Erwachsene, 2012)",
+    "schwangere_dha_zusatz": "100–200 mg/Tag"
+   },
+   "quellen": [
+    {
+     "t": "EFSA, 27.07.2012",
+     "u": "https://www.efsa.europa.eu/en/press/news/120727",
+     "ok": true
+    },
+    {
+     "t": "EFSA Journal 2012;10(7):2815",
+     "u": "https://efsa.europa.eu/en/efsajournal/pub/2815",
+     "ok": false
+    }
+   ],
+   "bemerkung": "3–4 g liegen unter der 5-g-Grenze, aber deutlich über der Empfehlung für Schwangere; die Angabe für Schwangere stammt aus Fachwissen (nicht geöffnet)."
+  },
+  "O2": {
+   "stand": "Keine Quelle geprüft (Zeitrahmen).",
+   "st": "o",
+   "quellen": []
+  }
+ },
+ "pruefstand": {
+  "staat": [
+   [
+    "Übertragungsschutz bei Zulassung",
+    "EMA empfahl Comirnaty am 21.12.2020 mit 95 % Wirksamkeit gegen symptomatisches COVID-19 (rund 44.000 Teilnehmende) und hielt fest, dass erst weitere Studien zeigen, ob auch asymptomatische Fälle verhindert werden.",
+    "[EMA 21.12.2020](https://www.ema.europa.eu/de/news/ema-recommends-first-covid-19-vaccine-authorisation-eu)"
+   ],
+   [
+    "Impfangebot für Jugendliche",
+    "Die Gesundheitsministerkonferenz beschloss am 02.08.2021 Impfangebote für alle 12- bis 17-Jährigen, als die STIKO die Impfung nur für Vorerkrankte empfahl; Voraussetzung war ärztliche Aufklärung, und am 16.08.2021 aktualisierte die STIKO ihre Empfehlung auf Basis neuer Daten.",
+    "[Bundesregierung](https://www.bundesregierung.de/breg-de/service/archiv-bundesregierung/impfangebot-12-jahre-1947904)"
+   ],
+   [
+    "Masken auch für Geimpfte",
+    "Die CDC empfahl am 27.07.2021 Masken in Innenräumen unabhängig vom Impfstatus in Gebieten mit erheblicher oder hoher Übertragung; Walensky begründete dies mit ähnlich hohen Viruslasten bei Geimpften im Ausbruch in Massachusetts, den die CDC am 30.07.2021 veröffentlichte.",
+    "[CDC 30.07.2021](https://archive.cdc.gov/www_cdc_gov/media/releases/2021/s0730-mmwr-covid-19.html)"
+   ],
+   [
+    "BND-Einschätzung zum Virusursprung",
+    "Laut Zeit/SZ (12.03.2025) lag dem Kanzleramt seit 2020 eine BND-Einschätzung zum wahrscheinlichen Laborursprung vor; das Kanzleramt ließ sie Ende 2024 durch Wissenschaftler prüfen, und Merkels Sprecherin wies Vertuschungsvorwürfe zurück.",
+    "[Ärzteblatt 13.03.2025](https://www.aerzteblatt.de/news/bnd-bericht-zu-corona-ursprung-merkel-weist-vorwurf-der-vertuschung-zuruck)"
+   ],
+   [
+    "Aussage zum Fremdschutz",
+    "Spahn sagte am 15.12.2025 in der Enquete-Kommission, Infektionsschutz gegenüber Dritten sei nie Ziel der Impfstoffentwicklung gewesen; Ziel sei der Schutz vor schweren Verläufen gewesen, und Kindern sei die Impfung ohne Pflicht auf Grundlage von Empfehlungen angeboten worden.",
+    "[Protokoll 12. Sitzung](https://www.bundestag.de/resource/blob/1146218/2025-12-15_12-Sitzung.pdf)"
+   ],
+   [
+    "Lithiumorotat als Lebensmittel",
+    "Die EU-Kommission beendete am 27.03.2026 das Novel-Food-Verfahren für Lithiumorotat-Dihydrat ohne Zulassung; ein Grund wird in der Liste nicht genannt, die Verbraucherzentrale verweist auf die übliche negative Sicherheitsbewertung.",
+    "[EU-Kommission](https://food.ec.europa.eu/safety/novel-food/decisions-terminating-procedure_en)"
+   ]
+  ],
+  "datenluecken": [
+   [
+    "Bundesweite Vitamin-D-Blutwerte Erwachsener",
+    "Letzte veröffentlichte bundesweite Messung ist DEGS1 (RKI, 2008–2011); eine neuere bundesweite Labormessung wurde in dieser Recherche nicht gefunden.",
+    "[Rabenberg u. a. 2015](https://bmcpublichealth.biomedcentral.com/articles/10.1186/s12889-015-2016-7)"
+   ],
+   [
+    "Lithium-Zufuhr in Deutschland",
+    "Keine bundesweiten Zufuhrdaten gefunden; die Verbraucherzentrale (Stand 31.08.2026) verweist darauf, dass die DGE Lithium als nicht essenziell einstuft und keinen Referenzwert angibt, das BVL nennt nur „sehr geringe Mengen“.",
+    "[Verbraucherzentrale NRW](https://www.verbraucherzentrale.nrw/faq/lebensmittel/lithiumorotat-40582)"
+   ],
+   [
+    "Quelldaten zum Virusursprung",
+    "Drosten erklärte nach der Prüfung im Auftrag des Kanzleramts (Ende 2024), ohne Zugang zu den Quelldaten des BND fehle ihm die Grundlage für ein wissenschaftliches Urteil; die Beteiligten unterliegen der Geheimhaltung.",
+    "[Ärzteblatt 13.03.2025](https://www.aerzteblatt.de/news/bnd-bericht-zu-corona-ursprung-merkel-weist-vorwurf-der-vertuschung-zuruck)"
+   ]
+  ]
+ },
+ "nato_reihe": {
+  "einheit": "% des BIP",
+  "werte": [
+   [
+    2014,
+    1.16
+   ],
+   [
+    2015,
+    1.16
+   ],
+   [
+    2016,
+    1.18
+   ],
+   [
+    2017,
+    1.21
+   ],
+   [
+    2018,
+    1.23
+   ],
+   [
+    2019,
+    1.33
+   ],
+   [
+    2020,
+    1.49
+   ],
+   [
+    2021,
+    1.43
+   ],
+   [
+    2022,
+    1.48
+   ],
+   [
+    2023,
+    1.61
+   ],
+   [
+    2024,
+    2.0
+   ]
+  ],
+  "geschaetzt": [
+   2024
+  ],
+  "quelle": {
+   "t": "NATO: Defence Expenditure of NATO Countries (2014–2025), Tabelle 3",
+   "u": "https://nato.int/content/dam/nato/webready/documents/finance/def-exp-2025-en.pdf"
+  },
+  "stand": "Redaktionsschluss 03.06.2025; 2024 Schätzwert (e); 2025 ohne Wert (..). Tabelle 3 auf Basis Preise 2021 – frühere NATO-Ausgaben zu laufenden Preisen nennen leicht abweichende Werte (z. B. 1,19 für 2014)."
+ }
+}

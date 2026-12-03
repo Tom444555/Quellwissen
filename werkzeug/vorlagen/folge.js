@@ -57,13 +57,13 @@ window.QWFolge=(function(){
 
   /* ---- Aufklappbarer Abschnitt (Titel endet mit [h:mm–h:mm]) ---- */
   api.istAbschnitt=b=>!!(b.liste&&/\[\d{1,2}:\d\d(?:\s*[–-]\s*\d{1,2}:\d\d)?\]\s*$/.test(b.titel||''));
-  api.abschnitt=function(b){
+  api.abschnitt=function(b,pid,rid){
     const m=/\s*\[(\d{1,2}:\d\d)(?:\s*[–-]\s*(\d{1,2}:\d\d))?\]\s*$/.exec(b.titel), t=b.titel.slice(0,m.index);
     const th=b.th&&S.th?S.th:null, c=th&&th.farbe[b.th]?th.farbe[b.th]:'var(--tc,var(--accent))';
     const L=b.liste.slice(), kopf=L.length&&!/^(💬|📌|🔗|📚|❓)/u.test(L[0])?L.shift():'';
     return `<details class="ab-akk" data-von="${m[1]}" data-th="${esc(b.th||'')}" style="--thc:${c}">
       <summary><span class="ab-zeit">${m[1]}${m[2]?'–'+m[2]:''}</span><span class="ab-t">${esc(t)}</span>${th&&th.name[b.th]?`<span class="ab-th">${esc(th.name[b.th])}</span>`:''}<span class="ab-pf" aria-hidden="true"></span></summary>
-      <div class="ab-k">${kopf?`<p class="ab-lead">${inl(kopf)} <span class="ab-sprung">[${m[1]}]</span></p>`:''}${L.length?`<ul>${L.map(li).join('')}</ul>`:''}</div>
+      <div class="ab-k">${kopf?`<p class="ab-lead">${inl(kopf)} <span class="ab-sprung">[${m[1]}]</span></p>`:''}${L.length?`<ul>${L.map(li).join('')}</ul>`:''}${b.dazu&&api.block?`<div class="ab-dazu">${b.dazu.map(x=>api.block(x,pid,rid)).join('')}</div>`:''}</div>
     </details>`; };
 
   /* ---- Zeitachse ---- */
@@ -165,7 +165,7 @@ window.QWFolge=(function(){
     const band=R.map(x=>`<i class="ue-${x}" style="flex:${n[x]} 1 0" title="${n[x]} ${ST[x][0]}"></i>`).join('');
     const zaehl=b.filter?`<button type="button" class="ue-fb" data-ue-f="" aria-pressed="true">Alle <b>${P.length}</b></button>`+R.map(x=>`<button type="button" class="ue-fb ue-${x}" data-ue-f="${x}" aria-pressed="false">${ST[x][0]}${x==='o'?' ❓':''} <b>${n[x]}</b></button>`).join(''):R.map(x=>stChip(x,n[x])).join('');
     const Z=b.zeige?P.filter(p=>p.top).slice(0,b.zeige):P;
-    const zeilen=Z.map(p=>`<details class="ue-p" data-st="${esc(p.st)}"${b.zeige?'':' open'}><summary><span class="ue-pk">${stChip(p.st)}<span class="ue-pth">${esc(p.th||'')}</span></span><i class="ue-pf" aria-hidden="true"></i><strong>${inl(p.a)}</strong></summary>
+    const zeilen=Z.map((p,i)=>`${b.gruppen&&(i===0||Z[i-1].th!==p.th)?`<h4 class="ue-gh">${esc(p.th||'')} <small>${Z.filter(x=>x.th===p.th).length} Punkte</small></h4>`:''}<details class="ue-p" data-st="${esc(p.st)}"${b.zeige||b.zu?'':' open'}><summary><span class="ue-pk">${stChip(p.st)}<span class="ue-pth">${esc(p.th||'')}</span></span><i class="ue-pf" aria-hidden="true"></i><strong>${inl(p.a)}</strong></summary>
       <div class="ue-pb"><p>${inl(p.s)}</p><small>${p.f?'['+esc(p.f)+'] ':''}${p.q?inl(p.q):''}</small></div></details>`).join('');
     return `<section class="ue-bil"${b.filter?' data-ue-bil="1"':''}>${b.titel?`<h3 class="ue-h">${esc(b.titel)}</h3>`:''}${b.text?`<p class="ue-bt">${inl(b.text)}</p>`:''}
       <div class="ue-bband">${band}</div><div class="ue-filter">${zaehl}</div>

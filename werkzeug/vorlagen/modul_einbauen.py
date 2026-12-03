@@ -29,7 +29,7 @@ neu="""function block(b, pid, rid){
   if(b.typ==='bilanz') return QWFolge.bilanz(b,pid);
   if(b.typ==='diagramme') return QWFolge.diagramme(b,pid,rid);
   if(b.typ==='klapp') return QWFolge.klapp(b,pid,rid);
-  if(b.typ==='abschnitt'&&QWFolge.istAbschnitt(b)) return QWFolge.abschnitt(b);
+  if(b.typ==='abschnitt'&&QWFolge.istAbschnitt(b)) return QWFolge.abschnitt(b,pid,rid);
   if(b.typ==='text')"""
 if 'QWFolge.folge(b,pid)' not in h:
     assert alt in h; h=h.replace(alt,neu,1)
@@ -58,4 +58,5 @@ if "QWFolge.klapp(b,pid,rid)" not in h:
 if 'QWFolge.block=block' not in h:
     alt="QWFolge.inline=inline; QWFolge.start(p,pre);"; assert alt in h
     h=h.replace(alt,"QWFolge.inline=inline; QWFolge.block=block; QWFolge.start(p,pre);",1)
+h=h.replace("return QWFolge.abschnitt(b);","return QWFolge.abschnitt(b,pid,rid);",1)
 open(Q,'w').write(h); print('modul ok')

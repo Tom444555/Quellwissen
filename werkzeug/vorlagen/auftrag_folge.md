@@ -39,6 +39,16 @@ Begriffe, Zahlen, Zeitleiste, Spannungen/Gegenfragen des Gastgebers Ben, Abgleic
 - Inline-Formate: `**fett**`, `[Titel](https://…)`, interne Links wie oben. In `baum`-Knoten KEINE `{{…}}`-Links.
 - Fundstellen immer als `[h:mm]` oder `[h:mm–h:mm]` (Halbgeviertstrich –). Die App macht daraus Sprungmarken ins Video.
 
+## Seit 03.12.2026 gilt der neue Aufbau (von Tom freigegeben)
+
+Die Beschreibung der vier Reiter weiter unten ist der ältere Aufbau. Für jedes **neue** Video gilt:
+- Bausteine und Reihenfolge je Reiter: `werkzeug/HANDBUCH.md`, Abschnitt „Folgen-Modul“, Punkt „Neuer Aufbau – Standard“ (`sed -n` auf diesen Abschnitt, nicht die ganze Datei lesen).
+- Muster zum Abschauen: `werkzeug/gen/nehls/gen_grenzwerte.py` (Themenkarten `themenfelder`, Diagramm-Umschalter `diagramme`, `skala`, `groessen`, Abgleich als `bilanz`-Punkte mit Stand g/t/u/o, Diagramm im Abschnitt über `dazu`, Verzeichnisse und Prüfstand in `klapp`).
+- Reiter-Titel kurz: „G: Überblick“, „G: Gespräch“, „G: Zeitachse“, „G: Abgleich“.
+- Abgleich nicht mehr als Tabelle, sondern als Punkte `{th, f, st, a, s, q, top}`: `a` = Aussage im Gespräch (bei Aussagen des Gastgebers „[Gesprächspartner]“ voranstellen), `s` = was Fachstellen und Daten sagen (zwei bis vier kurze Sätze, Entlastendes im selben Absatz), `q` = geprüfte Links, `st` = g deckt sich · t teils · u Unterschied · o offen ❓. Kein Urteil, wer Recht hat. Sechs bis acht Punkte mit `top` für den Überblick.
+- Jede im Gespräch genannte Zahl ins Zahlen-Verzeichnis (Reiter Zeitachse) mit dem Stand des Abgleichs.
+- Lieferung wie bisher (`folge.json` mit vier Reitern + `z_<K>.js`); alles Übrige (Regeln für Inhalt, Zitate, Prüfstand, Zeichnungen) gilt unverändert.
+
 ## Neuer Aufbau je Folge: vier Reiter (Kürzel `K` wird dir genannt; Gast-Präfix `G` = Nachname)
 Reiter-Titel beginnen IMMER mit „G: “.
 
