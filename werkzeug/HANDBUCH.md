@@ -371,9 +371,9 @@ Alles steht an **einer** Stelle: `quelle/gruenwissen.html`, Skript `<script id="
 - Erledigt am 12.11. spät: Regenauer-Reiter „Kernideen“ (jetzt 11 Leitgedanken) und „Seine Sicht“ um die drei REALTALK-Gespräche ergänzt (`werkzeug/gen/regenauer/ergaenzen_kernideen.py`, nur aus den vorhandenen Auswertungen, keine neue Recherche).
 - Noch offen aus früheren Übergaben: Skill `quellwissen` um A-11, A-12 und Nehls als Sammelstelle ergänzen (propose_skills); Veröffentlichungsdaten der REALTALK-Videos; sonst wie „Übergabe 12.11.2026 (Vormittag 2)“.
 
-## Übergabe für einen neuen Chat (Stand 03.12.2026, nachmittags)
+## Übergabe für einen neuen Chat (Stand 03.12.2026, abends)
 
-**Zum Einstieg im neuen Chat genügt:** „Quellwissen: Lies die Übergabe im HANDBUCH (Stand 03.12.2026, nachmittags) und …“ – dann den Wunsch nennen.
+**Zum Einstieg im neuen Chat genügt:** „Quellwissen: Lies die Übergabe im HANDBUCH (Stand 03.12.2026, abends) und …“ – dann den Wunsch nennen.
 
 **Live** (main, Artefakt https://claude.ai/artifact/4S4cX2HVguLaU8dmgRpXC4, Pages). Plan: Pro. Tom hat am 03.12. mittags viel auf einmal beauftragt („1, 2 und 4“, dazu neun Transkripte) und ausdrücklich gesagt: bei Volumen-Ende Erinnerung setzen und nahtlos weitermachen. Deshalb ausnahmsweise je langes Transkript ein Helfer („opus“), höchstens zwei gleichzeitig.
 
@@ -391,15 +391,20 @@ Alles steht an **einer** Stelle: `quelle/gruenwissen.html`, Skript `<script id="
 - Helfer-Auftrag für den neuen Aufbau: `werkzeug/vorlagen/auftrag_video_neu.md` (für andere Autoren Namen und Autor-Id ersetzen). Im Einzelauftrag nennen: Ordner, Transkript, Video-Daten, Kürzel, Titel-Präfix, Seed-Basis, Richtwerte, Hörfehler. Helfer brauchen für WebFetch Toms Freigabe in der App – sonst bleiben Quellen „nicht geöffnet“.
 - Einbau je Video: Dateien nach `werkzeug/gen/<autor>/` kopieren → `zeichnung_einbauen.py z_<K>.js` → `gen_<K>.py` → `rahmen_<autor>.py` → `alles.sh` → Sichtprüfung bei 420 px → veröffentlichen.
 
-**In Arbeit am 03.12. nachmittags (Stand dieser Notiz; was davon online ist, zeigt „Was ist neu“ und `git log`):**
-- A-13: `matze` (Hotel Matze, 2:53), `summit` (EntrepreneurshipTV, Vortrag „KI und die Menschwerdung des Affen“, 0:51), `jost` (Peter Samuel Jost, „Glücklich und lebendig werden“, 1:48), `interview` (Kanal Gerald Huether, „Was uns glücklich und lebendig macht | Wir informieren uns zu Tode“, 1:48).
-- Neu A-14 `mausfeld` (Rainer Mausfeld): `kenfm` (KenFM-Gespräch „Warum schweigen die Lämmer“, 1:38), `machteliten` (Vortrag „Die Angst der Machteliten vor dem Volk“, 1:38).
-- Neu A-15 `kenfm` (Kanal KenFM): `senf` (Bernd Senf, „Der Nebel um das Geld“, 3:10). Von Tom so bestätigt („Mach es so“).
-- Transkripte liegen nicht im Repo; fehlt eines in einer neuen Sitzung, Tom um erneutes Hochladen bitten.
+**4. Alle neun Transkripte vom 03.12. sind eingebaut und live (Stand 03.12.2026, 18 Uhr):**
+- **A-13 `huether`** – fünf Videos: `ungeskriptet` (verschoben), `schmidt` (Tobias Schmidt, 1:48), `matze` (Hotel Matze, 2:53), `summit` (Vortrag „KI und die Menschwerdung des Affen“, EntrepreneurshipTV, 0:51), `jost` (Peter Samuel Jost, „Glücklich und lebendig werden“, 1:48). Das Transkript „Was uns glücklich und lebendig macht | Interview: Wir informieren uns zu Tode“ (Kanal Gerald Huether) ist dasselbe Gespräch wie `jost` (51 % gleiche Wortfolgen) – nur einmal ausgewertet, zweite Fassung im Steckbrief, unter Web und Quellen verlinkt (`ZWEIT` in `rahmen_huether.py`).
+- **A-14 `mausfeld`** (Rainer Mausfeld, Gruppe „Gehirn & Gesellschaft“) – Rahmen `werkzeug/gen/mausfeld/rahmen_mausfeld.py` (Person, Stationen, „Stimmen zu Person und Werk“, Seine Sicht), Videos `kenfm` (KenFM-Gespräch „Warum schweigen die Lämmer“, 1:38; Skizzen heißen `mkenfm_…`) und `machteliten` (Vortrag „Die Angst der Machteliten vor dem Volk“, 1:38).
+- **A-15 `kenfm`** (Kanal KenFM, Gruppe „Podcasts & Gespräche“) – Rahmen `werkzeug/gen/kenfm/rahmen_kenfm.py` (Reiter „Kanal“ mit Stationen und „Stimmen zum Kanal“, „Gespräche“), Video `senf` (Bernd Senf, „Der Nebel um das Geld“, 3:10). Von Tom so bestätigt („Mach es so“). Gespräche mit Mausfeld stehen bei A-14.
+- Je Video liegt der Helfer-Bericht als `bericht_<K>.md` neben dem Generator: Quellenliste mit „geöffnet ja/nein“, Offenes, Weggelassenes. **Die Auswertungen der acht neuen Videos beruhen auf Helfer-Arbeit;** selbst geprüft wurden Aufbau, Stichproben der Abgleich-Punkte, alle Skizzen und die Bedienung bei 420 px. Viele Punkte stehen als „offen ❓“, weil PubMed, YouTube und einige Behördenseiten für die Helfer gesperrt waren.
+- Nachgebessert nach der Prüfung: drei Marken vorsichtiger gesetzt (g → t: „Kartellparteien“, Mises-Zitat, Geldschöpfungsmultiplikator); im KenFM-Rahmen eine Wikipedia-Archivkopie als Quelle durch evangelisch.de (24.11.2011) ersetzt und drei damit allein belegte Stimmen herausgenommen (stehen als ❓ offen); Skizzen-Fehler behoben (`R()` ist Runden, nicht Zufall – steht jetzt in der Auftragsvorlage; bei jedem Einbau `grep -c "R()" z_*.js`).
+- **Offen bei den neuen Einträgen ❓:** Veröffentlichungsdaten fast aller Videos; Namen einzelner Gastgeber (Schmidt, Jost: aus dem Kanalnamen geschlossen; Moderatorin des Summits); Mausfelds Geburtsdatum und seine Antwort auf Kritik; Betreiber von „KenFM Classics“; weitere Stimmen zu KenFM an der Originalquelle; die einzelnen ❓-Punkte je Video (Reiter Abgleich, „Offen geblieben“).
+- Volumen: Am 03.12. um ca. 13:35 Uhr war das 5-Stunden-Limit erreicht (Reset 14:30); drei Helfer wurden unterbrochen und nach der Erinnerung um 16:50 Uhr mit SendMessage fortgesetzt – das hat ohne Verlust funktioniert.
+
+**Nächste Schritte – erst nach Toms Wunsch:** Marken bei den älteren Folgen (siehe 1.); offene Punkte der neuen Videos nachrecherchieren (am besten, wenn Tom die WebFetch-Freigaben in der App bestätigt); Stimmen zu Hüther; A-03 Krall und die Reiter „Videos“ neu auswerten (Transkripte nötig).
 
 **Wartet weiter auf Toms Freigabe:** kompakte Ampel-Übersicht im Planer (Zweig `vorschau-ampel`; vor dem Zusammenführen neu aufsetzen).
 **Nicht geprüft:** am echten iPhone/iPad/Android. Projekt-Dokument nicht aktualisiert (Werkzeug fehlte).
-**Durchlauf aller Folgen** (`folgen_durchlauf.js`) nach dem Umzug: Probleme 0, JS-Fehler 0 (03.12., 12:20 Uhr); nach den neuen Videos wiederholen.
+**Durchlauf aller Folgen** (`folgen_durchlauf.js`) mit Hüther und Mausfeld: Probleme 0, JS-Fehler 0 (03.12., 17:40 Uhr, 203 Tafeln); das Senf-Gespräch wurde einzeln bei 420 px geprüft.
 
 ## Übergabe 03.12.2026 (mittags)
 
