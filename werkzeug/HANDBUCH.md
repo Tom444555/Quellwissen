@@ -371,7 +371,37 @@ Alles steht an **einer** Stelle: `quelle/gruenwissen.html`, Skript `<script id="
 - Erledigt am 12.11. spät: Regenauer-Reiter „Kernideen“ (jetzt 11 Leitgedanken) und „Seine Sicht“ um die drei REALTALK-Gespräche ergänzt (`werkzeug/gen/regenauer/ergaenzen_kernideen.py`, nur aus den vorhandenen Auswertungen, keine neue Recherche).
 - Noch offen aus früheren Übergaben: Skill `quellwissen` um A-11, A-12 und Nehls als Sammelstelle ergänzen (propose_skills); Veröffentlichungsdaten der REALTALK-Videos; sonst wie „Übergabe 12.11.2026 (Vormittag 2)“.
 
-## Übergabe für einen neuen Chat (Stand 03.12.2026, mittags)
+## Übergabe für einen neuen Chat (Stand 03.12.2026, nachmittags)
+
+**Zum Einstieg im neuen Chat genügt:** „Quellwissen: Lies die Übergabe im HANDBUCH (Stand 03.12.2026, nachmittags) und …“ – dann den Wunsch nennen.
+
+**Live** (main, Artefakt https://claude.ai/artifact/4S4cX2HVguLaU8dmgRpXC4, Pages). Plan: Pro. Tom hat am 03.12. mittags viel auf einmal beauftragt („1, 2 und 4“, dazu neun Transkripte) und ausdrücklich gesagt: bei Volumen-Ende Erinnerung setzen und nahtlos weitermachen. Deshalb ausnahmsweise je langes Transkript ein Helfer („opus“), höchstens zwei gleichzeitig.
+
+**1. Marken nachgetragen – A-01 `realtalk25`** (34 Punkte: 4 deckt sich · 19 teils · 6 Unterschied · 5 offen; 8 mit `top`): Skript `werkzeug/gen/nehls/marken_realtalk25.py` (wiederholbar; Muster für alle übrigen älteren Folgen: Liste Fundstelle → Stand, `TOP`, `THEMA` für falsch einsortierte Punkte). Dazu „Abgleich auf einen Blick“ im Überblick, Zähler je Themenkarte, „⚡ In 30 Sekunden“ (vier Zeilen), sechs Diagramme in den Abschnitten (`dazu`; Kurs-Diagramm dort mit eigener Id `…-ab`), zwei neue Balken-Vergleiche (Lithium im Blut, Vitamin D am Tag) nur aus Zahlen des Abgleichs.
+- **Fehlen noch:** Marken bei den übrigen 28 älteren Folgen (A-04 2, A-08 8, A-09 3, A-10 1, A-11 5, A-12 8, A-13 `ungeskriptet` 1) – rund 620 Punkte; dort auch „In Kürze“ kürzen und Diagramme in die Abschnitte.
+
+**2. Offene Punkte des Nehls-Videos `grenzwerte` nachrecherchiert** (im Generator `gen_grenzwerte.py` eingetragen, Belege per Websuche, nicht alle Seiten geöffnet):
+- geklärt: 183,7 Mrd. Euro = Verteidigungsetat 2030 im Finanzplan der Bundesregierung (Berichte Juli 2026; gehört zum 3,5-%-Ziel); 47 Cent passen zu den Steuern des Bundes 2025 (rund 390 Mrd. Euro) – Ausgaben 2030 neben Einnahmen 2025; STIKO-Empfehlung für Schwangere 10.09.2021, veröffentlicht 17.09.2021; AfD-Antrag 19/20118: Ausschuss empfahl am 01.07.2020 die Ablehnung (Drucksache 19/20709); WHO-Bericht 1996: Lithium steht nach dem Inhaltsverzeichnis bei den acht Elementen der dritten Gruppe.
+- **weiter offen ❓:** Name des Gesprächspartners (Suche ohne Treffer), Anfragen an die EU-Kommission, Schreiben der Hirnliga, Statistik 5 %/50 % bei Omega-3, Lithium-Zufuhr in Deutschland, 27 Cent je Softdrink, Abstimmung im Plenum, Wortlaut des Lauterbach-Beitrags, Steuern des Bundes 2030.
+
+**3. Neue Sammelstelle A-13 `huether` (Gerald Hüther)** – Gruppe „Gehirn & Gesellschaft“ in `QW_KONFIG`.
+- Rahmen: `werkzeug/gen/huether/rahmen_huether.py` (Person, Seine Sicht, Videos, Web, Quellen; wiederholbar; nach jedem neuen Video erneut laufen lassen – „Seine Sicht“ entsteht aus dem roten Faden jedes Videos, „Was ist neu“ und „Ausgewertete Videos“ zählen mit). Skizzen der Person: `z_huetherp.js`.
+- Das {ungeskriptet}-Gespräch („Deshalb fühlst du dich schlecht“) ist von A-08 hierher verschoben: Reiter `ungeskriptet…`, Titel „Ungeskriptet: …“. Tom schickte das Transkript am 03.12. erneut; es wurde NICHT neu ausgewertet (Tom informiert, kein Widerspruch).
+- Neue Videos im neuen Aufbau, je Video ein Generator `werkzeug/gen/huether/gen_<K>.py` + `z_<K>.js` + `bericht_<K>.md` (Helfer-Bericht mit Quellenliste „geöffnet ja/nein“): `schmidt` (Tobias Schmidt, 1:48; 28 Abschnitte, 24 Punkte, 7 Diagramme – viele Punkte „offen“, weil PubMed und YouTube für den Helfer gesperrt waren).
+- Helfer-Auftrag für den neuen Aufbau: `werkzeug/vorlagen/auftrag_video_neu.md` (für andere Autoren Namen und Autor-Id ersetzen). Im Einzelauftrag nennen: Ordner, Transkript, Video-Daten, Kürzel, Titel-Präfix, Seed-Basis, Richtwerte, Hörfehler. Helfer brauchen für WebFetch Toms Freigabe in der App – sonst bleiben Quellen „nicht geöffnet“.
+- Einbau je Video: Dateien nach `werkzeug/gen/<autor>/` kopieren → `zeichnung_einbauen.py z_<K>.js` → `gen_<K>.py` → `rahmen_<autor>.py` → `alles.sh` → Sichtprüfung bei 420 px → veröffentlichen.
+
+**In Arbeit am 03.12. nachmittags (Stand dieser Notiz; was davon online ist, zeigt „Was ist neu“ und `git log`):**
+- A-13: `matze` (Hotel Matze, 2:53), `summit` (EntrepreneurshipTV, Vortrag „KI und die Menschwerdung des Affen“, 0:51), `jost` (Peter Samuel Jost, „Glücklich und lebendig werden“, 1:48), `interview` (Kanal Gerald Huether, „Was uns glücklich und lebendig macht | Wir informieren uns zu Tode“, 1:48).
+- Neu A-14 `mausfeld` (Rainer Mausfeld): `kenfm` (KenFM-Gespräch „Warum schweigen die Lämmer“, 1:38), `machteliten` (Vortrag „Die Angst der Machteliten vor dem Volk“, 1:38).
+- Neu A-15 `kenfm` (Kanal KenFM): `senf` (Bernd Senf, „Der Nebel um das Geld“, 3:10). Von Tom so bestätigt („Mach es so“).
+- Transkripte liegen nicht im Repo; fehlt eines in einer neuen Sitzung, Tom um erneutes Hochladen bitten.
+
+**Wartet weiter auf Toms Freigabe:** kompakte Ampel-Übersicht im Planer (Zweig `vorschau-ampel`; vor dem Zusammenführen neu aufsetzen).
+**Nicht geprüft:** am echten iPhone/iPad/Android. Projekt-Dokument nicht aktualisiert (Werkzeug fehlte).
+**Durchlauf aller Folgen** (`folgen_durchlauf.js`) nach dem Umzug: Probleme 0, JS-Fehler 0 (03.12., 12:20 Uhr); nach den neuen Videos wiederholen.
+
+## Übergabe 03.12.2026 (mittags)
 
 **Zum Einstieg im neuen Chat genügt:** „Quellwissen: Lies die Übergabe im HANDBUCH (Stand 03.12.2026, mittags) und …“ – dann den Wunsch nennen (z. B. „trag die Marken beim älteren Nehls-Gespräch nach“ oder ein neues Transkript hochladen).
 
