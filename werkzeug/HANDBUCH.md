@@ -371,14 +371,15 @@ Alles steht an **einer** Stelle: `quelle/gruenwissen.html`, Skript `<script id="
 - Erledigt am 12.11. spät: Regenauer-Reiter „Kernideen“ (jetzt 11 Leitgedanken) und „Seine Sicht“ um die drei REALTALK-Gespräche ergänzt (`werkzeug/gen/regenauer/ergaenzen_kernideen.py`, nur aus den vorhandenen Auswertungen, keine neue Recherche).
 - Noch offen aus früheren Übergaben: Skill `quellwissen` um A-11, A-12 und Nehls als Sammelstelle ergänzen (propose_skills); Veröffentlichungsdaten der REALTALK-Videos; sonst wie „Übergabe 12.11.2026 (Vormittag 2)“.
 
-## Übergabe für einen neuen Chat (Stand 03.12.2026, abends)
+## Übergabe für einen neuen Chat (Stand 04.12.2026, morgens)
 
-**Zum Einstieg im neuen Chat genügt:** „Quellwissen: Lies die Übergabe im HANDBUCH (Stand 03.12.2026, abends) und …“ – dann den Wunsch nennen.
+**Zum Einstieg im neuen Chat genügt:** „Quellwissen: Lies die Übergabe im HANDBUCH (Stand 04.12.2026, morgens) und …“ – dann den Wunsch nennen.
 
 **Live** (main, Artefakt https://claude.ai/artifact/4S4cX2HVguLaU8dmgRpXC4, Pages). Plan: Pro. Tom hat am 03.12. mittags viel auf einmal beauftragt („1, 2 und 4“, dazu neun Transkripte) und ausdrücklich gesagt: bei Volumen-Ende Erinnerung setzen und nahtlos weitermachen. Deshalb ausnahmsweise je langes Transkript ein Helfer („opus“), höchstens zwei gleichzeitig.
 
 **1. Marken nachgetragen – A-01 `realtalk25`** (34 Punkte: 4 deckt sich · 19 teils · 6 Unterschied · 5 offen; 8 mit `top`): Skript `werkzeug/gen/nehls/marken_realtalk25.py` (wiederholbar; Muster für alle übrigen älteren Folgen: Liste Fundstelle → Stand, `TOP`, `THEMA` für falsch einsortierte Punkte). Dazu „Abgleich auf einen Blick“ im Überblick, Zähler je Themenkarte, „⚡ In 30 Sekunden“ (vier Zeilen), sechs Diagramme in den Abschnitten (`dazu`; Kurs-Diagramm dort mit eigener Id `…-ab`), zwei neue Balken-Vergleiche (Lithium im Blut, Vitamin D am Tag) nur aus Zahlen des Abgleichs.
-- **Fehlen noch:** Marken bei den übrigen 28 älteren Folgen (A-04 2, A-08 8, A-09 3, A-10 1, A-11 5, A-12 8, A-13 `ungeskriptet` 1) – rund 620 Punkte; dort auch „In Kürze“ kürzen und Diagramme in die Abschnitte.
+- **04.12.2026: A-04 Ganser fertig** (`video` 28 Punkte: 11 deckt sich · 10 teils · 6 Unterschied · 1 offen; `giganten` 20 Punkte: 11 · 7 · 2 · 0) – Skript `werkzeug/gen/ganser/marken_ganser.py`. Dafür gibt es jetzt das Werkzeug **`werkzeug/vorlagen/marken_lib.py`**: je Folge nur noch Listen `MARKEN` (Anfang der Aussage → Stand), `TOP`, `THEMA`, `KURZ` (vier Zeilen), `DAZU` (Abschnitt → Tafel); es setzt Marken, Filter, Zähler je Themenkarte, „Abgleich auf einen Blick“, „⚡ In 30 Sekunden“ und hängt die Diagramme in die Abschnitte. Vorgehen: Punkte der Folge in eine Datei schreiben und ganz lesen, dann die Listen füllen.
+- **Fehlen noch:** Marken bei 26 älteren Folgen (A-08 8, A-09 3, A-10 1, A-11 5, A-12 8, A-13 `ungeskriptet` 1) – rund 570 Punkte; dort auch „In Kürze“ kürzen und Diagramme in die Abschnitte.
 
 **2. Offene Punkte des Nehls-Videos `grenzwerte` nachrecherchiert** (im Generator `gen_grenzwerte.py` eingetragen, Belege per Websuche, nicht alle Seiten geöffnet):
 - geklärt: 183,7 Mrd. Euro = Verteidigungsetat 2030 im Finanzplan der Bundesregierung (Berichte Juli 2026; gehört zum 3,5-%-Ziel); 47 Cent passen zu den Steuern des Bundes 2025 (rund 390 Mrd. Euro) – Ausgaben 2030 neben Einnahmen 2025; STIKO-Empfehlung für Schwangere 10.09.2021, veröffentlicht 17.09.2021; AfD-Antrag 19/20118: Ausschuss empfahl am 01.07.2020 die Ablehnung (Drucksache 19/20709); WHO-Bericht 1996: Lithium steht nach dem Inhaltsverzeichnis bei den acht Elementen der dritten Gruppe.
