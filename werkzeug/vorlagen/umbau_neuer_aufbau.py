@@ -128,7 +128,7 @@ def umbau(U, k):
             for z in b['zeilen']:
                 a = z[0]; f = ''; th = None
                 x = re.search(r'\s*\[((?:\d{1,2}:\d\d)(?:[\s,;–-]+\d{1,2}:\d\d)*)\]\.?\s*$', a)
-                if x: f = x.group(1); a = a[:x.start()].rstrip()
+                if x: f = x.group(1); a = a[:x.start()].rstrip(' ,;')
                 zt = ZEIT.search(f) or ZEIT.search(z[0])
                 if zt: th = thema_bei(int(zt.group(1)) * 60 + int(zt.group(2)))
                 if a and a[-1] not in '.!?“"': a += '.'
