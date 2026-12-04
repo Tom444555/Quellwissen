@@ -125,7 +125,7 @@ h = h[:m.start(2)] + json.dumps(d, ensure_ascii=False, separators=(',', ':')).re
 
 # ---- QW_KONFIG: Gruppe, Sprungziel, „Was ist neu“ ----
 h = h.replace('#a-ungeskriptet-huether', '#a-huether-ungeskriptet')
-if "ids:['huether']" not in h:
+if "ids:['huether'" not in h:   # auch erkennen, wenn die Gruppe inzwischen weitere Autoren enthält (z. B. mausfeld)
     alt_g = "{t:'Gesundheit & Ernährung',ids:['nehls','kowallik','wolff']},"; assert alt_g in h
     h = h.replace(alt_g, alt_g + "\n    {t:'Gehirn & Gesellschaft',ids:['huether']},", 1)
 titel = ["{ungeskriptet}" if 'ungeskriptet' in (next(b for b in r['bloecke'] if b['typ'] == 'folge').get('kanal', '')) else next(b for b in r['bloecke'] if b['typ'] == 'folge').get('kanal', '') for r in erste]

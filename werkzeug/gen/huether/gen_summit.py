@@ -9,6 +9,10 @@ from bausteine import *
 K = "summit"; G = "Summit"; AUTOR = "huether"
 Q = os.environ.get('QW_Q', 'quelle/gruenwissen.html')
 URL = "https://www.youtube.com/watch?v=KoEM_HRwTI0"
+SCHULTZ = "https://doi.org/10.31887/DCNS.2016.18.1/wschultz"
+CHARB = "https://doi.org/10.1016/j.neuropharm.2013.08.028"
+GHITZA = "https://doi.org/10.1016/j.neubiorev.2009.11.009"
+HEIMLER = "https://doi.org/10.1016/j.neubiorev.2020.06.034"
 VT = "Video: Gerald Hüther – KI und die Menschwerdung des Affen | Summit 2026 – Kanal EntrepreneurshipTV"
 L = lambda t, u: "[%s](%s)" % (t, u)
 ABG = "{{a:huether-" + K + "abgleich|Abgleich}}"
@@ -64,9 +68,9 @@ P = [
  dict(th="hirn", f="0:19", st="t", top=1, a="Das Gehirn strebt immer den Zustand an, in dem es am wenigsten Energie verbraucht; deshalb greifen wir so gern zu kurzfristigen Lösungen.",
       s="Belegt ist der hohe Bedarf: rund 2 % des Körpergewichts, rund 20 % des Ruheumsatzes. Die Max-Planck-Gesellschaft beschreibt zudem, dass Nervenimpulse sehr sparsam ablaufen. Dass Energiesparen das ordnende Prinzip ist und Verführbarkeit erklärt, ist Hüthers Modell [seine Sicht]; dieselbe Idee steht im " + SCH + ".",
       q=L("BioNumbers, nach Attwell und Laughlin 2001", BION) + " · " + L("Max-Planck-Gesellschaft, 10.09.2009", MPGE)),
- dict(th="hirn", f="0:21", st="o", a="Findet man eine Lösung, schütten Nervenzellen im Mittelhirn Botenstoffe aus, die „wie Dünger“ wirken; die Netzwerke bauen sich zeitlebens um.",
-      s="❓ Nicht geprüft: Fachartikel dazu (PubMed, PMC) waren in dieser Sitzung nur hinter einer Browser-Prüfung erreichbar. Die Aussage bleibt offen.",
-      q="–"),
+ dict(th="hirn", f="0:21", st="t", a="Findet man eine Lösung, schütten Nervenzellen im Mittelhirn Botenstoffe aus, die „wie Dünger“ wirken; die Netzwerke bauen sich zeitlebens um.",
+      s="Laut Übersichtsarbeit (Schultz 2016) melden die meisten Dopamin-Nervenzellen im Mittelhirn eine Belohnung, die besser ausfällt als erwartet; das ist grundlegend für Lernen und wirkt auf die Plastizität der Nervenzellen. Wachstumsfaktoren wie BDNF sind auch bei Erwachsenen wichtig für Lernen und synaptische Plastizität (Ghitza u. a. 2010). Die Formbarkeit nimmt mit dem Alter ab, lässt sich aber über die ganze Lebensspanne wieder anstoßen (Heimler und Amedi 2020). „Dünger“ ist Hüthers Bild [seine Sicht].",
+      q=L("Schultz, Dialogues in Clinical Neuroscience 2016", SCHULTZ) + " · " + L("Ghitza u. a., Neurosci Biobehav Rev 2010", GHITZA) + " · " + L("Heimler und Amedi, Neurosci Biobehav Rev 2020", HEIMLER)),
  dict(th="verf", f="0:06", st="o", a="Ein Hersteller von VR-Brillen in Frankfurt habe ihm vor rund 20 Jahren gesagt, die Entwicklung bezahle die Pornoindustrie.",
       s="❓ Ein persönliches Gespräch; eine Quelle zur Finanzierung der VR-Entwicklung wurde nicht geprüft.",
       q="–"),
@@ -76,9 +80,9 @@ P = [
  dict(th="verf", f="0:22", st="t", top=1, a="In Japan haben junge Menschen kaum noch Sex miteinander, weil sie Angst voreinander haben und nur noch mit VR-Brillen umgehen.",
       s="Japans amtliche Erhebung zeigt: 2010 hatten 36,2 % der unverheirateten Männer und 38,7 % der Frauen von 18 bis 34 noch keine sexuelle Erfahrung – mehr als 2005, aber weniger als 1987. Eine Studie mit Daten bis 2015 findet einen Anstieg seit 1992 und einen Zusammenhang mit geringem Einkommen; rund 80 % der Betroffenen wollten heiraten. VR-Brillen oder Angst als Ursache untersucht keine der Quellen ❓.",
       q=L("IPSS 2010, Tab. 2-2", IPSS) + " · " + L("Ghaznavi u. a. 2019", GHAZ)),
- dict(th="verf", f="0:27", st="o", a="Drogen wie Heroin wirken über die körpereigenen Opiate und versetzen die Netzwerke in einen scheinbaren Glückszustand.",
-      s="❓ Nicht geprüft (Fachdatenbanken in dieser Sitzung nicht erreichbar). Hier steht keine Bewertung von Wirkung oder Risiko.",
-      q="–"),
+ dict(th="verf", f="0:27", st="t", a="Drogen wie Heroin wirken über die körpereigenen Opiate und versetzen die Netzwerke in einen scheinbaren Glückszustand.",
+      s="Laut Übersichtsarbeit (Charbogne u. a. 2014) ist das körpereigene Opioid-System Teil des Belohnungskreises; seine Rezeptoren binden körpereigene Stoffe wie β-Endorphin. Genetische Studien zeigen den μ-Opioid-Rezeptor dieses Systems als Hauptangriffspunkt von Morphin und Heroin. Den „scheinbaren Glückszustand“ der Netzwerke untersucht die Arbeit nicht ❓. Hier steht keine Bewertung von Wirkung oder Risiko.",
+      q=L("Charbogne u. a., Neuropharmacology 2014", CHARB)),
  dict(th="ki", f="0:25", st="t", top=1, a="Wer seine Texte, Suchen und sein Wissen ganz der KI überlässt, verliert diese Fähigkeiten – „dann brauche ich am Ende kein Gehirn mehr“.",
       s="Eine Befragung von 666 Menschen in Großbritannien (2025) fand: Wer KI-Werkzeuge häufiger nutzt, lagert mehr Denkarbeit aus (r = 0,72) und schneidet beim kritischen Denken schwächer ab (r = −0,68); Jüngere nutzten KI am meisten. Die Studie beruht auf Selbstauskünften und zeigt Zusammenhänge, keine Ursache; der Autor fordert Langzeitstudien. 2025 erschien eine Korrektur.",
       q=L("Gerlich 2025, Societies", GERL)),
@@ -490,7 +494,7 @@ offen = abs_("❓ Offen geblieben", [
     "Veröffentlichungsdatum des Videos; Name der Moderatorin; genauer Tag des Vortrags (wohl 18.10.2026).",
     "Kopplung von Haut- und Hirnreifung über das Ektoderm: keine Quelle gefunden.",
     "Bonobos „vorn nackt“: nicht geprüft.",
-    "Botenstoffe im Mittelhirn „wie Dünger“, Plastizität, körpereigene Opiate: nicht geprüft (PubMed/PMC nur hinter Browser-Prüfung).",
+    "Ausschüttung der Botenstoffe gerade beim Finden einer Lösung: in den Übersichtsarbeiten nicht eigens untersucht.",
     "Affenfalle als tatsächliche Jagdweise: nicht belegt.",
     "VR-Entwicklung durch die Pornoindustrie bezahlt: nicht geprüft.",
     "Japan: Werte für 2015 und 2021 der amtlichen Erhebung konnten nicht geöffnet werden; VR-Brillen als Ursache untersucht keine Quelle.",

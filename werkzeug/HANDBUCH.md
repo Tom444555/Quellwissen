@@ -371,9 +371,35 @@ Alles steht an **einer** Stelle: `quelle/gruenwissen.html`, Skript `<script id="
 - Erledigt am 12.11. spät: Regenauer-Reiter „Kernideen“ (jetzt 11 Leitgedanken) und „Seine Sicht“ um die drei REALTALK-Gespräche ergänzt (`werkzeug/gen/regenauer/ergaenzen_kernideen.py`, nur aus den vorhandenen Auswertungen, keine neue Recherche).
 - Noch offen aus früheren Übergaben: Skill `quellwissen` um A-11, A-12 und Nehls als Sammelstelle ergänzen (propose_skills); Veröffentlichungsdaten der REALTALK-Videos; sonst wie „Übergabe 12.11.2026 (Vormittag 2)“.
 
-## Übergabe für einen neuen Chat (Stand 04.12.2026, vormittags)
+## Übergabe für einen neuen Chat (Stand 04.12.2026, 10 Uhr)
 
-**Zum Einstieg im neuen Chat genügt:** „Quellwissen: Lies die Übergabe im HANDBUCH (Stand 04.12.2026, vormittags) und …“ – dann den Wunsch nennen.
+**Zum Einstieg im neuen Chat genügt:** „Quellwissen: Lies die Übergabe im HANDBUCH (Stand 04.12.2026, 10 Uhr) und …“ – dann den Wunsch nennen.
+
+**Live** (main, Artefakt https://claude.ai/artifact/4S4cX2HVguLaU8dmgRpXC4, Pages). Plan: Pro. Tom am 04.12.: „Mach alles fertig, was geht“ – deshalb ausnahmsweise Helfer („opus“) für die großen Pakete.
+
+**1. Alle 37 Folgen haben Marken** (855 Abgleich-Punkte: 196 deckt sich · 448 teils · 96 Unterschied · 115 offen), dazu „Abgleich auf einen Blick“, „⚡ In 30 Sekunden“ (vier Zeilen), Zähler je Themenkarte, Filter und Diagramme in den Abschnitten.
+- Ältere Folgen: je Sammelstelle ein wiederholbares Skript `werkzeug/gen/<autor>/marken_<autor>.py` (ganser, lausen, wikihausen, regenauer, realtalk, ungeskriptet, huether; bei Nehls `marken_realtalk25.py`) mit `werkzeug/vorlagen/marken_lib.py`. Die neuen Videos (seit 03.12.) tragen die Marke im Generator (`st=` in der Liste `P`).
+- Die 22 Folgen vom 04.12. haben fünf Helfer gelesen (Auftrag `werkzeug/vorlagen/auftrag_marken.md`, Auszüge je Folge mit `werkzeug/vorlagen/marken_auszug.py`; rund 100 Punkte je Helfer, fünf Minuten). Selbst geprüft: jede Marke mit Grund gelesen, rund 80 Punkte am Text nachgelesen, 13 Marken vorsichtiger gesetzt, Kurzfassungen in vier Folgen umformuliert. Maßstab dabei: Zitat belegt, aber Jahr oder Zahl falsch → teils; amtliche Feststellung sagt anderes → Unterschied; eigene Beobachtung oder Absicht, zu der rechts nichts steht → offen; Gesundheit im Zweifel streng (Chlordioxid → Unterschied).
+- `wisnewski`: Die Gegenstimme zu WTC 7 war ein Punkt ohne Aussage; sie steht jetzt im Punkt davor (18 Punkte). Das Skript erledigt das wiederholbar.
+
+**2. Offene ❓-Punkte der neuen Videos nachrecherchiert** (zwei Helfer, Auftrag `werkzeug/vorlagen/auftrag_recherche.md`; Änderungen stehen in den Generatoren): 21 von 43 geklärt.
+- Hüther (13 von 27): „Pursuit of Happiness“ steht in der Unabhängigkeitserklärung (→ Unterschied); Botenstoffe, Neuroplastizität, Bindungsforschung, Sesshaftwerdung, FAZ-Abdruck vom 27.06.2000 (sechs Seiten), „Reptilienhirn“ (Cesario u. a. 2020), Bücherzahl → teils, jeweils mit Fachquelle (PubMed, DOI).
+- Mausfeld und KenFM (8 von 11): Netzwerkstudien und Freedom House (125 Wahldemokratien) → deckt sich; John Jay (Zuschreibung durch den Sohn, 1833), USA 1917, Obama (Drohnen, Rüstungsverkäufe), Steuerhinterziehung gegenüber Sozialbudget, Creutz (80/10/10 statt 85/15) → teils.
+- **Bleiben offen (22):** bei Hüther persönliche Gespräche, Deutungen, „die meisten Psychologen“, 120 Grüntöne, Valentin-Zitat, Werratal; Merkel-Rede zu 60 Jahren CDU (Wortlaut nicht gefunden), Lasswell-Satz, Hayek und 1789; alle fünf Nehls-Punkte von `grenzwerte` (EU-Anfragen zu Lithium, Lithium-Zufuhr, Hirnliga, 27 Cent, Omega-3-Statistik).
+- Sieben Schlüsselquellen selbst geöffnet und bestätigt (Monticello, APS/Cesario, HRK-Katalog, bpb/Freedom House, Bureau of Investigative Journalism, Defense One, BMAS); der Rest beruht auf Helfer-Berichten mit „geöffnet: ja“.
+- **Erfahrung:** Helfer bekommen für WebFetch eine Freigabe-Frage in Toms App; bleibt sie unbeantwortet, ist die Seite für sie gesperrt (so bei archives.gov, nida.nih.gov, dnb.de, nationalacademies.org). Das PubMed-Werkzeug läuft bei Helfern ohne Freigabe. Eigene WebFetch-Abrufe (ohne Helfer) gehen ohne Freigabe – Schlüsselquellen deshalb selbst nachprüfen, gesammelt in einem Schritt.
+
+**Behoben am 04.12.:** Satzzeichen-Rest „],.“ an 92 Punkten (Ursache in `umbau_neuer_aufbau.py`); „1 Punkt“ im Folgen-Modul; `rahmen_huether.py` legte die Gruppe „Gehirn & Gesellschaft“ doppelt an, sobald Mausfeld darin stand; `.pyc` nicht mehr eingecheckt.
+**Zu beachten:** Jedes Rahmen-Skript setzt seinen Eintrag in „Was ist neu“ nach oben – nach `rahmen_huether.py` deshalb `rahmen_mausfeld.py` und `rahmen_kenfm.py` laufen lassen, sonst ändert sich die Reihenfolge. `gen_grenzwerte.py` kennt `QW_Q` nicht und schreibt immer in `quelle/gruenwissen.html` (zum Testen in einen Hilfsordner mit Kopie wechseln).
+
+**Nächste Schritte – erst nach Toms Wunsch:** die 22 offenen Punkte der neuen Videos (vor allem Nehls `grenzwerte`) und die 115 offenen Punkte insgesamt; Stimmen zu Hüther; A-03 Krall `video` und die Reiter „Videos“ bei A-01 und A-04 neu auswerten (Transkripte nötig); kleine Textfehler in älteren Punkten (z. B. `corona2`: Film „Genesis 2.0“ 2018/2019, „NATO-Bericht“ gegenüber Buch; `trump`: sechs Punkte ohne Fundstelle).
+**Wartet weiter auf Toms Freigabe:** kompakte Ampel-Übersicht im Planer (Zweig `vorschau-ampel`; vor dem Zusammenführen neu aufsetzen).
+**Nicht geprüft:** am echten iPhone/iPad/Android. Projekt-Dokument nicht aktualisiert (Werkzeug fehlte).
+**Durchlauf aller Folgen** (`folgen_durchlauf.js`, 37 Folgen) nach den Marken: Probleme 0, JS-Fehler 0 (04.12., 09:15 Uhr, 209 Tafeln); nach der Nachrecherche die acht betroffenen Videos einzeln bei 420 px geprüft.
+
+## Übergabe 04.12.2026 (vormittags)
+
+(Älterer Stand; die Einzelheiten zum 03.12. – neue Sammelstellen, Helfer-Berichte, offene Punkte der einzelnen Videos – gelten weiter.)
 
 **Live** (main, Artefakt https://claude.ai/artifact/4S4cX2HVguLaU8dmgRpXC4, Pages). Plan: Pro. Tom hat am 03.12. mittags viel auf einmal beauftragt („1, 2 und 4“, dazu neun Transkripte) und ausdrücklich gesagt: bei Volumen-Ende Erinnerung setzen und nahtlos weitermachen. Deshalb ausnahmsweise je langes Transkript ein Helfer („opus“), höchstens zwei gleichzeitig.
 

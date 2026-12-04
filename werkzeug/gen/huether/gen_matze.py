@@ -8,6 +8,12 @@ from bausteine import *
 
 K = "matze"; G = "Hotel Matze"; AUTOR = "huether"
 URL = "https://www.youtube.com/watch?v=of4WNxLg_6w"
+SCHULTZ = "https://doi.org/10.31887/DCNS.2016.18.1/wschultz"
+CHARB = "https://doi.org/10.1016/j.neuropharm.2013.08.028"
+GHITZA = "https://doi.org/10.1016/j.neubiorev.2009.11.009"
+SPEKA = "https://www.spektrum.de/news/viele-ursprungsgebiete-fuer-den-ackerbau/1200404"
+FAZK = "https://hrk.de/hrk-at-a-glance/library/online-catalogue/export/ich-sah-vor-mir-die-anfaenge-einer-grammatik-der-biologie-dies-ist-die-letzte-sequenz-des-menschlic"
+WISSD = "https://wissenschaft.de/artikel/biotechnologische-aera-in-der-frankfurter-allgemeinen"
 TITEL = "Hirnforscher erklärt, was mit uns los ist - Gerald Hüther"
 L = lambda t, u: "[%s](%s)" % (t, u)
 ABG = "{{a:huether-" + K + "abgleich|Abgleich}}"
@@ -43,9 +49,9 @@ P = [
  dict(th="hirn", f="0:09", st="g", top=1, a="Nach dem Menschen wurde der Fadenwurm entschlüsselt – er hat genauso viele aktive Gene wie der Mensch.",
       s="Die Größenordnung stimmt: Für den Fadenwurm C. elegans wurden 1998 rund 19.100 Gene für Eiweiße gemeldet, für den Menschen 2004 rund 19.600 bestätigte. Die Reihenfolge war umgekehrt: Der Wurm war 1998 entschlüsselt, die fertige Sequenz des Menschen erschien 2004.",
       q=L("NHGRI 1998, C. elegans", CEL) + " · " + L("NHGRI 2004, Humangenom", HGP)),
- dict(th="hirn", f="0:09", st="o", a="Um 2000 druckte die FAZ eine ganze Seite mit den Buchstaben des genetischen Codes ab.",
-      s="❓ Nicht am Original geprüft; auch Datum und Seite des Abdrucks bleiben offen.",
-      q="–"),
+ dict(th="hirn", f="0:09", st="t", a="Um 2000 druckte die FAZ eine ganze Seite mit den Buchstaben des genetischen Codes ab.",
+      s="Ein Bibliothekskatalog verzeichnet in der FAZ vom 27.06.2000 den Beitrag „Ich sah vor mir die Anfänge einer Grammatik der Biologie“: einen dokumentierten Datensatz des menschlichen Genoms, entschlüsselt von Craig Venter, Umfang 6 Seiten. wissenschaft.de (2001) nennt die „seitenlange Veröffentlichung der chemischen Buchstaben eines Genabschnitts“, als der US-Präsident die Entschlüsselung bekannt gab. Der Abdruck umfasste also mehrere Seiten, nicht eine.",
+      q=L("HRK-Bibliothekskatalog: FAZ vom 27.06.2000", FAZK) + " · " + L("wissenschaft.de, 2001", WISSD)),
  dict(th="hirn", f="0:06", st="o", a="Der Glaube an genetisch festgelegte Begabung diente als Begründung für das dreigliedrige Schulsystem [seine Sicht].",
       s="❓ Eine Quelle zur Begründung der Schulstruktur wurde nicht geprüft. Hier steht nur die Aussage des Gesprächs.",
       q="–"),
@@ -58,9 +64,9 @@ P = [
  dict(th="unruhe", f="0:23", st="t", top=1, a="Neu ist, dass man sich im Netz von Hunderten oder Tausenden Gleichgesinnten bestätigen lassen kann – das treibt die Polarisierung.",
       s="Ein großes Experiment auf Facebook (23.377 Nutzer in den USA, Herbst 2020) bestätigt den ersten Teil: Im Mittel stammte rund die Hälfte der Inhalte (50,4 %) aus gleichgesinnten Quellen, nur 14,7 % aus der Gegenseite. Den zweiten Teil stützt es nicht: Wer drei Monate lang ein Drittel weniger Gleichgesinntes sah, war danach nicht messbar weniger polarisiert. Für Deutschland wurde keine vergleichbare Messung geprüft.",
       q=L("Nature 2023, „Like-minded sources on Facebook…“", FB)),
- dict(th="unruhe", f="0:19", st="o", a="Eine gefundene Lösung schüttet Endorphine und Katecholamine aus; sie wirken wie Wachstumshormone und festigen die Nervenbahn.",
-      s="❓ Nicht an einer Fachquelle geprüft. Hier steht nur Hüthers Erklärung.",
-      q="–"),
+ dict(th="unruhe", f="0:19", st="t", a="Eine gefundene Lösung schüttet Endorphine und Katecholamine aus; sie wirken wie Wachstumshormone und festigen die Nervenbahn.",
+      s="Dopamin gehört zu den Katecholaminen: Laut Übersichtsarbeit (Schultz 2016) melden Dopamin-Nervenzellen im Mittelhirn eine Belohnung, die besser ausfällt als erwartet; das ist grundlegend für Lernen und wirkt auf die Plastizität der Nervenzellen. Endorphine gehören zum körpereigenen Opioid-System, das an der Verarbeitung von Belohnung beteiligt ist (Charbogne u. a. 2014). Als Wachstumsfaktor für synaptische Plastizität beschreibt die Forschung vor allem BDNF, einen eigenen Stoff (Ghitza u. a. 2010); dass Endorphine und Katecholamine selbst „wie Wachstumshormone“ wirken, belegen die geprüften Arbeiten nicht ❓.",
+      q=L("Schultz, Dialogues in Clinical Neuroscience 2016", SCHULTZ) + " · " + L("Charbogne u. a., Neuropharmacology 2014", CHARB) + " · " + L("Ghitza u. a., Neurosci Biobehav Rev 2010", GHITZA)),
  dict(th="lernen", f="0:29", st="t", top=1, a="Belohnung und Bestrafung ändern nur das Verhalten, solange sie wirken – nicht die innere Einstellung.",
       s="Eine Auswertung von 128 Experimenten (1999) fand: Greifbare Belohnungen senkten die Lust, eine Aufgabe danach freiwillig weiterzumachen, deutlich. Lob und positive Rückmeldung steigerten sie dagegen. Das stützt die Aussage für materielle Belohnung, nicht für jede Form von Anerkennung; Strafe war nicht Gegenstand dieser Auswertung.",
       q=L("Deci, Koestner, Ryan 1999", DECI)),
@@ -88,9 +94,9 @@ P = [
  dict(th="gem", f="1:02", st="t", a="Die Kirche versprach im Mittelalter das Himmelreich; dafür nahm man sogar in Kauf, dass Hexen verbrannt wurden.",
       s="Die großen Hexenverfolgungen fallen in die frühe Neuzeit, nicht ins Mittelalter: Höhepunkt 1580 bis 1650, in Europa vorsichtig geschätzt rund 60.000 Hinrichtungen. Die meisten Prozesse führten weltliche Gerichte; Geistliche beider Konfessionen trieben sie als Prediger und Schriftsteller mit an.",
       q=L("Rita Voltmer, Deutsches Historisches Museum", HEXE)),
- dict(th="gem", f="1:15", st="o", a="Seit rund 10.000 Jahren leben Menschen in hierarchischen Ordnungssystemen, die sich jetzt auflösen [seine Sicht].",
-      s="❓ Die Zeitangabe wurde nicht an einer Quelle geprüft; die Deutung ist seine Sicht.",
-      q="–"),
+ dict(th="gem", f="1:15", st="t", a="Seit rund 10.000 Jahren leben Menschen in hierarchischen Ordnungssystemen, die sich jetzt auflösen [seine Sicht].",
+      s="Laut Spektrum der Wissenschaft (2013) begannen Menschen vor gut 10.000 Jahren in Südwestasien, sich dauerhaft an einem Ort niederzulassen. Dass damit hierarchische Ordnungen entstanden, die sich jetzt auflösen, ist seine Deutung [seine Sicht].",
+      q=L("Spektrum der Wissenschaft, 2013", SPEKA)),
  dict(th="gem", f="1:28", st="o", a="Die meisten rechnen damit, dass es demnächst wieder „knallt“.",
       s="❓ Eine Umfrage dazu wurde nicht geprüft.",
       q="–"),
@@ -625,9 +631,9 @@ ps_stand = dict(abs_("⚖️ Stand der Belege", [
     "Ein Urteil, wer Recht hat, steht hier nicht. Die Bewertung bleibt bei dir."]), **PS)
 offen = abs_("❓ Offen geblieben", [
     "Veröffentlichungsdatum des Videos: nicht gefunden; frühester Nachweis 30.08.2026 (Abschrift-Dienst), Jubiläum im Herbst 2026 angekündigt.",
-    "FAZ-Abdruck des Genoms um 2000: nicht am Original geprüft.",
-    "120 Grüntöne im Amazonas, 10.000 Jahre Hierarchie, „die meisten rechnen mit Krieg“: keine Quelle geprüft.",
-    "Wirkung von Endorphinen und Katecholaminen als „Wachstumshormone“: nicht geprüft.",
+    "FAZ-Abdruck vom 27.06.2000: nur über Katalog und Bericht belegt, nicht am Original.",
+    "120 Grüntöne im Amazonas, „die meisten rechnen mit Krieg“: keine Quelle geprüft.",
+    "Endorphine und Katecholamine als „Wachstumshormone“: in den geprüften Arbeiten nicht belegt (dort BDNF).",
     "Webseite der Pharmaindustrie gegen Hüther wegen ADHS: nicht gefunden.",
     "KI-gefälschte Videos von Hüther und die Rechtslage dazu: nicht gefunden bzw. nicht geprüft.",
     "Hüthers und Rasfelds Teilnahme am Zukunftsdialog: im gelesenen Teil des Berichts nicht gefunden.",

@@ -9,6 +9,10 @@ from bausteine import *
 K = "jost"; G = "Jost"; AUTOR = "huether"
 Q = os.environ.get('QW_Q', 'quelle/gruenwissen.html')
 URL = "https://www.youtube.com/watch?v=3lHqGTo4Hm4"
+SCHULTZ = "https://doi.org/10.31887/DCNS.2016.18.1/wschultz"
+GHITZA = "https://doi.org/10.1016/j.neubiorev.2009.11.009"
+CESA = "https://www.psychologicalscience.org/journals/current-directions/0963721420917687/"
+PENG = "https://www.penguin.de/autoren/gerald-huether/181659"
 VT = "Video: Gerald Hüther: Glücklich und lebendig werden – Sich spüren lernen | Liebende | Potentialentfaltung – Kanal PETER SAMUEL JOST"
 L = lambda t, u: "[%s](%s)" % (t, u)
 ABG = "{{a:huether-" + K + "abgleich|Abgleich}}"
@@ -63,9 +67,9 @@ P = [
  dict(th="hirn", f="0:18", st="t", a="Kraniche fliegen versetzt, weil sie so den Aufwind des Vordermanns nutzen und Energie sparen.",
       s="Für Waldrappe ist das gemessen: Im V-Flug nehmen die Vögel aerodynamisch günstige Plätze ein und schlagen im Takt, um den Aufwind des Vorderen zu nutzen. Kraniche selbst untersucht die Studie nicht.",
       q=L("Portugal u. a. 2014, Nature", IBIS)),
- dict(th="hirn", f="0:21", st="o", a="Gelingt eine Lösung, schüttet das Belohnungszentrum im Mittelhirn neuroplastische Botenstoffe aus, die wie Dünger für neue Verknüpfungen wirken.",
-      s="❓ Hier nicht eigens geprüft; schon im " + SCHA + " blieb eine fast gleiche Aussage offen.",
-      q=SCHA),
+ dict(th="hirn", f="0:21", st="t", a="Gelingt eine Lösung, schüttet das Belohnungszentrum im Mittelhirn neuroplastische Botenstoffe aus, die wie Dünger für neue Verknüpfungen wirken.",
+      s="Laut Übersichtsarbeit (Schultz 2016) melden die meisten Dopamin-Nervenzellen im Mittelhirn eine Belohnung, die besser ausfällt als erwartet; das ist grundlegend für Lernen und wirkt auf die Plastizität der Nervenzellen. Wachstumsfaktoren wie BDNF sind auch bei Erwachsenen wichtig für Lernen und synaptische Plastizität (Ghitza u. a. 2010). Dass diese Stoffe gerade beim Gelingen einer Lösung frei werden, untersuchen die Arbeiten nicht eigens ❓; „Dünger“ ist Hüthers Bild [seine Sicht].",
+      q=L("Schultz, Dialogues in Clinical Neuroscience 2016", SCHULTZ) + " · " + L("Ghitza u. a., Neurosci Biobehav Rev 2010", GHITZA)),
  dict(th="objekt", f="0:12", st="t", a="Jeder kommt mit zwei Grundbedürfnissen zur Welt: dazugehören und verbunden sein – und Autonomie und eigene Gestaltung.",
       s="Schon im " + MATA + " geprüft: Die Selbstbestimmungstheorie von Ryan und Deci nennt drei angeborene psychologische Bedürfnisse – Verbundenheit, Autonomie und Kompetenz.",
       q=MATA),
@@ -78,9 +82,9 @@ P = [
  dict(th="angst", f="0:57", st="g", top=1, a="Angst lähmt das Denken: Das Frontalhirn fällt aus, man kann keine Handlung mehr planen und keinen Impuls mehr kontrollieren.",
       s="Eine Übersichtsarbeit beschreibt genau das: Schon leichter, akuter und unkontrollierbarer Stress kann die Fähigkeiten des präfrontalen Kortex schnell und stark mindern; länger anhaltender Stress verändert dort die Nervenfortsätze.",
       q=L("Arnsten 2009, Nature Reviews Neuroscience", ARN)),
- dict(th="angst", f="0:58", st="o", a="Kommt auch das Kindheitsmuster durcheinander, übernehme der Hirnstamm – das „Reptilienhirn“ mit Angriff, Flucht oder Erstarrung.",
-      s="❓ Nicht geprüft. Eine Fachquelle zum Bild vom „Reptilienhirn“ wurde in dieser Sitzung nicht geöffnet.",
-      q="–"),
+ dict(th="angst", f="0:58", st="t", a="Kommt auch das Kindheitsmuster durcheinander, übernehme der Hirnstamm – das „Reptilienhirn“ mit Angriff, Flucht oder Erstarrung.",
+      s="Ein Fachartikel (Cesario u. a., Current Directions in Psychological Science 2020) beschreibt die Vorstellung, neuere Hirnteile hätten sich schichtweise über ältere gelegt und neue Funktionen hinzugefügt, als unter Neurobiologen seit Langem verworfen; sie widerspreche der übereinstimmenden Sicht der Forschung zur Evolution des Nervensystems. Die Rolle des Hirnstamms bei Angriff, Flucht oder Erstarrung wurde hier nicht eigens geprüft ❓.",
+      q=L("Cesario u. a., Current Directions in Psychological Science 2020", CESA)),
  dict(th="angst", f="1:10", st="o", a="Möglicherweise ist die Liebe stärker als jede Form von Angst – das eigentliche Gegenmittel.",
       s="❓ Hüther stellt das selbst als offene Vermutung vor („muss man sich noch genauer vor Augen halten“). Eine Studie dazu wurde nicht gesucht [seine Sicht].",
       q="–"),
@@ -105,9 +109,9 @@ P = [
  dict(th="akad", f="1:43", st="u", a="Ein von der Akademie begleitetes Rennrad-Team aus Thüringen fuhr das Race Across America über 6.000 km und gewann mit rund 5 Stunden Vorsprung vor US-Profis.",
       s="Die Strecke ist kürzer: rund 5.000 km. 2013 gewann ein deutsches Viererteam („4Athletes“) mit 1 Std. 27 Min. Vorsprung vor einem englischen Team. Ob es das von Hüther gemeinte Team ist, war nicht zu klären ❓.",
       q=L("Tour-Magazin, 26.06.2013", RAAM)),
- dict(th="r", f="0:03", st="o", a="[Gastgeber] Hüther dürfte schon über 30 Bücher veröffentlicht haben, darunter einige Spiegel-Bestseller.",
-      s="❓ Nicht geprüft. Die Kurzvita nennt keine Zahl, nur „zahlreiche“ populärwissenschaftliche Darstellungen.",
-      q=L("Kurzvita Gerald Hüther", VITA)),
+ dict(th="r", f="0:03", st="t", a="[Gastgeber] Hüther dürfte schon über 30 Bücher veröffentlicht haben, darunter einige Spiegel-Bestseller.",
+      s="Die Autorenseite des Verlags Penguin Random House (abgerufen 12/2026) nennt Hüther „Autor mehrerer Bestseller“, ohne Gesamtzahl der Bücher und ohne Hinweis auf die Spiegel-Liste. Die Kurzvita nennt „zahlreiche“ populärwissenschaftliche Darstellungen. Die Zahl „über 30“ bleibt ungeprüft ❓.",
+      q=L("Penguin Random House: Autorenseite Gerald Hüther", PENG) + " · " + L("Kurzvita Gerald Hüther", VITA)),
 ]
 _RF = ["info", "objekt", "hirn", "angst", "gesch", "schule", "akad", "r"]
 P.sort(key=lambda p: (_RF.index(p["th"]), int(p["f"].split(":")[0]) * 60 + int(p["f"].split(":")[1])))
@@ -581,10 +585,9 @@ ps_stand = dict(abs_("⚖️ Stand der Belege", [
 offen = abs_("❓ Offen geblieben", [
     "Veröffentlichungsdatum des Videos (nicht gefunden; wohl 2022 oder später).",
     "Name des Gastgebers: Er fällt im Transkript nicht; vermutlich der Kanalinhaber Peter Samuel Jost.",
-    "„Über 30 Bücher“ und Spiegel-Bestseller: nicht geprüft.",
+    "„Über 30 Bücher“ und Spiegel-Bestseller: nicht belegt; der Verlag nennt „mehrere Bestseller“.",
     "Wann und wie Hüther die DDR verließ: in der Kurzvita nicht genannt.",
-    "Neuroplastische Botenstoffe als „Dünger“: nicht geprüft (wie im Schmidt-Gespräch).",
-    "Hirnstamm als „Reptilienhirn“ mit Angriff, Flucht, Erstarrung: nicht geprüft.",
+    "Rolle des Hirnstamms bei Angriff, Flucht, Erstarrung: nicht eigens geprüft (das Schichtenmodell selbst siehe Abgleich).",
     "Liebe als Gegenmittel zur Angst: von Hüther selbst als Vermutung genannt.",
     "Beginn der Sesshaftwerdung vor rund 10.000 Jahren: nicht eigens geprüft.",
     "Spätere ideologische Nutzung von Darwins Theorie: nicht eigens geprüft.",

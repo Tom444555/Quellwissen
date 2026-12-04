@@ -40,13 +40,15 @@ RDA = "https://www.govinfo.gov/content/pkg/PLAW-107publ246/html/PLAW-107publ246.
 GILENS = "https://www.cambridge.org:443/core/journals/perspectives-on-politics/article/testing-theories-of-american-politics-elites-interest-groups-and-average-citizens/62327F513959D0A304D4893B382B992B"
 MISES = "https://mises.org/library/mises-fascism"
 BBK = "https://www.bundesbank.de/de/aufgaben/themen/monatsbericht-vermoegensungleichheit-in-deutschland-hat-sich-leicht-reduziert-bleibt-aber-hoch-894480"
+BPB_FH = "https://www.bpb.de/kurz-knapp/zahlen-und-fakten/globalisierung/52838/verbreitung-demokratischer-staaten/"
+JAY = "https://archive.org/details/lifeofjohnjaywit01jaywuoft"
 
 # ---------- Abgleich-Punkte (g deckt sich · t teils · u Unterschied · o offen) ----------
 P = [
  # Demokratie und Umfragen
- dict(th="dem", f="0:04", st="o", a="Freedom House zählt laut Mausfeld unter 195 Staaten 125 Demokratien, zumindest Wahldemokratien.",
-      s="Freedom House veröffentlicht jährlich „Freedom in the World“. Auf der geöffneten Seite zum Bericht 2016 stehen nur Veränderungen: 72 Länder mit Rückgang der Freiheit, 43 mit Gewinnen. Die Zahl 125 von 195 stand dort nicht; sie bleibt offen ❓.",
-      q=L("Freedom House, Freedom in the World 2016", FHW)),
+ dict(th="dem", f="0:04", st="g", a="Freedom House zählt laut Mausfeld unter 195 Staaten 125 Demokratien, zumindest Wahldemokratien.",
+      s="Die bpb führt nach Freedom House für 2014 und 2015 je 125 Wahldemokratien, 64 % aller Staaten; 2016 waren es 123. Die Regionalzahlen der Tabelle ergeben zusammen 195 Staaten [eigene Addition]. Die geöffnete Seite zum Bericht „Freedom in the World 2016“ selbst nennt nur Veränderungen: 72 Länder mit Rückgang der Freiheit, 43 mit Gewinnen.",
+      q=L("bpb, Zahlen und Fakten nach Freedom House, Stand 2017", BPB_FH) + " · " + L("Freedom House, Freedom in the World 2016", FHW)),
  dict(th="dem", f="0:10", st="t", top=1, a="Nach einer Gallup-Umfrage sagen in Westeuropa 56 %, der Grundgedanke der Volkssouveränität sei nicht erfüllt.",
       s="Die von Mausfeld gezeigte Umfrage wurde nicht gefunden ❓. In der neueren Erhebung von Gallup International (2024/25, rund 44.000 Befragte in 43 Ländern) sagen auf die Frage, ob ihr Land nach dem Willen des Volkes regiert wird, in Deutschland 39 %, in Österreich 38 % und in Spanien 39 % „ja“, in der Schweiz 69 % und in Finnland 72 %. Zugleich halten in Westeuropa 77 % die Wahlen in ihrem Land für frei und fair.",
       q=L("Gallup International, Pressemitteilung 13.03.2025", GALLUP) + " · " + L("Gallup International, Ergebnisse nach Regionen", GALLR)),
@@ -107,9 +109,9 @@ P = [
       s="Die bpb schreibt (01.10.2011), Propaganda lege die verschiedenen Seiten einer Thematik nicht dar und vermische Meinung und Information – das deckt sich. Die 90 % sind Mausfelds Einschätzung; eine Untersuchung, die das misst, nennt er nicht ❓, und die bpb selbst wendet ihr Merkmal nicht so auf die Leitmedien an.",
       q=L("bpb: Was ist Propaganda?", BPB)),
  # Repräsentative Demokratie
- dict(th="rep", f="1:19", st="o", a="Die Gründerväter der USA hätten gesagt: Wem das Land gehört, der soll es auch regieren.",
-      s="Der Satz wird häufig John Jay zugeschrieben. Eine Primärquelle wurde nicht geprüft ❓.",
-      q=""),
+ dict(th="rep", f="1:19", st="t", a="Die Gründerväter der USA hätten gesagt: Wem das Land gehört, der soll es auch regieren.",
+      s="In der Biografie seines Sohnes William Jay (1833) heißt es, es sei „eine Lieblingsmaxime“ von John Jay gewesen, „that those who own the country ought to govern it“ – im Zusammenhang mit der Verfassung des Staates New York von 1777, die das Wahlrecht teils auf Grundbesitzer beschränkte. Belegt ist damit die Zuschreibung an einen der Gründerväter durch seinen Sohn, kein von Jay selbst geschriebener Satz und keine gemeinsame Aussage der Gründerväter.",
+      q=L("William Jay: The Life of John Jay, Band 1, 1833", JAY)),
  dict(th="rep", f="1:28", st="t", top=1, a="Gewählt werde nur unter vorausgewählten Eliten; die eigentlichen Zentren der Macht würden von Wahlen nicht mehr berührt.",
       s="Für die USA fanden Gilens und Page (2014) in 1.779 Sachfragen der Jahre 1981–2002: Wirtschaftseliten und Wirtschaftsverbände hatten erheblichen eigenen Einfluss auf die Politik, Durchschnittsbürger kaum eigenen. Die Autoren nennen Grenzen: geringe Erklärungskraft des Modells, nur die USA, nur Fragen aus Umfragen. Für Deutschland wurde keine vergleichbare Studie geprüft ❓. Mausfeld nennt die Studie nicht.",
       q=L("Gilens/Page 2014, Perspectives on Politics", GILENS)),
@@ -653,7 +655,6 @@ ps_stand = dict(abs_("⚖️ Stand der Belege", [
     "Ein Urteil, wer Recht hat, steht hier nicht. Die Bewertung bleibt bei dir."]), **PS)
 offen = abs_("❓ Offen geblieben", [
     "Datum und Ort des Vortrags sowie Datum der Wiederveröffentlichung bei ApolutEcho (schriftliche Fassung: 19.02.2017).",
-    "Freedom House: 125 Wahldemokratien unter 195 Staaten – auf den geöffneten Seiten nicht gefunden.",
     "Gallup-Umfrage mit 56 % „nein“ für Westeuropa und Umfrage mit 68 % – nicht gefunden.",
     "Gaucks Satz: nur sinngemäß aus einer Kolumne, keine Primärquelle.",
     "Lasswells Sätze (billiger als Gewalt; Hass lenken): Volltexte ließen sich nicht öffnen.",

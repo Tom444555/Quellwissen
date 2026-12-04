@@ -40,6 +40,16 @@ STAN = "https://fsi.stanford.edu/node/19582"
 FRUS = "https://history.state.gov/historicaldocuments/frus1969-76v06/d144"
 JASP = "https://www.bpb.de/shop/zeitschriften/apuz/archiv/528017/wer-treibt-die-bundesrepublik-wohin-das-treibenlassen-unbehagen-ueber-die-pluralistische-gesellschaft/"
 EUI = "https://cadmus.eui.eu/handle/1814/8513"
+MILLS = "https://link.springer.com/article/10.1007/s11186-023-09527-2"
+VITALI = "https://doi.org/10.1371/journal.pone.0025995"
+JAY = "https://archive.org/details/lifeofjohnjaywit01jaywuoft"
+FRUS_CPI = "https://history.state.gov/historicaldocuments/frus1917-72PubDip/d1"
+DALY = "https://www.smithsonianmag.com/history/how-us-government-sold-americans-world-war-i-180963082/"
+TBIJ = "https://thebureauinvestigates.com/stories/2017-01-17/obamas-covert-drone-war-in-numbers-ten-times-more-strikes-than-bush"
+D1 = "https://www.defenseone.com/business/2016/11/obamas-final-arms-export-tally-more-doubles-bushs/133014/"
+BMAS17 = "https://www.bmas.de/DE/Service/Publikationen/Broschueren/a230-17-sozialbudget-2017.html"
+BPB_ST = "https://www.bpb.de/apuz/155774/auszug-steuerhinterziehung-und-steuermoral"
+HIB26 = "https://www.bundestag.de/presse/hib/kurzmeldungen-1193398"
 
 # ---------- Abgleich-Punkte (g deckt sich · t teils · u Unterschied · o offen) ----------
 P = [
@@ -49,18 +59,18 @@ P = [
  dict(th="macht", f="0:15", st="t", top=1, a="[Gastgeber] In Deutschland haben 45 Personen so viel Reichtum wie die untere Hälfte der Bevölkerung.",
       s="Die Zahl war 2018 im Umlauf: Eine Kleine Anfrage im Bundestag nennt sie mit Verweis auf einen SPIEGEL-Bericht vom Januar 2018. Die Bundesregierung antwortete, zu Millionären und Milliardären lägen ihr „keine Informationen auf Basis wissenschaftlich gesicherter Daten“ vor; die Ränder der Verteilung würden in Befragungen nur unzureichend erfasst. Bestätigt oder widerlegt ist die Zahl damit amtlich nicht.",
       q=L("Bundestag, Drucksache 19/4682", BT4682) + " · " + L("Antwort der Bundesregierung, Drucksache 19/5018", BT5018)),
- dict(th="macht", f="0:18", st="o", a="Empirische Analysen geteilter Vorstandsämter zeigen, dass dieselben Personen in vielen Netzwerken und Denkfabriken sitzen.",
-      s="❓ Solche Netzwerkstudien (Verflechtung von Aufsichtsräten und Vorständen) wurden hier nicht geöffnet. Die Aussage bleibt offen.",
-      q="–"),
+ dict(th="macht", f="0:18", st="g", a="Empirische Analysen geteilter Vorstandsämter zeigen, dass dieselben Personen in vielen Netzwerken und Denkfabriken sitzen.",
+      s="Mills und Domhoff (Theory and Society, 2023) werteten Leitungsgremien in den USA aus: 2010–2011 saßen alle 18 Direktoren des Business Roundtable in mindestens einem Vorstand der 250 größten Unternehmen, 16 der 49 Direktoren der Denkfabrik Brookings Institution in Gremien von 28 Unternehmen. Eine Netzwerkstudie der ETH Zürich (Vitali u. a., PLoS ONE 2011) fand bei den Eigentumsverflechtungen weltweiter Konzerne einen kleinen, eng verbundenen Kern von Finanzinstituten, bei dem ein großer Teil der Kontrolle liegt. Beide Studien betreffen die USA bzw. Konzerne weltweit, nicht eigens Deutschland.",
+      q=L("Mills, Domhoff: Theory and Society, 2023", MILLS) + " · " + L("Vitali, Glattfelder, Battiston: PLoS ONE, 2011", VITALI)),
  dict(th="demo", f="0:20", st="t", top=1, a="[Gastgeber] Schäuble sagte laut Guardian, demokratische Wahlen dürften Wirtschaftsprogramme nicht ändern.",
       s="Die Bundesregierung gab im Januar 2015 nach der Wahl in Griechenland Schäubles Satz wieder, die Wahl ändere nichts an den „Regeln und Bedingungen“ der Hilfen; zugleich sagte er weitere Hilfe zu, wie für frühere Regierungen. Der wörtliche Satz in der Form des Gesprächs und der Guardian-Bericht wurden hier nicht geöffnet ❓.",
       q=L("Bundesregierung, 29.01.2015", BREG15)),
  dict(th="demo", f="0:20", st="o", a="[Gastgeber] Merkel habe in einer Rede zu 60 Jahren CDU gesagt, das Anrecht auf Demokratie sei kein Lebensrecht.",
       s="❓ Eine solche Rede und der Wortlaut wurden nicht gefunden. Die Aussage bleibt offen.",
       q="–"),
- dict(th="demo", f="0:21", st="o", a="Auch die US-Verfassung beruht auf dem Grundsatz, dass die, denen das Land gehört, es auch regieren sollen.",
-      s="❓ Der Satz wird dem Verfassungsvater John Jay zugeschrieben; eine Originalquelle wurde hier nicht geöffnet. Dass die Verfassung „darauf aufgebaut“ ist, ist seine Deutung [seine Sicht].",
-      q="–"),
+ dict(th="demo", f="0:21", st="t", a="Auch die US-Verfassung beruht auf dem Grundsatz, dass die, denen das Land gehört, es auch regieren sollen.",
+      s="In der Biografie seines Sohnes William Jay (1833) heißt es, es sei „eine Lieblingsmaxime“ von John Jay gewesen, „that those who own the country ought to govern it“. Die Stelle steht im Zusammenhang mit der Verfassung des Staates New York von 1777, die das Wahlrecht teils auf Grundbesitzer beschränkte – nicht mit der US-Verfassung. Dass die US-Verfassung darauf beruht, ist seine Deutung [seine Sicht].",
+      q=L("William Jay: The Life of John Jay, Band 1, 1833", JAY)),
  dict(th="demo", f="0:31", st="t", a="Die etablierten Parteien lassen sich als „Kartellparteien“ beschreiben.",
       s="Der Begriff stammt aus der Parteienforschung: Richard S. Katz und Peter Mair beschrieben 1995 die „Kartellpartei“ als Partei, die sich eng an den Staat bindet. Ob er auf die deutschen Parteien passt, ist eine Frage der Deutung.",
       q=L("Katz/Mair, Cartel Party (Nachdruck, EUI-Archiv)", EUI)),
@@ -70,18 +80,18 @@ P = [
  dict(th="medien", f="0:40", st="t", top=1, a="[Gastgeber] 40 % der Menschen in Deutschland vertrauen den Medien immer noch.",
       s="Die Mainzer Langzeitstudie Medienvertrauen fand 2018: 44 % vertrauen den Medien bei wichtigen Dingen eher oder voll und ganz, 22 % eher nicht oder gar nicht, der Rest teils. 2015 waren es 28 %. Den Satz, die Medien belögen die Bevölkerung systematisch, bejahten 2018 20 %.",
       q=L("Universität Mainz, Medienvertrauen 2019 (Zeitreihe)", MAINZ)),
- dict(th="medien", f="0:44", st="o", a="Vor dem Kriegseintritt der USA in den Ersten Weltkrieg wollte die Bevölkerung keinen Krieg; Meinungsmanagement habe das in kurzer Zeit geändert.",
-      s="❓ Hier nicht geprüft: Stimmungslage 1917 und Wirkung der damaligen Regierungspropaganda. Lasswells Buch dazu (1927) wurde nicht geöffnet.",
-      q="–"),
+ dict(th="medien", f="0:44", st="t", a="Vor dem Kriegseintritt der USA in den Ersten Weltkrieg wollte die Bevölkerung keinen Krieg; Meinungsmanagement habe das in kurzer Zeit geändert.",
+      s="Das Committee on Public Information entstand am 13.04.1917 per Erlass Präsident Wilsons, eine Woche nach der Kriegserklärung, zunächst als Stelle für Öffentlichkeitsarbeit und Zensur im Inland (Historiker-Büro des US-Außenministeriums). Nach dem Journalistik-Professor Christopher Daly (2017) sollte es Millionen Amerikaner gewinnen, die kurz zuvor noch die Neutralität unterstützt hatten; es setzte u. a. 75.000 Redner („Four-Minute Men“) und rund 6.000 Pressemitteilungen ein. Wie stark sich die Stimmung dadurch änderte, steht in den geöffneten Quellen nicht ❓.",
+      q=L("US-Außenministerium, FRUS, Redaktionelle Notiz", FRUS_CPI) + " · " + L("Daly, Smithsonian Magazine, 2017", DALY)),
  dict(th="medien", f="0:50", st="t", top=1, a="Obama ließ noch im letzten Amtsjahr über 25.000 Bomben auf sieben arabische Länder werfen.",
       s="Der Council on Foreign Relations schätzte für 2016 mindestens 26.172 US-Bomben in sieben Ländern, davon rund 24.300 auf Irak und Syrien; die Autoren nennen die Zahl selbst „zweifellos zu niedrig“. Arabisch sind nicht alle sieben: Genannt werden unter anderem Pakistan und Afghanistan.",
       q=L("CFR, Zenko/Wilson, 05.01.2017", CFR)),
  dict(th="medien", f="0:50", st="t", a="Obama führte die meisten Abschiebungen aller US-Präsidenten durch.",
       s="Der Forschungsdienst des US-Kongresses nennt für das Haushaltsjahr 2013 mit 438.421 „Removals“ (förmliche Abschiebungen) einen Höchststand; die Jahre 2009–2013 lagen alle über 380.000. Summen je Amtszeit enthält der Bericht nicht, und formlose Rückführungen („Returns“) werden getrennt gezählt ❓.",
       q=L("CRS, Alien Removals and Returns (2015)", CRS)),
- dict(th="medien", f="0:51", st="o", a="Obama hatte die meisten Drohnenangriffe und die größten Waffenexporte aller US-Präsidenten.",
-      s="❓ Nicht geprüft: Zählungen von Drohnenangriffen und Rüstungsexporten je Präsident wurden hier nicht geöffnet.",
-      q="–"),
+ dict(th="medien", f="0:51", st="t", a="Obama hatte die meisten Drohnenangriffe und die größten Waffenexporte aller US-Präsidenten.",
+      s="Laut Bureau of Investigative Journalism (17.01.2017) gab es unter Obama 563 meist mit Drohnen geflogene Angriffe in Pakistan, Somalia und Jemen, unter Bush 57 – zehnmal so viele. Nach Pentagon-Zahlen genehmigte die Obama-Regierung in acht Jahren Rüstungsverkäufe ins Ausland für mehr als 278 Mrd. Dollar; für die Bush-Regierung (2001–2008) nennt Defense One 128,6 Mrd. (08.11.2016). Genehmigungen sind nicht in jedem Fall abgeschlossene Verkäufe. Ein Vergleich mit allen Präsidenten, auch mit späteren, wurde nicht geprüft ❓.",
+      q=L("Bureau of Investigative Journalism, 17.01.2017", TBIJ) + " · " + L("Defense One, 08.11.2016", D1)),
  dict(th="medien", f="0:51", st="g", a="Obamas Kampagne „Change“ und „Hope“ erhielt von der Werbewirtschaft einen ersten Preis.",
       s="Stimmt. Beim Werbefestival Cannes Lions erhielt „Obama for America“ im Juni 2009 zwei Grand Prix, in den Sparten Titanium und Integrated – einstimmig.",
       q=L("ABC News, 27.06.2009", ABC)),
@@ -103,9 +113,9 @@ P = [
  dict(th="angst", f="1:12", st="g", a="Die USA gaben seit 2001 für den Kampf gegen den Terror 5 bis 7 Billionen aus.",
       s="Das Projekt „Costs of War“ der Brown University schätzte die Kosten der Kriege nach dem 11. September im November 2018 auf 5,9 Billionen US-Dollar (bis Haushaltsjahr 2019), 2019 auf 6,4 Billionen, einschließlich künftiger Versorgung von Veteranen.",
       q=L("Brown University, Costs of War", COW)),
- dict(th="angst", f="1:14", st="o", a="In Deutschland wird jedes Jahr so viel Steuer hinterzogen, dass man das ganze Sozialnetz damit finanzieren könnte.",
-      s="❓ Nicht geprüft: Schätzungen zum Umfang der Steuerhinterziehung wurden hier nicht geöffnet. Amtliche Zahlen dazu gibt es nur als Schätzung.",
-      q="–"),
+ dict(th="angst", f="1:14", st="t", a="In Deutschland wird jedes Jahr so viel Steuer hinterzogen, dass man das ganze Sozialnetz damit finanzieren könnte.",
+      s="Das BMAS beziffert das Sozialbudget 2017 auf rund 965,5 Mrd. Euro (29,6 % der Wirtschaftsleistung). Die Ausfälle durch Steuerhinterziehung liegen laut bpb (2013) „mindestens im zweistelligen Milliardenbereich“; amtlich gibt es nur Schätzungen. Die Grünen nennen in einem Bundestagsantrag (Juli 2026) rund 100 Mrd. Euro, darunter geschätzt 31,3 Mrd. Euro jährlich bei der Umsatzsteuer – etwa ein Zehntel des Sozialbudgets. Welche Leistungen er mit „Sozialnetz“ meint, sagt er nicht ❓.",
+      q=L("BMAS, Sozialbudget 2017", BMAS17) + " · " + L("bpb, 2013", BPB_ST) + " · " + L("Bundestag, hib 545/2026", HIB26)),
  dict(th="angst", f="1:15", st="g", top=1, a="Das rechtsextreme Potenzial in Deutschland liegt seit Jahren konstant bei etwa 5 bis 7 %.",
       s="Die Leipziger Autoritarismus-Studie fand ein geschlossen rechtsextremes Weltbild 2014 bei 5,7 %, 2016 bei 5,4 %, 2018 bei 6,0 % der Befragten (Ost 8,5 %, West 5,4 %). Zu Beginn der Reihe, 2002, lag der Wert bei 9,7 %. Geschlossen ausländerfeindlich waren 2018 24,1 %.",
       q=L("Leipziger Autoritarismus-Studie 2018 (Böll-Stiftung)", BOELL)),
@@ -609,12 +619,11 @@ offen = abs_("❓ Offen geblieben", [
     "Ursprüngliches Veröffentlichungsdatum bei KenFM und Datum der Neuveröffentlichung bei KenFM Classics.",
     "Reichweite des Vortrags („knapp 1,5 Millionen“).",
     "45 Personen mit so viel Vermögen wie die untere Hälfte: keine amtlich gesicherten Daten.",
-    "Guardian-Bericht zu Schäubles Satz; Merkels Rede zu 60 Jahren CDU; John-Jay-Zitat.",
-    "Netzwerkstudien zu geteilten Vorstandsämtern.",
-    "Stimmung in den USA 1917 und Lasswells Darstellung (Buch nicht geöffnet).",
-    "Drohnenangriffe, Waffenexporte und Gesamtzahl der Abschiebungen je US-Präsident; Bilder von Martin Luther King im Oval Office.",
+    "Guardian-Bericht zu Schäubles Satz; Merkels Rede zu 60 Jahren CDU.",
+    "Wie stark die Propaganda 1917 die Stimmung in den USA änderte; Lasswells Darstellung (Buch nicht geöffnet).",
+    "Drohnenangriffe und Waffenexporte im Vergleich mit allen US-Präsidenten (belegt nur gegenüber Bush); Gesamtzahl der Abschiebungen je US-Präsident; Bilder von Martin Luther King im Oval Office.",
     "Trumps Kriegsbilanz bis 2018; Anteil „Democracy“ in Namen von Think Tanks.",
-    "Was die 250 Milliarden der Bankenrettung meinen; Umfang der Steuerhinterziehung.",
+    "Was die 250 Milliarden der Bankenrettung meinen; Umfang der Steuerhinterziehung (nur Schätzungen).",
     "„Etwa 15 %“ mit Vorurteilen; Strauß-Zitat; Herkunft des Tolstoi-Satzes.",
     "Namen in den Untertiteln zum Kongress für kulturelle Freiheit [0:22–0:23] („Böllen“, „Hanne Arend“) [unklar]."])
 def _links(*objs):

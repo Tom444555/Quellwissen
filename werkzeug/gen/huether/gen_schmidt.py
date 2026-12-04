@@ -9,6 +9,14 @@ from bausteine import *
 K = "schmidt"; G = "Schmidt"; AUTOR = "huether"
 Q = os.environ.get('QW_Q', 'quelle/gruenwissen.html')
 URL = "https://www.youtube.com/watch?v=qUF-m3zKcp4"
+SCHULTZ = "https://doi.org/10.31887/DCNS.2016.18.1/wschultz"
+CHARB = "https://doi.org/10.1016/j.neuropharm.2013.08.028"
+GHITZA = "https://doi.org/10.1016/j.neubiorev.2009.11.009"
+HEIMLER = "https://doi.org/10.1016/j.neubiorev.2020.06.034"
+BROBERG = "https://doi.org/10.1111/j.1651-2227.2000.tb03094.x"
+FLAH = "https://doi.org/10.1016/j.pedhc.2010.02.005"
+SPEKA = "https://www.spektrum.de/news/viele-ursprungsgebiete-fuer-den-ackerbau/1200404"
+MONTI = "https://www.monticello.org/encyclopedia/pursuit-happiness"
 VT = "Video: Hirnforscher: Darum bist du so müde (Prof. Dr. Gerald Hüther) – Kanal Tobias Schmidt"
 L = lambda t, u: "[%s](%s)" % (t, u)
 ABG = "{{a:huether-" + K + "abgleich|Abgleich}}"
@@ -38,12 +46,12 @@ P = [
  dict(th="hirn", f="0:18", st="t", top=1, a="Das Gehirn verknüpft sich immer so, dass möglichst wenig Energie verbraucht wird.",
       s="Belegt ist der hohe Energiebedarf: Das Gehirn macht rund 2 % des Körpergewichts aus, verbraucht aber rund 20 % des Ruheumsatzes. Dass Energiesparen das ordnende Prinzip der Vernetzung ist, ist Hüthers Modell; eine Studie dazu wurde hier nicht geprüft ❓.",
       q=L("BioNumbers, nach Attwell und Laughlin 2001", BION)),
- dict(th="hirn", f="0:23", st="o", a="Findet man eine Lösung, werden Botenstoffe frei, die ähnlich wie Kokain und Heroin wirken, dazu Stoffe, die das Wachstum neuer Verknüpfungen fördern.",
-      s="❓ Nicht geprüft: Die Fachdatenbank PubMed war in dieser Sitzung nicht erreichbar. Die Aussage bleibt offen.",
-      q="–"),
- dict(th="hirn", f="0:50", st="o", a="Das menschliche Gehirn ist zeitlebens veränderbar; alte Lösungen lassen sich durch neue überschreiben.",
-      s="❓ Nicht geprüft: Eine Übersichtsarbeit dazu konnte in dieser Sitzung nicht geöffnet werden (PubMed nicht erreichbar).",
-      q="–"),
+ dict(th="hirn", f="0:23", st="t", a="Findet man eine Lösung, werden Botenstoffe frei, die ähnlich wie Kokain und Heroin wirken, dazu Stoffe, die das Wachstum neuer Verknüpfungen fördern.",
+      s="Laut Übersichtsarbeit (Schultz 2016) melden die meisten Dopamin-Nervenzellen im Mittelhirn eine Belohnung, die besser ausfällt als erwartet; das ist grundlegend für Lernen, und Suchtmittel verstärken dieses Signal. Das körpereigene Opioid-System gehört zum Belohnungskreis; Morphin und Heroin wirken vor allem über dessen μ-Rezeptor (Charbogne u. a. 2014). Der Wachstumsfaktor BDNF ist auch bei Erwachsenen wichtig für Lernen, Gedächtnis und synaptische Plastizität (Ghitza u. a. 2010). Dass diese Stoffe gerade beim Lösen eines Problems frei werden, untersucht keine dieser Arbeiten eigens ❓.",
+      q=L("Schultz, Dialogues in Clinical Neuroscience 2016", SCHULTZ) + " · " + L("Charbogne u. a., Neuropharmacology 2014", CHARB) + " · " + L("Ghitza u. a., Neurosci Biobehav Rev 2010", GHITZA)),
+ dict(th="hirn", f="0:50", st="t", a="Das menschliche Gehirn ist zeitlebens veränderbar; alte Lösungen lassen sich durch neue überschreiben.",
+      s="Eine Übersichtsarbeit (Heimler und Amedi 2020) beschreibt: Die Formbarkeit des Gehirns nimmt mit dem Alter ab, lässt sich aber über die ganze Lebensspanne wieder anstoßen; auch Erwachsene bildeten nach gezieltem Training typische Spezialisierungen der Hirnrinde aus. Das „Überschreiben“ alter Lösungen ist Hüthers Bild [seine Sicht].",
+      q=L("Heimler und Amedi, Neurosci Biobehav Rev 2020", HEIMLER)),
  dict(th="hirn", f="0:04", st="t", a="Hüther war 20 oder 30 Jahre experimenteller Hirnforscher im Labor, sein Gebiet war das serotonerge System.",
       s="Die Kurzvita nennt Forschung am Max-Planck-Institut für experimentelle Medizin in Göttingen, die Habilitation an der Medizinischen Fakultät und eine Tätigkeit an der Psychiatrischen Klinik der Universität Göttingen. Dauer und Forschungsschwerpunkt stehen dort nicht ❓.",
       q=L("Kurzvita Gerald Hüther", VITA)),
@@ -56,15 +64,15 @@ P = [
  dict(th="kind", f="0:18", st="t", top=1, a="Kinder übernehmen die Ängste ihrer Eltern, etwa vor Spinnen und Schlangen.",
       s="Ein Versuch mit 71 Kleinkindern zeigt den Mechanismus: Reagierte die Mutter mit ängstlicher Miene auf ein Spielzeug, mieden die Kinder es danach eher – bei Gummispinne und -schlange ebenso wie bei Gummipilz und -blume. Es ging um kurzfristiges Lernen im Labor; wie oft eine dauerhafte Angst so entsteht, zeigt die Studie nicht.",
       q=L("Dubi u. a. 2008", DUBI)),
- dict(th="kind", f="0:32", st="o", a="Bindungsforscher wissen: Fehlt der sichere Hafen der Eltern, erlischt bei Kindern die Neugier.",
-      s="❓ Nicht geprüft: Eine Originalarbeit der Bindungsforschung konnte in dieser Sitzung nicht geöffnet werden.",
-      q="–"),
+ dict(th="kind", f="0:32", st="t", a="Bindungsforscher wissen: Fehlt der sichere Hafen der Eltern, erlischt bei Kindern die Neugier.",
+      s="Nach der Bindungstheorie (Bowlby, Ainsworth) dient die Bezugsperson dem Kind als sichere Basis, von der aus es die Welt erkundet; nicht alle Kinder können ihre Bezugsperson so nutzen (Broberg 2000). Sicher gebundene Kinder zeigen im Schnitt günstigere Verläufe in Denken, Sozialverhalten und Verhalten (Übersicht 2011). Dass die Neugier ohne sichere Basis ganz „erlischt“, sagen die geprüften Übersichten nicht ❓.",
+      q=L("Broberg, Acta Paediatrica 2000", BROBERG) + " · " + L("Flaherty und Sadler, J Pediatr Health Care 2011", FLAH)),
  dict(th="angst", f="0:27", st="u", top=1, a="Das Ausmaß an Verunsicherung und Angst in unserer Gesellschaft war noch nie so stark.",
       s="Die jährliche R+V-Befragung zeigt keinen Höchststand: Der Angstindex lag 2025 bei 37 % und 2026 bei 38 %, die höchsten Werte gab es 2003 und 2016 (je 52 %). Die Umfrage misst aber geäußerte Sorgen; Hüther spricht ausdrücklich von Angst, die Menschen verdrängen und nicht mehr spüren – die erfasst keine Befragung.",
       q=L("R+V, Langzeitvergleich", RUV) + " · " + L("R+V, Grafiken 2025", RUVPDF)),
- dict(th="wett", f="0:41", st="o", a="Seit der Sesshaftwerdung vor wohl 10.000 Jahren will in jeder Generation einer dem anderen überlegen sein.",
-      s="❓ Der Zeitpunkt der Sesshaftwerdung wurde hier nicht eigens geprüft. Dass Wettbewerb um Überlegenheit erst damit beginnt, ist seine Deutung [seine Sicht].",
-      q="–"),
+ dict(th="wett", f="0:41", st="t", a="Seit der Sesshaftwerdung vor wohl 10.000 Jahren will in jeder Generation einer dem anderen überlegen sein.",
+      s="Laut Spektrum der Wissenschaft (2013) begannen Menschen vor gut 10.000 Jahren in Südwestasien, sich dauerhaft an einem Ort niederzulassen. Dass der Wettbewerb um Überlegenheit damit beginnt, ist seine Deutung [seine Sicht].",
+      q=L("Spektrum der Wissenschaft, 2013", SPEKA)),
  dict(th="wett", f="0:42", st="o", a="Schulen und Kitas mit Gruppen eines Jahrgangs sind „Zuchtanstalten für Wettbewerb“; in altersgemischten Gruppen gebe es das Überlegen-sein-wollen nicht.",
       s="❓ Studien zu altersgemischtem Lernen wurden hier nicht geprüft. Die Aussage bleibt als seine Sicht stehen.",
       q="–"),
@@ -95,9 +103,9 @@ P = [
  dict(th="evo", f="1:33", st="g", top=1, a="Arten sterben; wir machen die Vielfalt und die Schönheit kaputt.",
       s="Der Weltbiodiversitätsrat schrieb 2019: Rund 1 Million Tier- und Pflanzenarten sind vom Aussterben bedroht, etwa 75 % der Landfläche und 66 % der Meeresfläche sind stark verändert. Wichtigste Ursache ist die Nutzung von Land und Meer.",
       q=L("IPBES, 06.05.2019", IPBES)),
- dict(th="hirn", f="0:19", st="o", a="„Pursuit of Happiness“ steht in der amerikanischen Verfassung.",
-      s="❓ Die Seite des US-Nationalarchivs mit dem Wortlaut konnte in dieser Sitzung nicht geöffnet werden; offen bleibt, in welchem Dokument die Wendung steht.",
-      q="–"),
+ dict(th="hirn", f="0:19", st="u", a="„Pursuit of Happiness“ steht in der amerikanischen Verfassung.",
+      s="Die Wendung „Life, Liberty and the pursuit of Happiness“ steht in der Unabhängigkeitserklärung der USA von 1776 (Thomas Jefferson Foundation, Monticello). Die Seite ordnet sie diesem Dokument zu, nicht der Verfassung.",
+      q=L("Thomas Jefferson Foundation (Monticello): Pursuit of Happiness", MONTI)),
  dict(th="r", f="1:42", st="t", a="In großen Städten prasseln so viele Reize auf einen ein, dass man innerlich abstumpfen müsse.",
       s="Eine Hirnstudie von 2011 fand bei Stadtbewohnern eine stärkere Reaktion der Amygdala auf sozialen Stress; laut Studie sind Angst- und Stimmungsstörungen in Städten häufiger. Ob Menschen dort „abstumpfen“, untersucht sie nicht.",
       q=L("Lederbogen u. a. 2011", LEDER)),
@@ -586,12 +594,11 @@ ps_stand = dict(abs_("⚖️ Stand der Belege", [
     "Ein Urteil, wer Recht hat, steht hier nicht. Die Bewertung bleibt bei dir."]), **PS)
 offen = abs_("❓ Offen geblieben", [
     "Veröffentlichungsdatum des Videos und genauer Name des Podcasts („Pfadenbuch“ in den Untertiteln).",
-    "Botenstoffe „wie Kokain und Heroin“, neurotrophe Stoffe, lebenslange Plastizität: nicht geprüft (PubMed nicht erreichbar).",
-    "Bindungsforschung zum „sicheren Hafen“ und zum Erlöschen der Neugier: nicht geprüft.",
+    "Ausschüttung der Botenstoffe gerade beim Lösen eines Problems: in den Übersichtsarbeiten nicht eigens untersucht.",
+    "Erlöschen der Neugier ohne sicheren Hafen: in den geprüften Übersichten nicht belegt.",
     "Altersgemischtes Lernen und Wettbewerb in Schulen: nicht geprüft.",
     "Hirngröße verwilderter Esel in Südamerika: keine Daten gefunden.",
     "Herkunft der Käfergeschichte über Konrad Lorenz: nicht gefunden.",
-    "„Pursuit of Happiness“: Wortlaut beim US-Nationalarchiv konnte nicht geöffnet werden.",
     "Plastikspielzeug und Alkohol mit 12 nach sozialer Lage: nicht geprüft.",
     "Weinbau, Süßkirschen-Prämien und Grimm-Märchen im Werratal: nicht geprüft.",
     "Haltung „der meisten Psychologen“ zur Liebesfähigkeit: nicht gefunden."])

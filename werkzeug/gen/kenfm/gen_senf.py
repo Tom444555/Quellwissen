@@ -36,6 +36,7 @@ EZB_MR = "https://www.ecb.europa.eu/ecb-and-you/explainers/tell-me/html/minimum_
 BVERWG = "https://www.bverwg.de/de/pm/2022/26"
 SWISS = "https://swissvotes.ch/vote/618.00/kurzbeschreibung-de.pdf"
 BT67 = "https://www.bundestag.de/dokumente/textarchiv/2017/kw19-kalenderblatt-stabilitaetsgesetz-505290"
+CREUTZ59 = "https://www.humane-wirtschaft.de/pdf_z/creutz-grafik-59b_zinsbelastungen.pdf"
 
 # ---------- Abgleich-Punkte (g deckt sich · t teils · u Unterschied · o offen) ----------
 P = [
@@ -52,9 +53,9 @@ P = [
  dict(th="zins", f="2:43", st="t", top=1, a="Nach Helmut Creutz sind im Schnitt an die 40 % der Preise Zinslasten, bei Wohnungen bis zu 70 %.",
       s="Creutz selbst nennt „etwa 30 bis 40 Prozent“ und rechnet dabei die Verzinsung des Eigenkapitals mit ein. Nur mit den Zinsen auf Schulden kommt er auf 20 % (1990) und 23 % (1996) der Ausgaben der Haushalte. Er nennt seine Zahlen selbst „Überschlagsrechnungen“; sein Text ist eine Antwort auf ein Gegenbuch von Gerhard Niederegger. Eine amtliche Statistik dazu wurde nicht gefunden ❓.",
       q=L("Creutz: Der Zinsanteil in den Preisen", CREUTZ)),
- dict(th="zins", f="2:46", st="o", a="Nach diesen Schätzungen zahlen 85 % der Menschen über die Preise mehr Zinsen, als sie selbst bekommen; 15 % gewinnen.",
-      s="❓ Im geprüften Text von Creutz steht diese Aufteilung nicht; er schreibt nur allgemein, wenige Haushalte erhielten den größten Teil der Zinserträge. Eine amtliche Verteilungsrechnung dazu wurde nicht gefunden.",
-      q=L("Creutz: Der Zinsanteil in den Preisen", CREUTZ)),
+ dict(th="zins", f="2:46", st="t", a="Nach diesen Schätzungen zahlen 85 % der Menschen über die Preise mehr Zinsen, als sie selbst bekommen; 15 % gewinnen.",
+      s="In seiner Grafik 59b (Bezugsjahr 2000, eigene Umrechnungen nach Bundesbank und Einkommens- und Verbrauchsstichprobe) teilt Creutz die Haushalte in zehn gleich große Gruppen: Bei den ersten acht übersteigen die Zinslasten die Zinserträge, bei der neunten gleichen sie sich etwa aus, nur die zehnte gewinnt. Die Aufteilung lautet dort also 80 % / 10 % / 10 %. Es ist seine eigene Rechnung; eine amtliche Verteilungsrechnung dazu wurde nicht gefunden ❓.",
+      q=L("Creutz: Grafik 59b, Zinsbelastungen der Haushalte", CREUTZ59) + " · " + L("Creutz: Der Zinsanteil in den Preisen", CREUTZ)),
  # Geldgeschichte
  dict(th="gesch", f="0:51", st="t", a="In der Josefsgeschichte (1. Mose 47) verloren die Bauern erst ihr Gold, dann Vieh, dann Boden und wurden schließlich leibeigen.",
       s="Die Abfolge steht so im Text: Geld, Vieh, dann Land und die Menschen selbst. Dort ist aber von „Geld“ die Rede, nicht von Gold, und es geht um Kauf und Verkauf, nicht um Kredite oder Pfand. Am Ende müssen die Bauern ein Fünftel der Ernte abgeben; das Land der Priester ist ausgenommen.",
