@@ -102,7 +102,7 @@ open(Q,'w').write(h[:m.start(2)]+s+h[m.end(2):])   # m = re.search(r'(<script ty
 **Bestand (Stand 26.10.2026 – aktuellen Stand immer per Python aus dem Daten-JSON ermitteln):**
 - Pflanzen p01–p24 (u. a. Brennnessel … Hanf, p23 Aloe vera, p24 Rainfarn).
 - Selbstversorgung S-01–S-17: huegelbeet, boden, mischkultur, knospen, tabak, hanf, blueten, tinkturen, aussaat, kueche, einfrieren, wildgruen, mulch, faktencheck, heizen (Obstbaumholz), hefe, pilze. Verfahren: jauche, auszug, trocknen, einfrieren, samen.
-- Getreide: brot, mais, bier. Rezepte R-01–R-15 (… Aufstriche, R-15 Baumstriezel).
+- Getreide: brot, mais, bier. Rezepte R-01–R-25 (… Aufstriche, R-15 Baumstriezel, R-22 bis R-24 nach Bildschirmfotos, R-25 Weihnachtsplätzchen nach Rezeptzettel); die aktuelle Liste liefert das Daten-JSON.
 - Biochemie: rund 55 Stoffe (u. a. lithium, lignin, gaerung, pilzgifte).
 - Autoren A-01–A-05.
 - Welt W-01–W-11: geld, erfindungen, kriege (mit Sicht Ganser), suizid, demenz, kriminalitaet, deutschland (Deutschland in Zahlen), politik (Staatsformen), dgeschichte (politische Geschichte & System), grundgesetz, partei (Partei gründen).
@@ -133,7 +133,7 @@ Jede Zeichnung ist eine Funktion `name(){ seed=…; let g=''; …; return {vb:'0
 - `rot(punkte,cx,cy,winkel)`, `R()` (runden), `rnd()` (mit `seed` gesetzt)
 - `mk(x,y,n)` (Nummernkreis), `lbl`/`lbl2`/`wrap` (Beschriftung)
 - `vign(i,titel,inner)` (150 px breite Felder mit Untertitel), `rahmen`
-- **Rezept-Bildleiste:** `rezept_leiste([[icon,titel,opts]])` mit Icons schuessel, kneten, warm, kalt, topf, kasten, ofen (opts: inhalt topf/kasten, kalt, t), mixer, kartoffel, einweichen, pinsel, teilen (n, t), kerne, gitter.
+- **Rezept-Bildleiste:** `rezept_leiste([[icon,titel,opts]])` mit Icons schuessel, kneten, warm, kalt, topf, kasten, ofen (opts: inhalt topf/kasten, kalt, t), mixer, kartoffel, einweichen, pinsel, teilen (n, t), kerne, gitter. Seit 06.12.2026 für Plätzchen: waffeleisen, wolf (Fleischwolf), blech (`form:'spritz'|'kipferl'`), waelzen, dose, rost; ofen mit `inhalt:'blech'`; kalt mit `ruhe:true` (Teig ruht, ohne Aufgeh-Bewegung); Teigfarbe `f` bei kalt, teilen, kneten. Einbau-Skript `werkzeug/gen/rezepte/leiste_plaetzchen.py` (bricht ab, wenn schon eingebaut).
 - **Kalender:** `ak_tafel(rows, titel, sd)` – Monatsbalken mit Marker für den aktuellen Monat (Aussaatkalender).
 - Vor dem Einsetzen testen: `node -e` mit Ersatz-Helfern (`lg`, `shade`, `rnd`) die Funktionen aufrufen und `vb` ausgeben.
 
@@ -397,6 +397,8 @@ Alles steht an **einer** Stelle: `quelle/gruenwissen.html`, Skript `<script id="
 **Wartet auf Toms Freigabe:** nichts.
 **Nicht geprüft:** am echten iPhone/iPad/Android. Projekt-Dokument nicht aktualisiert (Werkzeug fehlte).
 **Durchlauf aller Folgen** (`folgen_durchlauf.js`, 37 Folgen) nach den Marken: Probleme 0, JS-Fehler 0 (04.12., 09:15 Uhr, 209 Tafeln); nach der Nachrecherche die acht betroffenen Videos einzeln bei 420 px geprüft.
+
+**Nachtrag 06.12.2026 (live):** Rezept R-25 `weihnachtsplaetzchen` „Weihnachtsplätzchen: Zimtwaffeln, Spritzgebäck, Vanillekipferl“ nach drei Fotos eines handgeschriebenen Rezeptzettels (nur Zutatenlisten; bei den Vanillekipferln Randnotizen mit doppelter Menge). Sechs Reiter: `zimtwaffeln`, `spritzgebaeck`, `vanillekipferl` (je Zutaten laut Zettel, Bildleiste, Schritte als [Ergänzung]), `tipps`, `chemie` (Vergleichstabelle mit `stapel`, Balken „Butteranteil am Teig“ als eigene Rechnung), `quellen`. Generator `werkzeug/gen/rezepte/gen_weihnachtsplaetzchen.py`, Zeichnungen `werkzeug/z_weihnachtsplaetzchen.js` (Hauptbild und drei Bildleisten), neue Leisten-Symbole über `leiste_plaetzchen.py`. Zutaten-Tabellen tragen `schmal:true`, damit sie am Handy ohne seitliches Wischen passen (dreispaltige Tabellen haben sonst 480 px Mindestbreite; vierspaltige passen bei 360 px auch mit `schmal` nicht – dann drei Spalten oder `stapel`). Hinweis zu Cumarin in Cassia-Zimt nach BfR-FAQ (27.09.2012, aktualisiert) und LGL Bayern, mit Entlastendem aus derselben Quelle. Selbst geöffnet: lecker.de, Wochenblatt-Reporter, BfR; die übrigen Quellen (REWE, utopia, Bayerischer Bauernverband, Dr. Oetker Schweiz, Lidl, ALDI SÜD, WDR Maus, LGL) stützen sich auf die Auszüge der Websuche. **Offen ❓:** viertes Rezept des Zettels „Zimtsterne“ ist auf den Fotos abgeschnitten (am Rand nur 250, 3, 225, 1 zu sehen) – kommt als weiterer Reiter in R-25, sobald Tom ein Foto schickt; Größe der sechs Zimt-Päckchen (Vergleichswert 80 g aus lecker.de hochgerechnet); Randzahl „200“ bei den Mandeln; ob Vanillinzucker und Puderzucker in den Teig oder zum Wenden gedacht sind. Storl und Nehls nicht eingewoben (nichts Belegtes passend). Geprüft: `alles.sh` OK, sechs Reiter bei 420 px und Tabellen bei 360 px ohne seitliches Verrutschen, JS-Fehler 0; nicht am echten Gerät.
 
 ## Übergabe 04.12.2026 (vormittags)
 
