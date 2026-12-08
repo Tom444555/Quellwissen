@@ -22,7 +22,7 @@ for v in B.values():
             for b in alle(r['bloecke']):
                 if b.get('typ')=='kurs':
                     rh=b.get('reihen') or []
-                    if not rh or any(len([p for p in x.get('punkte',[]) if isinstance(p,list) and len(p)==2 and all(isinstance(z,(int,float)) for z in p)])<2 for x in rh): print('Kurs-Block ohne gültige Reihen:',e['id'],r['id']); fehler+=1
+                    if not rh or any(len([p for p in x.get('punkte',[]) if isinstance(p,list) and len(p) in (2,3) and all(isinstance(z,(int,float)) for z in p[:2])])<2 for x in rh): print('Kurs-Block ohne gültige Reihen:',e['id'],r['id']); fehler+=1
 if 'window.QWKurs' not in h: print('Kurs-Modul fehlt'); fehler+=1
 if 'window.QW_KONFIG' not in h: print('Konfiguration (qw-konfig) fehlt'); fehler+=1
 for k,s in enumerate(re.findall(r'<script(?: id="qw-konfig")?>(.*?)</script>',h,re.S)):
