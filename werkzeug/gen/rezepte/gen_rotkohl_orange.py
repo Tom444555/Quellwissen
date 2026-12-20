@@ -51,7 +51,7 @@ sb = [z for z in e.get('steckbrief', []) if z[0] != 'Zweites Rezept']
 sb.append(['Zweites Rezept', 'Mit Orange & Preiselbeeren (Säfte statt Rotwein, 1–2 Std. köcheln) – eigener Reiter'])
 e['steckbrief'] = sb
 h = h[:m.start(2)] + json.dumps(d, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/') + h[m.end(2):]
-zeile = "  {d:'2026-12-13', t:'Rotkohl mit Orange & Preiselbeeren', k:'R-20 Rotkohl hat ein zweites Rezept: mit Orangen- und Apfelsaft statt Rotwein, Wacholder und Zimt im Teesieb, zum Schluss Preiselbeergelee – mit Bildleiste und Vergleich der beiden Rezepte.', h:'#r-rotkohl-orange', art:'Rezept'},\n"
+zeile = "  {d:'2026-12-13', t:'Rotkohl mit Orange & Preiselbeeren', k:'R-20 Rotkohl hat ein zweites Rezept: mit Orangen- und Apfelsaft statt Rotwein, Wacholder und Zimt im Teesieb, zum Schluss Preiselbeergelee – mit Bildleiste und Vergleich der beiden Rezepte.', h:'#r-rotkohl-orange', art:'Inhalt'},\n"
 h = re.sub(r"  \{d:'2026-12-13', t:'Rotkohl mit Orange[^\n]*\n", '', h)
 j = h.index('<script id="qw-konfig">'); a = re.search(r"\n(  \{d:'[\d-]+',\s*t:)", h[j:]); p = j + a.start() + 1; h = h[:p] + zeile + h[p:]
 open(Q, 'w').write(h); print('R-20:', [r['id'] for r in e['reiter']])
