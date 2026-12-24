@@ -280,6 +280,7 @@ Alles steht an **einer** Stelle: `quelle/gruenwissen.html`, Skript `<script id="
 - Auftrag für Helfer je Transkript: Vorlage im Abschnitt „Übergabe“ beschrieben (ein Helfer je Folge liefert `folge.json` + `z_<k>.js`; Einbau nacheinander an einer Stelle).
 
 ## Optik-Modul und Durchsicht (seit 24.12.2026)
+- **Stand:** Das Optik-Modul liegt im Zweig `optik-dezember` und in der Vorschau; live erst nach Toms „Veröffentliche“ (dann `git merge --ff-only` bzw. Merge nach `main`, diese Zeile löschen). Das Werkzeug „Durchsicht“ gilt schon jetzt.
 - **Dateien:** `werkzeug/vorlagen/optik.css`, `optik.js` (Objekt `window.QWOptik`), Einbau `python3 werkzeug/vorlagen/optik_einbauen.py` (wiederholbar; setzt auch die Haken im Hauptprogramm und bricht ab, wenn eine Stelle fehlt).
 - **Schrift-Ebene:** `trennen()` legt die Texte jeder Zeichnung über das Bild, ohne den Stift-Filter – Beschriftung bleibt scharf. Text wird dadurch immer zuoberst gezeichnet; nie Formen absichtlich über Text legen. Alle 380 Zeichnungen verglichen: gleiches Bild.
 - **Lupe:** Tippen auf eine Zeichnung oder „Vergrößern“; Start-Zoom richtet sich nach der kleinsten Schrift. Bildleisten (`rezept_leiste`, Feld `leiste:n`) sind am Handy wischbar.
