@@ -1935,6 +1935,64 @@ details[open]>summary>.ue-pf{transform:rotate(225deg);margin-bottom:-4px}
 .vr-monate li.is-an b{font-weight:800}
 .vr-solar .vr-felder{grid-template-columns:1fr}
 /* VORRAT-ENDE */
+/* OPTIK-ANFANG */
+/* Zeichnungen: Schrift scharf (eigene Ebene ohne Stift-Filter), Knopf „Vergrößern“, Bildleisten zum Wischen */
+.illu svg{cursor:zoom-in}
+.illu-fuss{display:flex;align-items:center;justify-content:space-between;gap:10px;position:relative;z-index:1}
+.illu-fuss figcaption{order:2;margin-left:auto}
+.illu-gross{display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:4px 12px 4px 9px;border-radius:999px;border:1px solid color-mix(in srgb,var(--tc,var(--accent)) 30%,var(--line));background:var(--surface);color:var(--tc,var(--accent));font:700 .84rem var(--body)}
+.illu-gross svg{width:15px;height:15px;cursor:inherit}
+.illu-gross:hover{background:color-mix(in srgb,var(--tc,var(--accent)) 9%,var(--surface))}
+.leiste-roll{overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin;margin:0 -8px;padding:0 8px}
+@media (max-width:720px){
+  .illu-leiste .leiste-roll{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 34px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 34px),transparent)}
+  .illu-leiste .leiste-roll.ende{-webkit-mask-image:none;mask-image:none}
+  .illu-leiste svg.lz{width:calc(var(--n) * 158px);max-width:none;max-height:none}
+}
+#lupe{position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:var(--tafel);color:var(--ink);overflow:hidden}
+#lupe[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+#lupe::backdrop{background:rgb(0 0 0 / .6)}
+.lp-kopf{display:flex;align-items:center;gap:8px;padding:calc(env(safe-area-inset-top,0px) + 10px) 12px 10px 16px;border-bottom:1px solid var(--line);background:var(--bar)}
+.lp-kopf b{flex:1;min-width:0;font:800 1.05rem/1.2 var(--display);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.lp-kopf button{flex:none;width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:700 1.25rem/1 var(--body);display:grid;place-items:center}
+.lp-feld{position:relative;overflow:hidden;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+.lp-feld:active{cursor:grabbing}
+.lp-bild{position:absolute;left:0;top:0;transform-origin:0 0}
+.lp-bild.illu{display:block;margin:0;padding:0;border:0;border-radius:0;background:none;box-shadow:none;overflow:visible}.lp-bild.illu::after{content:none}
+.lp-bild.illu svg{display:block;width:100%;height:100%;max-height:none;cursor:inherit}
+.lp-leg{max-height:26vh;overflow:auto;margin:0;padding:10px 16px calc(env(safe-area-inset-bottom,0px) + 12px) 36px;border-top:1px solid var(--line);background:var(--surface);font-size:.94rem;display:grid;gap:4px}
+.lp-leg[hidden]{display:none}
+.lp-leg li::marker{color:var(--accent);font-weight:700}
+.lp-tipp{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);padding:6px 14px;border-radius:999px;background:color-mix(in srgb,var(--ink) 82%,transparent);color:var(--bg);font-size:.86rem;white-space:nowrap;pointer-events:none;transition:opacity .5s}
+/* Karten mit Bild */
+.eintrag.hat-bild{padding:0;overflow:hidden;grid-template-rows:auto 1fr}
+.eintrag.hat-bild .e-text{padding:14px 16px 16px;display:grid;gap:8px;align-content:start;min-width:0}
+.e-bild{display:block;height:148px;background:var(--tafel);border-bottom:1px solid color-mix(in srgb,var(--line) 70%,transparent);overflow:hidden}
+.e-bild svg{display:block;width:100%;height:100%;padding:10px 14px}
+.eintrag h3 a{color:inherit;text-decoration:none}
+@media (min-width:760px){.stack.raster{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:stretch}.stack.raster>.eintrag.ziel,.stack.raster>.eintrag:has(>figure){grid-column:1/-1}}
+@media (hover:hover){.eintrag.hat-bild .e-bild svg{transition:transform .35s ease}.eintrag.hat-bild:hover .e-bild svg{transform:scale(1.03)}}
+/* Startseite */
+.fund{display:grid;text-decoration:none;color:var(--ink)}
+.fund .e-bild{height:132px}
+.fund-t{padding:12px 16px 14px;display:grid;gap:3px}
+.fund-t b{font:800 1.22rem/1.2 var(--display)}
+.fund-t small{color:var(--muted);font-size:.92rem;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.fund .eyebrow i{font-style:normal;color:var(--tc)}
+@media (min-width:760px){.bereiche{grid-template-columns:repeat(4,1fr)}}
+/* Steckbrief am Handy: kurze Angaben paarweise nebeneinander */
+@media (max-width:720px){
+  .steck{grid-template-columns:1fr 1fr}
+  .steck>div{grid-column:1/-1;border-right:0}
+  .steck>div.kz{grid-column:auto}
+  .steck>div.kz.li{border-right:1px solid color-mix(in srgb,var(--line) 70%,transparent)}
+}
+main p,main li,main dd{overflow-wrap:break-word}
+main .panel p{overflow-wrap:anywhere}
+.ue-gr-k{flex-wrap:wrap}.ue-gr-k>*{min-width:0;overflow-wrap:anywhere}
+.nachtrag{display:grid;gap:22px;padding-top:6px}
+@media (prefers-reduced-motion:reduce){.e-bild svg,.lp-tipp{transition:none!important}}
+/* OPTIK-ENDE */
 </style>
 
 <a class="sprung" href="#inhalt">Zum Inhalt springen</a>
@@ -6768,6 +6826,83 @@ window.QWFolge=(function(){
   return api;
 })();
 </script>
+<script id="optik-modul">
+/* Optik-Modul (seit 24.12.2026): scharfe Beschriftung, Lupe für Zeichnungen, Bilder auf Karten, Fund des Tages.
+   Einbau: python3 werkzeug/vorlagen/optik_einbauen.py – Beschreibung im HANDBUCH „Optik-Modul“. */
+window.QWOptik=(function(){
+  const LUPE='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/></svg>';
+  /* Schrift von der Zeichnung trennen: Gruppen (Verschiebung, Einblenden) bleiben in beiden Ebenen erhalten. */
+  function trennen(s){
+    const re=/<(\/?)([a-zA-Z]+)((?:"[^"]*"|'[^']*'|[^>"'])*)>/g, fest=/^(defs|marker|clipPath|mask|pattern|symbol|svg|a|foreignObject|linearGradient|radialGradient)$/;
+    let A='', B='', p=0, zu=0, m; const st=[];
+    while((m=re.exec(s))){
+      const [t,ende,n,at]=m, selbst=/\/\s*$/.test(at); A+=s.slice(p,m.index); p=re.lastIndex;
+      if(ende){ const v=st.pop(); if(fest.test(n)) zu--; A+=t; if(v==='g'&&!zu) B+=t; continue; }
+      if(n==='text'&&!zu&&!selbst){ const e=s.indexOf('</text>',p); if(e<0) return null; B+=t+s.slice(p,e)+'</text>'; p=re.lastIndex=e+7; continue; }
+      A+=t;
+      if(!zu&&n==='g') B+=t.replace(/\s(id|filter)="[^"]*"/g,'');
+      else if(!zu&&/^(animate|animateTransform|animateMotion|set)$/.test(n)&&st[st.length-1]==='g'){ if(!selbst) return null; B+=t; }
+      if(!selbst){ st.push(n); if(fest.test(n)) zu++; } else if(n==='g') B+='</g>';
+    }
+    if(st.length) return null; A+=s.slice(p);
+    for(let i=0;i<6;i++){ const v=B.length; B=B.replace(/<g\b[^>]*>(?:<(?:animate|animateTransform|animateMotion|set)\b[^>]*\/>)*<\/g>/g,''); if(B.length===v) break; }
+    return {bild:A,schrift:B};
+  }
+  /* Bild ohne Schrift und Bewegung für Karten */
+  const ruhig=s=>s.replace(/<g class="mk">.*?<\/g>/g,'').replace(/<(animate|animateTransform|animateMotion|set)\b[^>]*\/>/g,'').replace(/<(animate|animateTransform|animateMotion|set)\b[^>]*>[\s\S]*?<\/\1>/g,'').replace(/(<g[^>]*?)\sopacity="0"/g,'$1').replace(/\sfilter="url\([^)]*\)"/g,'');
+  function fuellen(root){
+    const E=[...root.querySelectorAll('[data-bild]')]; if(!E.length||!window.QW_IL) return;
+    const f=e=>{ const id=e.dataset.bild; if(id){ e.innerHTML=QW_IL.bild(id); delete e.dataset.bild; } };
+    if(!('IntersectionObserver' in window)){ E.forEach(f); return; }
+    const io=new IntersectionObserver(es=>es.forEach(x=>{ if(x.isIntersecting){ f(x.target); io.unobserve(x.target); } }),{rootMargin:'300px'}); E.forEach(e=>io.observe(e));
+  }
+  /* Bildleisten: Verlauf am Rand nur, solange noch etwas kommt */
+  function leisten(root){ root.querySelectorAll('.leiste-roll').forEach(r=>{ const z=()=>r.classList.toggle('ende',r.scrollLeft+r.clientWidth>=r.scrollWidth-6); r.addEventListener('scroll',z,{passive:true}); z(); }); }
+  /* Lupe */
+  let D,F,B,L,T,z=1,x=0,y=0,W=0,H=0,zeiger=new Map(),vorher=null,letzter=0,merker=null;
+  const setz=()=>{ B.style.transform=`translate(${x}px,${y}px) scale(${z})`; };
+  function halten(){ const fw=F.clientWidth, fh=F.clientHeight, w=W*z, h=H*z; x=w<=fw?(fw-w)/2:Math.min(24,Math.max(fw-w-24,x)); y=h<=fh?(fh-h)/2:Math.min(24,Math.max(fh-h-24,y)); }
+  function zoom(f,cx,cy){ const n=Math.min(8,Math.max(.8,z*f)); f=n/z; x=cx-(cx-x)*f; y=cy-(cy-y)*f; z=n; halten(); setz(); }
+  function bauen(){
+    D=document.createElement('dialog'); D.id='lupe'; D.setAttribute('aria-labelledby','lp-t');
+    D.innerHTML='<div class="lp-kopf"><b id="lp-t"></b><button type="button" data-l="-" aria-label="Verkleinern">−</button><button type="button" data-l="+" aria-label="Vergrößern">+</button><button type="button" data-l="x" aria-label="Schließen">×</button></div><div class="lp-feld"><div class="lp-bild"></div><span class="lp-tipp">Ziehen und mit zwei Fingern zoomen</span></div><ol class="lp-leg"></ol>';
+    document.body.appendChild(D); F=D.querySelector('.lp-feld'); B=D.querySelector('.lp-bild'); L=D.querySelector('.lp-leg'); T=D.querySelector('.lp-tipp');
+    D.addEventListener('click',e=>{ const b=e.target.closest('[data-l]'); if(!b) return; const k=b.dataset.l; if(k==='x') D.close(); else zoom(k==='+'?1.35:1/1.35,F.clientWidth/2,F.clientHeight/2); });
+    D.addEventListener('close',()=>{ B.innerHTML=''; zeiger.clear(); document.documentElement.style.overflow=''; if(merker&&merker.isConnected) merker.focus({preventScroll:true}); });
+    const ort=e=>{ const r=F.getBoundingClientRect(); return {x:e.clientX-r.left,y:e.clientY-r.top}; };
+    F.addEventListener('pointerdown',e=>{ F.setPointerCapture(e.pointerId); zeiger.set(e.pointerId,ort(e)); vorher=null; T.style.opacity=0;
+      if(zeiger.size===1){ const t=Date.now(); if(t-letzter<300){ const o=ort(e); zoom(z>1.6?.8/z:2.2,o.x,o.y); letzter=0; } else letzter=t; } });
+    F.addEventListener('pointermove',e=>{ const a=zeiger.get(e.pointerId); if(!a) return; const n=ort(e);
+      if(zeiger.size===1){ x+=n.x-a.x; y+=n.y-a.y; if(Math.hypot(n.x-a.x,n.y-a.y)>4) letzter=0; zeiger.set(e.pointerId,n); halten(); setz(); return; }
+      zeiger.set(e.pointerId,n); const [p,q]=[...zeiger.values()], d=Math.hypot(p.x-q.x,p.y-q.y)||1, m={x:(p.x+q.x)/2,y:(p.y+q.y)/2};
+      if(vorher){ x+=m.x-vorher.m.x; y+=m.y-vorher.m.y; zoom(d/vorher.d,m.x,m.y); } vorher={d,m}; });
+    const weg=e=>{ zeiger.delete(e.pointerId); vorher=null; }; F.addEventListener('pointerup',weg); F.addEventListener('pointercancel',weg);
+    F.addEventListener('wheel',e=>{ e.preventDefault(); const o=ort(e); zoom(Math.exp(-e.deltaY*.0016),o.x,o.y); },{passive:false});
+    addEventListener('resize',()=>{ if(D.open){ halten(); setz(); } });
+    addEventListener('hashchange',()=>{ if(D.open) D.close(); });
+  }
+  function oeffnen(fig,knopf){
+    const s=fig.querySelector('svg:not(.illu-gross svg)'), vb=s&&s.viewBox.baseVal; if(!vb||!vb.width) return;
+    if(!D) bauen(); merker=knopf||null;
+    D.querySelector('#lp-t').textContent=(s.getAttribute('aria-label')||'Zeichnung').replace(/^Zeichnung:\s*/,'');
+    const k=s.cloneNode(true); k.removeAttribute('style'); k.querySelectorAll('[filter^="url(#st"]').forEach(g=>g.removeAttribute('filter')); k.querySelectorAll('filter[id^="st"]').forEach(f=>f.remove());
+    B.innerHTML=''; B.appendChild(k); B.className='lp-bild illu';
+    const o=fig.querySelector('ol'); L.innerHTML=o?o.innerHTML:''; L.hidden=!o;
+    document.documentElement.style.overflow='hidden'; D.showModal(); T.style.opacity=1; setTimeout(()=>{ T.style.opacity=0; },2600);
+    const fw=F.clientWidth, fh=F.clientHeight, pass=Math.min(fw/vb.width,fh/vb.height)*.97; W=vb.width*pass; H=vb.height*pass; B.style.width=W+'px'; B.style.height=H+'px';
+    /* Start so groß, dass die kleinste Schrift gut lesbar ist – sonst das ganze Bild */
+    const g=[...s.querySelectorAll('text')].map(t=>parseFloat(getComputedStyle(t).fontSize)||99).sort((a,b)=>a-b), klein=(g[Math.floor(g.length*.15)]||99)*pass;
+    z=Math.min(3.4,Math.max(1,12.5/klein,Math.min(2.1,.5*fh/H))); x=z>1?12:0; y=(fh-H*z)/2; halten(); setz();
+  }
+  document.addEventListener('click',e=>{ const b=e.target.closest&&e.target.closest('.illu-gross'); if(b){ oeffnen(b.closest('figure'),b); return; } const s=e.target.closest&&e.target.closest('main figure.illu svg'); if(s&&!e.target.closest('a,button')) oeffnen(s.closest('figure')); });
+  /* Kurze Steckbrief-Angaben paarweise */
+  function paare(P){ const kurz=([k,v])=>String(v).replace(/\{\{[^|]*\||\}\}|\*\*|\]\([^)]*\)|\[/g,'').length<=26&&k.length<=20, o=[]; for(let i=0;i<P.length;i++){ if(kurz(P[i])&&P[i+1]&&kurz(P[i+1])){ o.push('kz li','kz'); i++; } else o.push(''); } return o; }
+  /* Fund des Tages: jeden Tag ein anderer Eintrag mit Bild (Teile P, S, G, R, B) */
+  function fund(L){ if(!L.length) return null; const t=new Date(), n=Math.floor(Date.UTC(t.getFullYear(),t.getMonth(),t.getDate())/864e5); return L[(n*37+11)%L.length]; }
+  const knopf=()=>`<button type="button" class="illu-gross">${LUPE}Vergrößern</button>`;
+  return {trennen,ruhig,fuellen,leisten,paare,fund,knopf,oeffnen};
+})();
+</script>
 <script id="kurs-modul">
 /* Quellwissen · Kurs-Diagramm im Börsenkurs-Stil (eine Komponente für alle Verläufe)
    QWKurs.mount(el, cfg)  ·  QWKurs.block(b) → HTML-Platzhalter  ·  QWKurs.init(root) bindet alle Platzhalter
@@ -6820,7 +6955,7 @@ function mount(el,cfg){
   function sicht(){ return Z.ans==='vergleich'?on:(gleich?on:[prim]); }
   function schnitt(P,n){ return P.map(p=>{ const a=P.filter(q=>q[0]>p[0]-n&&q[0]<=p[0]); return [p[0],a.reduce((t,q)=>t+q[1],0)/a.length]; }); }
   function bereich(r){ const P=r.punkte, end=P[P.length-1][0]; let A=Z.r?P.filter(p=>p[0]>=end-Z.r):P; if(A.length<2) A=P.slice(-2); return A; }
-  function farbeTrend(r,d){ return r.hoeherGut==null?r.farbe:(d>=0)===!!r.hoeherGut?'var(--ku-gut)':'var(--ku-schlecht)'; }
+  function farbeTrend(r,d){ return r.hoeherGut==null?`color-mix(in srgb,${r.farbe} 55%,var(--ink))`:(d>=0)===!!r.hoeherGut?'var(--ku-gut)':'var(--ku-schlecht)'; }
   function wfmt(r,v){ return fz(v,r.dez)+(r.einheit?' '+r.einheit:''); }
   function knoepfe(){
     const wl=$('.ku-wahl'); if(wl){ const vg=Z.ans==='vergleich'; $('.ku-chips').hidden=!vg; wl.hidden=vg; wl.value=prim; }
@@ -10921,7 +11056,7 @@ const IL = (()=>{
         gitter:p=>`<path d="M20,150 H130 M20,150 v12 M130,150 v12" stroke="#5a6068" stroke-width="3"/>${[30,50,70,90,110].map(x=>`<path d="M${x},150 v6" stroke="#5a6068" stroke-width="2"/>`).join('')}`+`<path d="M30,148 Q30,104 75,100 Q120,104 120,148 Z" fill="${lg(p&&p.f||'#d8964a','#8a4a1a',90)}" stroke="#5a2a10"/>`+dampf(54,92)+(p&&p.t?txt(75,40,p.t,12):'')
       };
       liste.forEach(([icon,titel,p],i)=>g+=vign(i,titel,I[icon](p||{})));
-      return {vb:`0 0 ${n*150} 230`, breit:true, leg:[], svg:g}; },
+      return {vb:`0 0 ${n*150} 230`, breit:true, leiste:n, leg:[], svg:g}; },
     leiste_dinkeltopf(){ return Z.rezept_leiste([['schuessel','1 · Hefe in lauwarmem Wasser lösen',{zutaten:['#f0e0b0']}],['kneten','2 · Alles 5–10 Min. kneten',{t:''}],['warm','3 · 1 Std. warm gehen lassen',{t:'1 Std.'}],['topf','4 · In den gefetteten Topf',{t:'mit Deckel'}],['ofen','5 · Kalter Ofen, 180 °C, ca. 50 Min.',{kalt:true,inhalt:'topf',t:'180 °C'}],['ofen','6 · Deckel ab, 220 °C, 5–8 Min.',{inhalt:'topf',t:'220 °C'}]]); },
     leiste_reisbrot(){ return Z.rezept_leiste([['einweichen','1 · Reis über Nacht quellen'],['mixer','2 · Mit allen Zutaten 2 Min. mixen',{t:'höchste Stufe'}],['kasten','3 · In die Form, 30 Min. gehen',{auf:true,folie:true,f:'#f6f4ec',t:'30 Min.'}],['ofen','4 · 100 °C, 5 Min. antrocknen',{inhalt:'kasten',t:'100 °C'}],['ofen','5 · 190 °C, 45 Min. backen',{inhalt:'kasten',t:'190 °C'}],['gitter','6 · Ganz auskühlen lassen',{f:'#e8d0a0',t:'erst kalt schneiden'}]]); },
     leiste_kartoffel(){ return Z.rezept_leiste([['kartoffel','1 · Kochen und durchpressen'],['schuessel','2 · Hefe im Wasser auflösen',{zutaten:['#f0e0b0']}],['kneten','3 · Alles zu einem Teig kneten'],['warm','4 · 1 Std. warm ruhen lassen',{t:'1 Std.'}],['kasten','5 · Durchkneten, in die bemehlte Form',{f:'#efe2c4'}],['ofen','6 · 220 °C 15 Min., dann 200 °C 35 Min.',{inhalt:'kasten',t:'220 → 200 °C'}]]); },
@@ -12308,7 +12443,7 @@ const IL = (()=>{
         saeure:p=>schuessel(75,124,104,56)+`<ellipse cx="75" cy="126" rx="46" ry="12" fill="${lg('#f2e6b8','#d8c080',90)}"/><path d="M92,40 v34 l8,10 h-36 l8,-10 v-34 Z" fill="${lg('#fff6c8','#e8d888',0)}" stroke="#9a8a40" transform="rotate(25 82 60)"/>`+[...Array(6)].map((_,k)=>`<circle cx="${R(55+k*8)}" cy="118" r="${R(2+rnd()*2)}" fill="#fff" stroke="#8ab0d0"><animate attributeName="cy" values="122;104;122" dur="${R(1+rnd())}s" repeatCount="indefinite"/></circle>`).join('')+(p.t?txt(44,56,p.t,12):'')
       };
       liste.forEach(([icon,titel,p],i)=>g+=vign(i,titel,I[icon](p||{})));
-      return {vb:`0 0 ${n*150} 230`, breit:true, leg:[], svg:g}; },
+      return {vb:`0 0 ${n*150} 230`, breit:true, leiste:n, leg:[], svg:g}; },
     waschmittel_fluessig_leiste(){ return Z.wasch_leiste([['reiben','1 · 30 g Kernseife fein raspeln',{t:'30 g'}],['mischen','2 · Flocken + 40 g Waschsoda',{t:'+ Soda',c:['#f0e4c0','#ffffff','#e8dcb0']}],['giessen','3 · 2 l kochendes Wasser darüber',{t:'2 l'}],['ruehren','4 · Rühren, bis alles gelöst ist',{t:'lösen'}],['abkuehlen','5 · Abkühlen, ggf. durchrühren',{t:'abkühlen'}],['saeure','6 · Zitronensäure + Öl, abfüllen',{t:'zum Schluss'}]]); },
     waschmittel_pulver_leiste(){ return Z.wasch_leiste([['reiben','1 · 100 g Kernseife fein reiben',{t:'100 g'}],['mischen','2 · 150 g Soda, 150 g Natron, 100 g Zitronensäure',{t:'mischen'}],['glas','3 · Luftdicht ins Glas',{t:'trocken!'}],['dosieren','4 · 1–3 EL (30–50 g) je Wäsche',{t:'1–3 EL'}]]); },
 
@@ -15584,12 +15719,13 @@ const IL = (()=>{
   };
   const cache={};
   const MINI={};
-  const get=id=>{ if(cache[id]) return cache[id]; if(!Z[id]) return null; FIG=id.replace(/[^a-z0-9]/gi,''); DEFS=[]; GM={}; GN=0; const d=Z[id](); d.svg=stil(d.svg); d.defs=DEFS.join(''); d.fig=FIG; return cache[id]=d; };
-  const svgTag=(d,inner,label,stift)=>`<svg viewBox="${d.vb}" role="img" aria-label="${esc(label)}" xmlns="http://www.w3.org/2000/svg"><defs>${d.defs||''}${stift?STIFT('st'+d.fig):''}</defs>${stift?`<g filter="url(#st${d.fig})">${inner}</g>`:inner}</svg>`;
+  const get=id=>{ if(cache[id]) return cache[id]; if(!Z[id]) return null; FIG=id.replace(/[^a-z0-9]/gi,''); DEFS=[]; GM={}; GN=0; const d=Z[id](); d.svg=stil(d.svg); d.defs=DEFS.join(''); d.fig=FIG; d.lagen=QWOptik.trennen(d.svg); return cache[id]=d; };
+  const svgTag=(d,inner,label,stift)=>`<svg viewBox="${d.vb}" role="img" aria-label="${esc(label)}" xmlns="http://www.w3.org/2000/svg"><defs>${d.defs||''}${stift?STIFT('st'+d.fig):''}</defs>${stift?(d.lagen?`<g filter="url(#st${d.fig})">${d.lagen.bild}</g><g class="schrift">${d.lagen.schrift}</g>`:`<g filter="url(#st${d.fig})">${inner}</g>`):inner}</svg>`;
   return {
     has:id=>!!Z[id],
     breit:id=>!!(get(id)||{}).breit,
-    figur(id,titel){ const d=get(id); if(!d) return ''; return `<figure class="illu${d.breit?' illu-breit':''}">${svgTag(d,d.svg,'Zeichnung: '+(titel||id),true)}${d.leg.length?`<ol>${d.leg.map(l=>`<li>${esc(l)}</li>`).join('')}</ol>`:''}<figcaption>Zeichnung: Quellwissen</figcaption></figure>`; },
+    figur(id,titel){ const d=get(id); if(!d) return ''; const bild=svgTag(d,d.svg,'Zeichnung: '+(titel||id),true); return `<figure class="illu${d.breit?' illu-breit':''}${d.leiste?' illu-leiste':''}">${d.leiste?`<div class="leiste-roll" style="--n:${d.leiste}">${bild.replace('<svg ','<svg class="lz" ')}</div>`:bild}${d.leg.length?`<ol>${d.leg.map(l=>`<li>${esc(l)}</li>`).join('')}</ol>`:''}<div class="illu-fuss">${QWOptik.knopf()}<figcaption>Zeichnung: Quellwissen</figcaption></div></figure>`; },
+    bild(id){ const d=get(id); return d?svgTag(d,QWOptik.ruhig(d.lagen?d.lagen.bild:d.svg),'').replace('role="img" aria-label=""','aria-hidden="true"'):''; },
     // MINI: Vorschaubilder ohne Animation/Filter (Leistung auf Tablets)
     mini(id,titel){ const d=get(id); if(!d) return ''; if(!MINI[id]) MINI[id]=d.svg.replace(/<g class="mk">.*?<\/g>/g,'').replace(/<(animate|animateTransform|animateMotion|set)\b[^>]*\/>/g,'').replace(/<(animate|animateTransform|animateMotion|set)\b[^>]*>[\s\S]*?<\/\1>/g,'').replace(/\sfilter="url\([^)]*\)"/g,''); return svgTag(d,MINI[id],titel||id); }
   };
@@ -15634,7 +15770,7 @@ function lightbox(src,text){ let lb=document.getElementById('lightbox');
   if(!lb){ lb=document.createElement('div'); lb.id='lightbox'; lb.innerHTML='<button aria-label="Schließen">×</button><img alt=""><p></p>'; document.body.appendChild(lb); lb.addEventListener('click',()=>lb.hidden=true); document.addEventListener('keydown',e=>{ if(e.key==='Escape') lb.hidden=true; }); }
   lb.querySelector('img').src=src; lb.querySelector('p').textContent=text||''; lb.hidden=false; }
 function kopfBereich(p){
-  const dl=`<dl class="steck" style="margin:0">${p.steckbrief.map(([k,v])=>`<div><dt>${esc(k)}</dt><dd>${inline(v)}</dd></div>`).join('')}</dl>`;
+  const dl=`<dl class="steck" style="margin:0">${(P=>p.steckbrief.map(([k,v],i)=>`<div class="${P[i]}"><dt>${esc(k)}</dt><dd>${inline(v)}</dd></div>`).join(''))(QWOptik.paare(p.steckbrief))}</dl>`;
   if(!p.illu||!IL.has(p.illu)) return dl;
   const fig=IL.figur(p.illu, p.name||p.titel);
   return IL.breit(p.illu) ? fig+dl : `<div class="kopfgrid">${fig}${dl}</div>`;
@@ -16349,18 +16485,18 @@ function pflanzenSeite(p, rid, eid, pre, teil){
     ${d3Leiste(p,teil)}
   </div>
   ${kopfBereich(p)}
-  ${autoBaum(p,pre)}
-  ${teil!=='A'&&teil!=='B'?fotoBereich(pre,p.fotos):''}
-  ${legende()}
   <div id="reiteranker"></div>
   <div class="reiter-box" id="reiterbox">
     ${RG?`<div class="rg" role="group" aria-label="Bereich wählen">${RG.map((g,i)=>`<button type="button" data-g="${i}" aria-pressed="false">${esc(g.t||'Allgemein')}<small>${g.rs.length}</small></button>`).join('')}</div>`:''}
     <div class="reiter-roll"><div class="reiter" role="tablist" aria-label="Kapitel">${p.reiter.map(x=>`<button role="tab" id="tab-${x.id}" aria-selected="${x.id===r.id}" aria-controls="panel-${x.id}" data-r="${x.id}"${RG?` data-g="${gVon[x.id]}"`:''} title="${esc(x.titel)}">${esc(tabName(x))}</button>`).join('')}</div></div>
   </div>
-  ${p.reiter.map(x=>`<section class="panel" role="tabpanel" id="panel-${x.id}" aria-labelledby="tab-${x.id}" ${x.id===r.id?'':'hidden'}><h2>${esc(x.titel)}</h2>${(QWFolge.reiter(),QWFolge.panel(x,x.bloecke.map(b=>block(b,pre,x.id)).join('')))}</section>`).join('')}
+  ${p.reiter.map(x=>`<section class="panel" role="tabpanel" id="panel-${x.id}" aria-labelledby="tab-${x.id}" ${x.id===r.id?'':'hidden'}><h2>${esc(x.titel)}</h2>${(QWFolge.reiter(),QWFolge.panel(x,x.bloecke.filter((b,bi)=>!(bi===0&&x===p.reiter[0]&&b.typ==='illu'&&b.id===p.illu)).map(b=>block(b,pre,x.id)).join('')))}</section>`).join('')}
   <nav class="blaettern" aria-label="Weitere Kapitel">${nb(vor,'bl-vor','← Vorheriges')}${nb(nach,'bl-nach','Nächstes →')}</nav>
+  <div class="nachtrag">${autoBaum(p,pre)}
+  ${teil!=='A'&&teil!=='B'?fotoBereich(pre,p.fotos):''}
+  ${legende()}</div>
   <p class="fuss">Stand ${esc(datumKurz(((KONF.neu||[]).map(n=>n.d).sort().pop())||''))} · Kapitel ${esc(p.nr)} · ${teil==='A'?'Zusammenfassungen aus Verlags-, Presse- und Rezensionsquellen.':'Angaben ersetzen keine ärztliche Beratung.'}</p>`;
-  initFotos(); initNachbar(); initPurin(); initRechner(); initNaehr(); initEnergie(); initNaehrRechner(); QWKurs.init(main); QWFolge.init(main);
+  initFotos(); initNachbar(); initPurin(); initRechner(); initNaehr(); initEnergie(); initNaehrRechner(); QWKurs.init(main); QWFolge.init(main); QWOptik.leisten(main);
   const tbd=main.querySelector('.tb-auto'); if(tbd) tbd.addEventListener('toggle',()=>{ try{ localStorage.setItem('qw-tb',tbd.open?'auf':'zu'); }catch(e){} });
   const merk = id => { const x=p.reiter.find(y=>y.id===id)||r; merke({k:pre,h:'#'+pre+'-'+x.id,t:titel,teil,r:x.titel,z:Date.now()}); };
   const wechsel = (id,fokus) => { history.replaceState(null,'','#'+pre+'-'+id); zeigeReiter(id,fokus); merk(id);
@@ -16402,7 +16538,7 @@ function teilBaum(teil,titel){
   const arr={P:D.pflanzen,A:D.autoren,B:D.biochemie,S:D.selbstversorgung,G:D.getreide,R:D.rezepte,W:D.welt}[teil], pre=teil==='P'?'':teil.toLowerCase()+'-';
   const kn=arr.map(e=>{ const id=pre+e.id, rs=e.reiter||[], max=6; const k=rs.slice(0,max).map(r=>({t:r.titel,h:'#'+id+'-'+r.id})); if(rs.length>max) k.push({t:`+ ${rs.length-max} weitere`,h:'#'+id}); return {t:e.name||e.titel,h:'#'+id,k}; });
   if(teil==='P') kn.forEach((n,j)=>n.i=arr[j].illu);
-  let offen=innerWidth>=700; try{ const v=localStorage.getItem('qw-tb'); if(v) offen=v!=='zu'; }catch(e){}
+  let offen=false; try{ const v=localStorage.getItem('qw-tb'); if(v) offen=v!=='zu'; }catch(e){}
   return `<details class="tb-auto"${offen?' open':''}><summary>Themenbaum</summary>${baumBlock({wurzel:esc(titel),unter:arr.length+' Themen',knoten:kn})}</details>`;
 }
 function teilSeite(teil, ziel){
@@ -16411,15 +16547,16 @@ function teilSeite(teil, ziel){
   const kachel = e => teil==='A'
     ? `<a class="teilkarte" href="#a-${e.id}"><div class="eyebrow">${esc(e.nr)}</div><h3>${esc(e.name)}</h3><div class="botan">${esc(e.botan)}</div><p>${klar(e.kurz)}</p></a>`
     : `<a class="teilkarte" href="#${e.id}">${e.illu?`<div class="mini">${IL.mini(e.illu,e.name)}</div>`:''}<div class="eyebrow">${esc(e.nr)}</div><h3>${esc(e.name)}</h3><div class="botan">${esc(e.botan)}</div><p>${klar(e.kurz)}</p></a>`;
-  const eintrag = e => `<article class="eintrag${ziel===e.id?' ziel':''}" id="${pre}${e.id}"><h3>${esc(e.titel)}</h3>${teil==='B'&&!e.reiter&&e.illu&&ziel===e.id?IL.figur(e.illu,e.titel):''}<p>${inline(e.text)}</p>${teil==='B'&&!e.reiter&&e.illu&&ziel!==e.id&&IL.has(e.illu)?`<details class="b-tafel" data-illu="${esc(e.illu)}" data-titel="${esc(e.titel)}"><summary class="knopf">Stoff-Tafel zeigen</summary></details>`:''}${e.stichworte?`<div class="liste-links">${e.stichworte.map(s=>`<span class="chip">${esc(s)}</span>`).join('')}</div>`:''}${e.pflanzen&&e.pflanzen.length?`<div class="liste-links"><span class="eyebrow" style="align-self:center">Vorkommen</span>${e.pflanzen.map(zielLink).join('')}</div>`:''}${teil!=='B'&&!e.reiter&&e.illu&&IL.has(e.illu)?IL.figur(e.illu,e.titel):''}${e.reiter?`<p class="eintrag-auf"><a href="#${pre}${e.id}-${e.reiter[0].id}"><strong>Ganzes Kapitel öffnen →</strong></a> <span class="klein">${e.reiter.length} Reiter: ${e.reiter.map(r=>esc(r.titel)).join(', ')}</span></p>`:''}</article>`;
+  const eintrag = e => { const mb=e.reiter&&e.illu&&IL.has(e.illu); return `<article class="eintrag${ziel===e.id?' ziel':''}${mb?' hat-bild':''}" id="${pre}${e.id}">${mb?`<a class="e-bild" href="#${pre}${e.id}" tabindex="-1" aria-hidden="true" data-bild="${esc(e.illu)}"></a><div class="e-text">`:''}<h3>${mb?`<a href="#${pre}${e.id}">${esc(e.titel)}</a>`:esc(e.titel)}</h3>${teil==='B'&&!e.reiter&&e.illu&&ziel===e.id?IL.figur(e.illu,e.titel):''}<p>${inline(e.text)}</p>${teil==='B'&&!e.reiter&&e.illu&&ziel!==e.id&&IL.has(e.illu)?`<details class="b-tafel" data-illu="${esc(e.illu)}" data-titel="${esc(e.titel)}"><summary class="knopf">Stoff-Tafel zeigen</summary></details>`:''}${e.stichworte?`<div class="liste-links">${e.stichworte.slice(0,mb?5:99).map(s=>`<span class="chip">${esc(s)}</span>`).join('')}</div>`:''}${e.pflanzen&&e.pflanzen.length?`<div class="liste-links"><span class="eyebrow" style="align-self:center">Vorkommen</span>${e.pflanzen.map(zielLink).join('')}</div>`:''}${teil!=='B'&&!e.reiter&&e.illu&&IL.has(e.illu)?IL.figur(e.illu,e.titel):''}${e.reiter?`<p class="eintrag-auf"><a href="#${pre}${e.id}-${e.reiter[0].id}"><strong>Ganzes Kapitel öffnen →</strong></a> <span class="klein">${e.reiter.length} Reiter: ${e.reiter.map(r=>esc(r.titel)).join(', ')}</span></p>`:''}${mb?'</div>':''}</article>`; };
   const karten = teil==='A'||teil==='P';
   const gt = (g,n) => `<h2 class="gruppen-titel" id="gr-${teil}-${n}">${esc(g.t)} <span>${g.items.length}</span></h2>`;
   let liste;
-  if(gruppiert) liste = G.filter(g=>g.items.length).map((g,n)=>`<section class="gruppe">${gt(g,n)}<div class="${karten?'teilkarten':'stack'}">${g.items.map(karten?kachel:eintrag).join('')}</div>${(g.links||[]).map(l=>`<a class="werk-teaser" href="${esc(l.h)}"><span class="werk-i" aria-hidden="true">${esc(l.i||'🧮')}</span><span><b>${esc(l.t)}</b>${l.k?`<small>${esc(l.k)}</small>`:''}</span><span class="neu-pf" aria-hidden="true">›</span></a>`).join('')}</section>`).join('');
-  else liste = `<div class="${karten?'teilkarten':'stack'}">${arr.map(karten?kachel:eintrag).join('')}</div>`;
+  if(gruppiert) liste = G.filter(g=>g.items.length).map((g,n)=>`<section class="gruppe">${gt(g,n)}<div class="${karten?'teilkarten':'stack raster'}">${g.items.map(karten?kachel:eintrag).join('')}</div>${(g.links||[]).map(l=>`<a class="werk-teaser" href="${esc(l.h)}"><span class="werk-i" aria-hidden="true">${esc(l.i||'🧮')}</span><span><b>${esc(l.t)}</b>${l.k?`<small>${esc(l.k)}</small>`:''}</span><span class="neu-pf" aria-hidden="true">›</span></a>`).join('')}</section>`).join('');
+  else liste = `<div class="${karten?'teilkarten':'stack raster'}">${arr.map(karten?kachel:eintrag).join('')}</div>`;
   const sprung = gruppiert&&G.length>2 ? `<div class="sprungchips" role="group" aria-label="Gruppen">${G.filter(g=>g.items.length).map((g,n)=>`<button type="button" data-gr="gr-${teil}-${n}">${esc(g.t)}</button>`).join('')}</div>` : '';
   document.title = T.lang+' · Quellwissen';
   main.innerHTML = `<div class="stack seitenkopf" style="--tc:${T.farbe}">${krumen([['Start','#start'],[T.titel]])}<div class="eyebrow"><span class="teil-punkt">${teil}</span>Teil ${teil} · ${arr.length} Einträge</div><h1>${esc(T.lang)}</h1><p class="vorspann">${esc(T.text)}</p></div>${sprung}${teilBaum(teil,T.lang)}${teil==='B'?legende():''}${liste}`;
+  window.QW_IL=IL; QWOptik.fuellen(main);
   const tbd=main.querySelector('.tb-auto'); if(tbd) tbd.addEventListener('toggle',()=>{ try{ localStorage.setItem('qw-tb',tbd.open?'auf':'zu'); }catch(e){} });
   main.querySelectorAll('details.b-tafel').forEach(t=>t.addEventListener('toggle',()=>{ if(t.open&&!t.dataset.ok){ t.dataset.ok='1'; t.insertAdjacentHTML('beforeend','<div style="margin-top:8px">'+IL.figur(t.dataset.illu,t.dataset.titel)+'</div>'); } }));
   main.querySelectorAll('[data-gr]').forEach(b=>b.addEventListener('click',()=>{ const el=document.getElementById(b.dataset.gr); if(el) scrollTo({top:el.getBoundingClientRect().top+scrollY-obenFrei(),behavior:SANFT}); }));
@@ -16446,13 +16583,15 @@ function startSeite(){
       <a class="weiter-haupt" href="${esc(Z[0].h)}" style="--tc:${(TEIL[Z[0].teil]||{}).farbe||'var(--accent)'}"><span class="bu">${esc(Z[0].teil||'')}</span><span><b>${esc(Z[0].t)}</b><small>${esc(Z[0].r||'')}</small></span><span class="neu-pf" aria-hidden="true">›</span></a>
       ${Z.length>1?`<div class="weiter-mehr">${Z.slice(1,4).map(z=>`<a href="${esc(z.h)}" style="--tc:${(TEIL[z.teil]||{}).farbe||'var(--accent)'}"><i></i>${esc(z.t)}</a>`).join('')}</div>`:''}</section>` : '';
   const neu = N.length ? `<section class="karte-s neu-box" aria-label="Was ist neu"><div class="ks-kopf"><span class="eyebrow">Was ist neu · ${esc(datumKurz(N[0].d))}</span><a href="#neu">Alle anzeigen</a></div>${N.slice(0,3).map(n=>neuKarte(n)).join('')}</section>` : '';
+  const FU=QWOptik.fund(['P','S','G','R','B'].flatMap(k=>teilArr(k).filter(e=>e.illu&&IL.has(e.illu)&&(k==='P'||e.reiter)).map(e=>({e,k}))));
+  const fund = FU ? `<a class="karte-s fund" href="#${teilPre(FU.k)}${FU.e.id}" style="--tc:${TEIL[FU.k].farbe}"><span class="e-bild" data-bild="${esc(FU.e.illu)}"></span><span class="fund-t"><span class="eyebrow">Fund des Tages · <i>${esc(TEIL[FU.k].titel)}</i></span><b>${esc(eName(FU.e,FU.k))}</b><small>${klar(FU.e.text||FU.e.kurz||'')}</small></span></a>` : '';
   main.innerHTML = `
   <div class="stack start-kopf"><div class="eyebrow">Quellwissen</div><h1>Kompendium für Natur, Selbstversorgung und Gesundheit</h1>
   <p class="vorspann">Wähle unten ein Hauptthema oder gib oben einen Begriff ein, zum Beispiel <a href="#s-mischkultur-nachbarn">Nachbar-Check</a>, <a href="#p02-rezepte-pesto">Gierschpesto</a>, <a href="#b-lithium-nehls">Nehls</a> oder <a href="#s-knospen">Knospen</a>.</p></div>
-  ${weiter||neu?`<div class="start-reihe">${weiter}${neu}</div>`:''}
+  <div class="start-reihe">${weiter}${neu}${fund}</div>
   <a class="welt-teaser" href="#welt"><span class="wt-globus"></span><span class="wt-text"><b>Weltkarte</b><small>Bevölkerung, Wachstum, Getreide, Rohstoffe, Klima, Böden und alle Pflanzen des Kompendiums – interaktiv auf dem Globus</small></span><span class="wt-pfeil">→</span></a>
   <section class="stack"><div class="ks-kopf"><h2 class="abschnitt-titel">Bereiche</h2></div>
-  <div class="bereiche">${KONF.teile.map(T=>`<a href="#teil-${T.k}" style="--tc:${T.farbe}"><span class="bu">${T.k}</span><span><b>${esc(T.titel)}</b><small>${teilArr(T.k).length} Einträge</small></span></a>`).join('')}</div></section>
+  <div class="bereiche">${KONF.teile.map(T=>`<a href="#teil-${T.k}" style="--tc:${T.farbe}"><span class="bu">${T.k}</span><span><b>${esc(T.titel)}</b><small>${teilArr(T.k).length} Einträge</small></span></a>`).join('')}<a href="#vorrat" style="--tc:var(--sting)"><span class="bu" aria-hidden="true">🥫</span><span><b>Vorrats-Planer</b><small>Vorrat &amp; Blackout</small></span></a></div></section>
   <section class="stack"><div class="ks-kopf"><h2 class="abschnitt-titel">Alle Themen</h2><button type="button" class="textknopf" id="alleauf" aria-pressed="false">Alles aufklappen</button></div>
   ${uebersicht()}</section>
   ${legende()}
@@ -16461,7 +16600,7 @@ function startSeite(){
   const setz=an=>{ det.forEach(d=>d.open=an); ab.setAttribute('aria-pressed',an); ab.textContent=an?'Alles zuklappen':'Alles aufklappen'; };
   setz(innerWidth>=760); ab.addEventListener('click',()=>setz(ab.getAttribute('aria-pressed')!=='true'));
   // Vorschaubilder erst zeichnen, wenn sie sichtbar werden (Leistung auf Tablets)
-  window.QW_IL=IL; let MB={}; try{ MB=JSON.parse((document.getElementById('minibilder')||{}).textContent||'{}'); }catch(e){}
+  window.QW_IL=IL; QWOptik.fuellen(main); let MB={}; try{ MB=JSON.parse((document.getElementById('minibilder')||{}).textContent||'{}'); }catch(e){}
   const fuell=el=>{ const id=el.dataset.mini; if(!id) return; el.dataset.id=id; el.innerHTML=MB[id]?`<img src="${MB[id]}" width="26" height="26" alt="" decoding="async">`:IL.mini(id,el.dataset.t); delete el.dataset.mini; };
   const minis=main.querySelectorAll('[data-mini]');
   if('IntersectionObserver' in window){ const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ fuell(e.target); io.unobserve(e.target); } }),{rootMargin:'200px'}); minis.forEach(m=>io.observe(m)); } else minis.forEach(fuell);
@@ -16573,6 +16712,7 @@ function route(){
   main.classList.remove('ein'); void main.offsetWidth; main.classList.add('ein'); masse();
 }
 addEventListener('hashchange', route);
+/* suche-kurz */ { const s=document.getElementById('sucheingabe'), l=s&&s.placeholder, f=()=>{ s.placeholder=innerWidth<620?'Suchen':l; }; if(s){ f(); addEventListener('resize',f); } }
 route();
 })();
 </script>

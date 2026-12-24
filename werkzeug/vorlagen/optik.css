@@ -1,0 +1,59 @@
+/* OPTIK-ANFANG */
+/* Zeichnungen: Schrift scharf (eigene Ebene ohne Stift-Filter), Knopf „Vergrößern“, Bildleisten zum Wischen */
+.illu svg{cursor:zoom-in}
+.illu-fuss{display:flex;align-items:center;justify-content:space-between;gap:10px;position:relative;z-index:1}
+.illu-fuss figcaption{order:2;margin-left:auto}
+.illu-gross{display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:4px 12px 4px 9px;border-radius:999px;border:1px solid color-mix(in srgb,var(--tc,var(--accent)) 30%,var(--line));background:var(--surface);color:var(--tc,var(--accent));font:700 .84rem var(--body)}
+.illu-gross svg{width:15px;height:15px;cursor:inherit}
+.illu-gross:hover{background:color-mix(in srgb,var(--tc,var(--accent)) 9%,var(--surface))}
+.leiste-roll{overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin;margin:0 -8px;padding:0 8px}
+@media (max-width:720px){
+  .illu-leiste .leiste-roll{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 34px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 34px),transparent)}
+  .illu-leiste .leiste-roll.ende{-webkit-mask-image:none;mask-image:none}
+  .illu-leiste svg.lz{width:calc(var(--n) * 158px);max-width:none;max-height:none}
+}
+#lupe{position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:var(--tafel);color:var(--ink);overflow:hidden}
+#lupe[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+#lupe::backdrop{background:rgb(0 0 0 / .6)}
+.lp-kopf{display:flex;align-items:center;gap:8px;padding:calc(env(safe-area-inset-top,0px) + 10px) 12px 10px 16px;border-bottom:1px solid var(--line);background:var(--bar)}
+.lp-kopf b{flex:1;min-width:0;font:800 1.05rem/1.2 var(--display);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.lp-kopf button{flex:none;width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:700 1.25rem/1 var(--body);display:grid;place-items:center}
+.lp-feld{position:relative;overflow:hidden;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+.lp-feld:active{cursor:grabbing}
+.lp-bild{position:absolute;left:0;top:0;transform-origin:0 0}
+.lp-bild.illu{display:block;margin:0;padding:0;border:0;border-radius:0;background:none;box-shadow:none;overflow:visible}.lp-bild.illu::after{content:none}
+.lp-bild.illu svg{display:block;width:100%;height:100%;max-height:none;cursor:inherit}
+.lp-leg{max-height:26vh;overflow:auto;margin:0;padding:10px 16px calc(env(safe-area-inset-bottom,0px) + 12px) 36px;border-top:1px solid var(--line);background:var(--surface);font-size:.94rem;display:grid;gap:4px}
+.lp-leg[hidden]{display:none}
+.lp-leg li::marker{color:var(--accent);font-weight:700}
+.lp-tipp{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);padding:6px 14px;border-radius:999px;background:color-mix(in srgb,var(--ink) 82%,transparent);color:var(--bg);font-size:.86rem;white-space:nowrap;pointer-events:none;transition:opacity .5s}
+/* Karten mit Bild */
+.eintrag.hat-bild{padding:0;overflow:hidden;grid-template-rows:auto 1fr}
+.eintrag.hat-bild .e-text{padding:14px 16px 16px;display:grid;gap:8px;align-content:start;min-width:0}
+.e-bild{display:block;height:148px;background:var(--tafel);border-bottom:1px solid color-mix(in srgb,var(--line) 70%,transparent);overflow:hidden}
+.e-bild svg{display:block;width:100%;height:100%;padding:10px 14px}
+.stack.raster>.eintrag{align-content:start}
+.eintrag h3 a{color:inherit;text-decoration:none}
+@media (min-width:760px){.stack.raster{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:stretch}.stack.raster>.eintrag.ziel,.stack.raster>.eintrag:has(>figure){grid-column:1/-1}}
+@media (hover:hover){.eintrag.hat-bild .e-bild svg{transition:transform .35s ease}.eintrag.hat-bild:hover .e-bild svg{transform:scale(1.03)}}
+/* Startseite */
+.fund{display:grid;text-decoration:none;color:var(--ink)}
+.fund .e-bild{height:132px}
+.fund-t{padding:12px 16px 14px;display:grid;gap:3px}
+.fund-t b{font:800 1.22rem/1.2 var(--display)}
+.fund-t small{color:var(--muted);font-size:.92rem;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.fund .eyebrow i{font-style:normal;color:var(--tc)}
+@media (min-width:760px){.bereiche{grid-template-columns:repeat(4,1fr)}}
+/* Steckbrief am Handy: kurze Angaben paarweise nebeneinander */
+@media (max-width:720px){
+  .steck{grid-template-columns:1fr 1fr}
+  .steck>div{grid-column:1/-1;border-right:0}
+  .steck>div.kz{grid-column:auto}
+  .steck>div.kz.li{border-right:1px solid color-mix(in srgb,var(--line) 70%,transparent)}
+}
+main p,main li,main dd{overflow-wrap:break-word}
+main .panel p{overflow-wrap:anywhere}
+.ue-gr-k{flex-wrap:wrap}.ue-gr-k>*{min-width:0;overflow-wrap:anywhere}
+.nachtrag{display:grid;gap:22px;padding-top:6px}
+@media (prefers-reduced-motion:reduce){.e-bild svg,.lp-tipp{transition:none!important}}
+/* OPTIK-ENDE */
