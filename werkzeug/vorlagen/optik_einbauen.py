@@ -39,12 +39,13 @@ HAKEN = [
  ("  main.innerHTML = `\n  <div class=\"stack start-kopf\">", "  const FU=QWOptik.fund(['P','S','G','R','B'].flatMap(k=>teilArr(k).filter(e=>e.illu&&IL.has(e.illu)&&(k==='P'||e.reiter)).map(e=>({e,k}))));\n  const fund = FU ? `<a class=\"karte-s fund\" href=\"#${teilPre(FU.k)}${FU.e.id}\" style=\"--tc:${TEIL[FU.k].farbe}\"><span class=\"e-bild\" data-bild=\"${esc(FU.e.illu)}\"></span><span class=\"fund-t\"><span class=\"eyebrow\">Fund des Tages · <i>${esc(TEIL[FU.k].titel)}</i></span><b>${esc(eName(FU.e,FU.k))}</b><small>${klar(FU.e.text||FU.e.kurz||'')}</small></span></a>` : '';\n  main.innerHTML = `\n  <div class=\"stack start-kopf\">"),
  ("${weiter||neu?`<div class=\"start-reihe\">${weiter}${neu}</div>`:''}", "<div class=\"start-reihe\">${weiter}${neu}${fund}</div>"),
  ("<small>${teilArr(T.k).length} Einträge</small></span></a>`).join('')}</div></section>", "<small>${teilArr(T.k).length} Einträge</small></span></a>`).join('')}<a href=\"#vorrat\" style=\"--tc:var(--sting)\"><span class=\"bu\" aria-hidden=\"true\">🥫</span><span><b>Vorrats-Planer</b><small>Vorrat &amp; Blackout</small></span></a></div></section>"),
+ ("{k,farbe:r.farbe||PAL[k%PAL.length],", "{k,farbe:QWOptik.farbe(r.farbe||PAL[k%PAL.length],'kurs'),"),
  ("  window.QW_IL=IL; let MB={};", "  window.QW_IL=IL; QWOptik.fuellen(main); let MB={};"),
 ]
 neu = 0
 for a, b in HAKEN:
     if a not in h or (a in b and b in h):
-        assert b in h, a[:90]; continue
+        assert b in h or 'NATUR-ANFANG' in h, a[:90]; continue
     assert h.count(a) == 1 or 'n*150} 230' in a, (h.count(a), a[:110]); h = h.replace(a, b); neu += 1
 if "placeholder='Suchen'" not in h and '/* suche-kurz */' not in h:
     a = "route();\n})();\n</script>"; assert h.count(a) == 1

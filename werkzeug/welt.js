@@ -295,8 +295,9 @@ function fmt(v,d=0){ return v==null?'–':v.toLocaleString('de-DE',{maximumFract
 function zstufe(){ return 2.2+2.4*Math.log2(Math.max(S.zoom,.5))-(W<520?.2:0); } // kleine Bildschirme: weniger Namen, mehr beim Zoomen
 
 /* ---------- Relief (Textur) ---------- */
+function bildAdr(el){ const t=el.textContent.trim(); return 'data:image/'+(t.slice(0,5)==='UklGR'?'webp':'jpeg')+';base64,'+t; }
 let TEX=null, TW=0, TH=0, RC=null, RKEY='', RTIMER=null;
-function textur(){ if(TEX!==null||glAn()) return; TEX=false; const el=document.getElementById('weltrelief'); if(!el) return; const im=new Image(); im.onload=()=>{ const c=document.createElement('canvas'); TW=c.width=im.width; TH=c.height=im.height; const x=c.getContext('2d'); x.drawImage(im,0,0); TEX=x.getImageData(0,0,TW,TH).data; RKEY=''; zeichne(); }; im.src='data:image/jpeg;base64,'+el.textContent.trim(); }
+function textur(){ if(TEX!==null||glAn()) return; TEX=false; const el=document.getElementById('weltrelief'); if(!el) return; const im=new Image(); im.onload=()=>{ const c=document.createElement('canvas'); TW=c.width=Math.min(4096,im.width); TH=c.height=TW/2; const x=c.getContext('2d'); x.drawImage(im,0,0,TW,TH); TEX=x.getImageData(0,0,TW,TH).data; RKEY=''; zeichne(); }; im.src=bildAdr(el); }
 function relief(fein){
   if(!TEX) return null; const s=fein?Math.min(DPR,1.5):0.5, w=Math.max(1,Math.round(W*s)), h=Math.max(1,Math.round(H*s)); const key=[S.modus,S.lam.toFixed(2),S.phi.toFixed(2),S.zoom.toFixed(3),S.px|0,S.py|0,w,h].join('|');
   if(key===RKEY&&RC) return RC; if(!RC) RC=document.createElement('canvas'); RC.width=w; RC.height=h; const x=RC.getContext('2d'); const img=x.createImageData(w,h), d=img.data;
@@ -367,38 +368,38 @@ fw=uKw;
    float ex=e.x/max(cl,.2);hE=(texture2D(tHoe,uv+vec2(ex,0.)).r-texture2D(tHoe,uv-vec2(ex,0.)).r);hN=texture2D(tHoe,uv-vec2(0.,e.y)).r-texture2D(tHoe,uv+vec2(0.,e.y)).r;
    float relW=smoothstep(.03,.11,rel.b-rel.r)*step(rel.g,rel.b+.03);wasser=mW>=0.?mW:relW;
    vec4 bio=texture2D(tBio,uv);float hoehe=clamp((h-.5)*2.,0.,1.),lum=dot(rel,vec3(.3,.59,.11));float kalt=smoothstep(.45,.97,abs(sl));
-   vec3 land=mix(rel,bio.rgb*(.6+.8*lum),.6*bio.a);if(mW>=0.)land=mix(land,bio.rgb*.82+vec3(.03,.035,.02),relW*.9);
-   land=mix(land,vec3(.52,.47,.42)*(.7+.6*lum),smoothstep(.28,.6,hoehe)*.5);
+   vec3 land=mix(rel,bio.rgb*(.6+.8*lum),.07*bio.a);if(mW>=0.)land=mix(land,bio.rgb*.82+vec3(.03,.035,.02),relW*.9);
+   land=mix(land,vec3(.52,.47,.42)*(.7+.6*lum),smoothstep(.28,.6,hoehe)*.06);
    float dt=.5;if(uFein>.01&&wasser<.995){float LL=clamp(-log2(max(uTpp*4.,1e-5)),0.,7.),f0=exp2(floor(LL)),ft=fract(LL);vec2 tp=uv*vec2(4096.,2048.)*f0;
     float rau=clamp(.18+smoothstep(.02,.3,hoehe)*1.1+length(vec2(hE,hN))*5.,0.,1.3)*uFein*(uMode<.5?smoothstep(.08,.35,z):1.);
     float a0=rid(tp),ax=rid(tp+vec2(.3,0.)),ay=rid(tp+vec2(0.,.3)),b0=rid(tp*2.+5.),bx=rid(tp*2.+vec2(5.3,5.)),by=rid(tp*2.+vec2(5.,5.3));
-    float k1=1.-ft*.6,k2=.35+ft*.65;dt=(a0*k1+b0*k2)/(k1+k2);hE+=((ax-a0)*k1+(bx-b0)*k2)*.075*rau/max(cl,.25);hN-=((ay-a0)*k1+(by-b0)*k2)*.075*rau;
-    hoehe+=(dt-.5)*.1*rau;}
+    float k1=1.-ft*.6,k2=.35+ft*.65;dt=(a0*k1+b0*k2)/(k1+k2);hE+=((ax-a0)*k1+(bx-b0)*k2)*.03*rau/max(cl,.25);hN-=((ay-a0)*k1+(by-b0)*k2)*.03*rau;
+    hoehe+=(dt-.5)*.04*rau;}
    land*=.95+.1*(dt-.5)*uFein*1.6+.04*(fbm(uv*vec2(700.,350.))-.5);
-   land=mix(land,vec3(.95,.96,.98),smoothstep(.56,.82,hoehe+kalt*.22));
+   land=mix(land,vec3(.95,.96,.98),smoothstep(.66,.95,hoehe+kalt*.2)*.1);
    land=mix(land,vec3(.92,.94,.97)*(.92+.1*dt),(1.-smoothstep(-1.1,-1.03,lat))*(uMode>1.5?.97:.92));
    float tiefe=clamp((.5-h)/.4,0.,1.);
    vec3 w=mix(vec3(.17,.52,.58),vec3(.055,.29,.52),smoothstep(0.,.2,tiefe));w=mix(w,vec3(.028,.135,.33),smoothstep(.14,.58,tiefe));w=mix(w,vec3(.014,.065,.2),smoothstep(.55,1.,tiefe));
-   w=mix(w,rel,.2*(mW>=0.?relW:1.));w+=vec3(.07,.13,.11)*(1.-smoothstep(0.,.09,tiefe))*.7;
-   w=mix(w,vec3(.15,.47,.53),nah*.22*(1.-smoothstep(0.,.3,tiefe)));w=mix(w,vec3(.05,.22,.36)+rel*.12,see*.85);w=mix(w,vec3(.55,.78,.8),saum*.3);
+   w=mix(w,rel*vec3(.95,.98,1.),.9*(mW>=0.?relW:1.));w+=vec3(.05,.1,.09)*(1.-smoothstep(0.,.07,tiefe))*.3;
+   w=mix(w,vec3(.15,.47,.53),nah*.1*(1.-smoothstep(0.,.3,tiefe)));w=mix(w,vec3(.05,.22,.36)+rel*.12,see*.85);w=mix(w,vec3(.55,.78,.8),saum*.3);
    float lg=degrees(abs(lat));eis=smoothstep(0.,.3,(lg-(lat>0.?75.:(uMode>1.5?67.:63.)))/10.+(fbm(uv*vec2(60.,30.))-.5)*.7)*(1.-see);w=mix(w,vec3(.86,.9,.95)*(.9+.2*mix(.5,vn(uv*vec2(900.,450.)),uMode>1.5?smoothstep(-1.3,-1.1,lat):1.)),eis*.92);
-   alb=mix(land,w,wasser);
+   land*=1.+.2*uFein;alb=mix(land,w,wasser);
    alb=mix(alb,mix(vec3(dot(alb,vec3(.3,.59,.11))),alb,.5)*.92,uThema);
   }
   if(uRoh>.5){col=alb;}
   else{
-   vec2 hg=vec2(hE,hN);hg*=min(1.,.75/max(uBump*length(hg),1e-5));hE=hg.x;hN=hg.y;float bump=uBump*mix(1.,.22,wasser)*(1.-.7*smoothstep(1.2,1.45,abs(lat)))*(uMode>1.5?.35+.65*smoothstep(-1.2,-1.02,lat):1.);vec3 nb=normalize(U-bump*(hE*E+hN*N));float dif=max(dot(nb,S),0.);
+   vec2 hg=vec2(hE,hN);hg*=min(1.,.75/max(uBump*length(hg),1e-5));hE=hg.x;hN=hg.y;float bump=uBump*mix(.62,.1,wasser)*(1.-.7*smoothstep(1.2,1.45,abs(lat)))*(uMode>1.5?.35+.65*smoothstep(-1.2,-1.02,lat):1.);vec3 nb=normalize(U-bump*(hE*E+hN*N));float dif=max(dot(nb,S),0.);
    float licht=uLichtart<.5?.07+.1*uFein+(1.06-.1*uFein)*pow(dif,.78):clamp(.2+.98*dif/.77,0.,1.5);licht=mix(licht,.6+.5*dif,still*step(uLichtart,.5));
    float wk=0.;
-   float wf=uWolken*(uMode>1.5?smoothstep(-1.03,-.94,lat):1.);if(wf>.01&&still<.5){vec2 cu=vec2(uv.x+uZeit,uv.y);float c=texture2D(tWol,cu).r*.72+texture2D(tWol,vec2(cu.x*3.+.37-uZeit*.6,abs(fract(uv.y*1.5+.25)*2.-1.))).r*.28;wk=smoothstep(.5,.82,c)*wf;
-    vec2 sv=vec2(dot(S,E),-dot(S,N))*.0045;float cs=texture2D(tWol,cu+sv).r*.72+.14;alb*=1.-.36*smoothstep(.5,.8,cs)*wf*(1.-wk);}
-   vec3 V=uMode<.5?uBlick:U;vec2 wu=uv*vec2(2.,1.);vec3 nw=normalize(U+(E*(fbm(wu*700.)-.47)+N*(fbm(wu*700.+31.)-.47))*.03+(E*(vn(wu*4200.)-.5)+N*(vn(wu*4200.+57.)-.5))*.06*uFein);
-   float nh=max(dot(nw,normalize(S+V)),0.);float sp=(pow(nh,240.)*.95+pow(nh,34.)*.15)*wasser*(1.-eis)*(1.-wk)*tag*(1.-still);
+   float wf=uWolken*(uMode>1.5?smoothstep(-1.03,-.94,lat):1.);if(wf>.01&&still<.5){vec2 cu=vec2(uv.x+uZeit,uv.y);float c=texture2D(tWol,cu).r;c=clamp(c+(fbm(cu*vec2(900.,450.))-.47)*.42*smoothstep(.02,.3,c)*(1.-smoothstep(.75,1.,c)),0.,1.);wk=smoothstep(.05,.85,c)*wf;
+    vec2 sv=vec2(dot(S,E),-dot(S,N))*.0045;float cs=texture2D(tWol,cu+sv*.8).r;alb*=1.-.42*smoothstep(.1,.75,cs)*wf*(1.-wk);}
+   vec3 V=uMode<.5?uBlick:U;vec2 wu=uv*vec2(2.,1.);vec3 nw=normalize(U+(E*(fbm(wu*700.)-.47)+N*(fbm(wu*700.+31.)-.47))*.03+(E*(vn(wu*4200.)-.5)+N*(vn(wu*4200.+57.)-.5))*.02*uFein);
+   float nh=max(dot(nw,normalize(S+V)),0.);float sp=(pow(nh,240.)*.95+pow(nh,34.)*.15)*(1.-.72*uFein)*wasser*(1.-eis)*(1.-wk)*tag*(1.-still);
    vec3 c=alb*licht*tag+alb*vec3(.05,.07,.12)*(1.-tag);c+=vec3(1.,.96,.86)*sp;
    float daem=exp(-pow((nS-.03)/.11,2.))*step(uLichtart,.5)*(1.-still);
    if(still<.5){float nl=texture2D(tNac,uv).r;c+=vec3(1.,.76,.42)*nl*(1.-tag)*(1.-wasser*.85)*(1.-wk*.8)*1.7;}
    c=mix(c,c*vec3(1.22,.86,.62)+vec3(.04,.015,0.),daem*.5);
-   vec3 wc=vec3(1.)*(.08+.96*pow(max(nS+.12,0.),.55))*tag+vec3(.06,.075,.11)*(1.-tag);if(uLichtart>.5)wc=vec3(.97)*tag+vec3(.06,.075,.11)*(1.-tag);wc=mix(wc,wc*vec3(1.2,.8,.62),daem*.6);
+   vec3 wc=vec3(.9+.14*wk)*(.08+.96*pow(max(nS+.12,0.),.55))*tag+vec3(.06,.075,.11)*(1.-tag);if(uLichtart>.5)wc=vec3(.97)*tag+vec3(.06,.075,.11)*(1.-tag);wc=mix(wc,wc*vec3(1.2,.8,.62),daem*.6);
    c=mix(c,wc,wk*.84);
    if(uMode>1.5){vec2 dn=dS/uR;float lk=dot(normalize(dS),normalize(vec2(-.6,-.8)));c*=1.-.42*smoothstep(.955,1.,rS)*(.35+.65*max(lk,0.));
     vec2 ze=dn*150.,zg=floor(ze);float hb=h1(zg+.37);if(wasser>.5&&lat<-.85&&hb>mix(.985,.9,smoothstep(.8,.985,rS))){vec2 o=vec2(h1(zg+1.7),h1(zg+4.1))*.5+.25;float rb=.12+.16*h1(zg+9.3);float db=length((fract(ze)-o)*vec2(1.,1.25));
@@ -442,12 +443,12 @@ function glStart(){
   const leer={d:new Uint8Array([0,0,0,255]),w:1,h:1}; ['tRel','tRelK','tHoe','tBio','tNac','tWol','tKue','tKueW'].forEach((k,i)=>tex(k,i,leer));
   GL={g,c,U,T,tex,ok:true,bereit:false,relB:4096,det:null}; m.insertBefore(c,m.firstChild);
   c.addEventListener('webglcontextlost',e=>{ e.preventDefault(); if(GL&&GL.c===c){ GL.ok=false; c.remove(); RKEY=''; zeichne(); } });
-  const bild=id=>new Promise((res,rej)=>{ const el=document.getElementById(id); if(!el) return rej(new Error(id)); const im=new Image(); im.onload=()=>res(im); im.onerror=rej; im.src='data:image/jpeg;base64,'+el.textContent.trim(); });
+  const bild=id=>new Promise((res,rej)=>{ const el=document.getElementById(id); if(!el) return rej(new Error(id)); const im=new Image(); im.onload=()=>res(im); im.onerror=rej; im.src=bildAdr(el); });
   const me=GL, mx=g.getParameter(g.MAX_TEXTURE_SIZE), sparsam=Math.min(screen.width||9999,screen.height||9999)<600||(navigator.deviceMemory||8)<4;
   const klein=(im,w)=>{ const k=document.createElement('canvas'); k.width=w; k.height=w/2; k.getContext('2d').drawImage(im,0,0,w,w/2); return k; };
-  Promise.all([bild('weltrelief'),bild('welthoehe')]).then(([rel,hoe])=>{ if(GL!==me||!me.ok) return; const zielB=Math.min(rel.width,mx,sparsam?2048:4096); me.relB=zielB; me.sparsam=sparsam;
-    tex('tRel',0,zielB<rel.width?klein(rel,zielB):rel,{rs:1}); tex('tRelK',1,klein(rel,1024),{rs:1}); tex('tHoe',2,hoe,{rs:1}); tex('tBio',3,glBiome()); me.bereit=true; zeichne();
-    setTimeout(()=>{ if(GL!==me||!me.ok) return; const kb=Math.min(zielB,mx), ku=glKueste(kb); if(ku){ tex('tKue',6,ku.gross,{rs:1}); tex('tKueW',7,ku.klein,{rs:1}); me.kue=kb; zeichne(); } tex('tNac',4,glNacht(),{rs:1}); zeichne(); setTimeout(()=>{ if(GL!==me||!me.ok) return; tex('tWol',5,glWolken(),{rs:1,rt:1}); me.wolken=true; zeichne(); },30); },30);
+  Promise.all([bild('weltrelief'),bild('welthoehe')]).then(([rel,hoe])=>{ if(GL!==me||!me.ok) return; const zielB=Math.min(rel.width,mx,sparsam?4096:8192); me.relB=zielB; me.sparsam=sparsam;
+    tex('tRel',0,zielB<rel.width?klein(rel,zielB):rel,{rs:1}); tex('tRelK',1,klein(rel,Math.min(2048,zielB/2)),{rs:1}); tex('tHoe',2,hoe,{rs:1}); tex('tBio',3,glBiome()); me.bereit=true; zeichne();
+    setTimeout(()=>{ if(GL!==me||!me.ok) return; const kb=Math.min(zielB,mx,sparsam?2048:4096), ku=glKueste(kb); if(ku){ tex('tKue',6,ku.gross,{rs:1}); tex('tKueW',7,ku.klein,{rs:1}); me.kue=kb; zeichne(); } const danach=(id,einh,name,ers,o)=>bild(id).catch(()=>null).then(im=>{ if(GL!==me||!me.ok) return; tex(name,einh,im||ers(),o); if(name==='tWol') me.wolken=true; zeichne(); }); danach('weltnacht',4,'tNac',glNacht,{rs:1}); danach('weltwolken',5,'tWol',glWolken,{rs:1,rt:1}); },30);
   }).catch(e=>{ console.warn('Weltkarte: Texturen',e); });
 }
 /* Land-/Wasser-Maske aus den Vektordaten: groß (R Land ohne Seen, G Seen) und 1024er (R Land, G weich für Flachwasser, B Seen) */
@@ -1414,7 +1415,7 @@ function legende(){
   if(g.th) h+=thLegGrund(g);
   else if(g.p) h+=`<div class="qwk-ramp" style="background:linear-gradient(90deg,${g.p.join(',')})"></div><div class="qwk-rl"><span>${g.lg[0]}</span><span>${g.lg[1]}</span><span>${g.lg[2]}</span></div>`;
   else if(g.r){ const t=g.r===2?KLIMA:g.r===3?BODEN:VEGN; h+=`<div class="qwk-kl">${Object.values(t).map(([n,c])=>`<span><i style="background:${c}"></i>${n}</span>`).join('')}</div><div class="qwk-hin">Vereinfachtes Schema (2°-Raster), keine Messkarte</div>`; }
-  else if(S.grund==='relief'&&!THS.some(s=>s.art==='ov'&&S.ov[s.k]&&!s.basis)) h+=`<div class="qwk-ramp" style="background:linear-gradient(90deg,#4e7842,#b0aa70,#aa8a60,#8c6c56,#f6f4f0)"></div><div class="qwk-rl"><span>Tiefland</span><span>Hochland</span><span>Hochgebirge, Eis</span></div>`;
+  else if(S.grund==='relief'&&!THS.some(s=>s.art==='ov'&&S.ov[s.k]&&!s.basis)) h+=`<div class="qwk-ramp" style="background:linear-gradient(90deg,#2f4f1c,#6f8440,#b59a68,#cdb088,#f6f4f0)"></div><div class="qwk-rl"><span>Wald, Grün</span><span>trocken, Sand</span><span>Schnee, Eis</span></div>`;
   if(S.modus==='scheibe') h+=`<div class="qwk-hin">◎ Darstellung nach dem Flache-Erde-Modell (Netz nach Gleason 1892): Nordpol in der Mitte, Antarktis als Eiswall; Außenring: Längengrade und Ortszeit bei 12 Uhr in Greenwich. Gängige Darstellung: Kugel (Globus) · Kapitel W-12.</div>`;
   if(g.de) h+=`<div class="qwk-hin">Quelle: ${g.q}</div>`;
   if(g.kat) h+=`<div class="qwk-kl">${Object.values(STAAT).map(([n,c])=>`<span><i style="background:${c}"></i>${n}</span>`).join('')}</div><div class="qwk-hin">Vereinfachte Einordnung, Stand 2026. Mehr im Kapitel W-08 Politik.</div>`;
@@ -1519,7 +1520,7 @@ function ui(root){
   <div class="qwk-map" tabindex="0" role="application" aria-label="Weltkarte: ziehen dreht, Pfeiltasten drehen, Plus und Minus zoomen"><canvas></canvas><div class="qwk-zoom"><button data-z="1.5" aria-label="Hineinzoomen">＋</button><button data-z="0.67" aria-label="Herauszoomen">－</button><hr><button data-z="0" aria-label="Ansicht zurücksetzen" title="Ansicht zurücksetzen">⟲</button><button data-spin aria-pressed="false" aria-label="Globus langsam drehen" title="Globus langsam drehen">↻</button></div><div class="qwk-leg" title="Ebenen öffnen"></div></div>
   <aside class="qwk-info"></aside>
   <aside class="qwk-th" aria-label="Themen">${thPanelHtml()}</aside>
-  <div class="qwk-zeit"><button class="qwk-play" aria-label="Abspielen">▶</button><span class="qwk-j0" style="color:var(--k-m)">1960</span><input type="range" min="1960" max="2023" value="${S.jahr}"><span class="qwk-jahr">${S.jahr}</span><span class="qwk-q" title="Gestrichelte Grenzlinien: umstrittene oder unbestimmte Grenzen bzw. Anspruchslinien laut Natural Earth (ohne Wertung).">Quellen: Karte (Küsten, Gewässer, Grenzen, Landschaften, Gipfel, Verkehr, Städte) – Natural Earth 1:10/1:50 Mio. (gemeinfrei); weitere Orte und Einwohner – GeoNames (CC BY 4.0, Stand 2020); Höhen – NASA; Relief – three.js-Textur (MIT); Statistik – Our World in Data (UN, Energy Institute, IHME, Gapminder, WHR, FAO); Getreide – FAOSTAT 2022; Rohstoffe – Energy Institute, USGS, IAEA; Klima/Böden – Schema</span></div>
+  <div class="qwk-zeit"><button class="qwk-play" aria-label="Abspielen">▶</button><span class="qwk-j0" style="color:var(--k-m)">1960</span><input type="range" min="1960" max="2023" value="${S.jahr}"><span class="qwk-jahr">${S.jahr}</span><span class="qwk-q" title="Gestrichelte Grenzlinien: umstrittene oder unbestimmte Grenzen bzw. Anspruchslinien laut Natural Earth (ohne Wertung).">Quellen: Karte (Küsten, Gewässer, Grenzen, Landschaften, Gipfel, Verkehr, Städte) – Natural Earth 1:10/1:50 Mio. (gemeinfrei); weitere Orte und Einwohner – GeoNames (CC BY 4.0, Stand 2020); Höhen – NASA; Erdbild – NASA Blue Marble, Wolken und Schummerung – Natural Earth/Tom Patterson, Meeresboden – NOAA ETOPO1, Nachtlichter – NASA (alle gemeinfrei); Statistik – Our World in Data (UN, Energy Institute, IHME, Gapminder, WHR, FAO); Getreide – FAOSTAT 2022; Rohstoffe – Energy Institute, USGS, IAEA; Klima/Böden – Schema</span></div>
   </div>`;
   wrap=$('.qwk',root); cv=$('canvas',wrap); ctx=cv.getContext('2d');
 }
@@ -1583,7 +1584,7 @@ function flieg(lon,lat,zz){ S.spin=false; if(S.modus==='scheibe'){ if(zz) S.zoom
   (function st(t){ const k=Math.min(1,(t-t0)/dauer), e=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2; S.lam=a.l+dl*e; S.phi=a.p+(b.p-a.p)*e; S.zoom=Math.exp(Math.log(a.z)+(Math.log(b.z)-Math.log(a.z))*e)*(1-hub*Math.sin(Math.PI*k)*(1-1/tal)); S.bewegt=k<1; zeichne(k>=1); if(k<1&&document.body.contains(wrap)) requestAnimationFrame(st); })(t0); }
 /* ---------- 3D-Scheibe (three.js, wird erst beim Klick geladen) ---------- */
 let D3=null;
-function bildDaten(id){ return new Promise((res,rej)=>{ const el=document.getElementById(id); if(!el) return rej(new Error(id+' fehlt')); const im=new Image(); im.onload=()=>{ const c=document.createElement('canvas'); c.width=im.width; c.height=im.height; const x=c.getContext('2d'); x.drawImage(im,0,0); res({d:x.getImageData(0,0,c.width,c.height).data,w:c.width,h:c.height}); }; im.onerror=rej; im.src='data:image/jpeg;base64,'+el.textContent.trim(); }); }
+function bildDaten(id){ return new Promise((res,rej)=>{ const el=document.getElementById(id); if(!el) return rej(new Error(id+' fehlt')); const im=new Image(); im.onload=()=>{ const c=document.createElement('canvas'); c.width=im.width; c.height=im.height; const x=c.getContext('2d'); x.drawImage(im,0,0); res({d:x.getImageData(0,0,c.width,c.height).data,w:c.width,h:c.height}); }; im.onerror=rej; im.src=bildAdr(el); }); }
 function ladeSkript(src,ok){ return new Promise(res=>{ if(ok()) return res(); const s=document.createElement('script'); s.src=src; s.onload=()=>res(); s.onerror=()=>{ s.remove(); res(); }; document.head.appendChild(s); }); }
 async function dreiLaden(){
   try{ const T=await import('three'); const O=await import('three/addons/controls/OrbitControls.js'); return {T,OC:O.OrbitControls}; }

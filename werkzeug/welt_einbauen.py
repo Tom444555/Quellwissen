@@ -7,15 +7,17 @@ daten=open(os.path.join(W,'welt_daten','welt_basis.json')).read().replace('</','
 modul=open(os.path.join(W,'welt.js')).read()
 subprocess.run(['node','--check',os.path.join(W,'welt.js')],check=True)
 import base64
-rel=base64.b64encode(open(os.path.join(W,'welt_daten','relief.jpg'),'rb').read()).decode()
+rel=base64.b64encode(open(os.path.join(W,'welt_daten','relief.webp'),'rb').read()).decode()
 hoe=base64.b64encode(open(os.path.join(W,'welt_daten','hoehe.jpg'),'rb').read()).decode()
+b64=lambda n:base64.b64encode(open(os.path.join(W,'welt_daten',n),'rb').read()).decode()
+zus=f'<script type="text/plain" id="weltwolken">{b64("wolken.jpg")}</script>\n<script type="text/plain" id="weltnacht">{b64("nacht.jpg")}</script>\n'
 fp=os.path.join(W,'welt_daten','welt_fein.json'); fein=open(fp).read().replace('</','<\\/') if os.path.exists(fp) else ''
 dp=os.path.join(W,'welt_daten','welt_detail.json'); det=open(dp).read().replace('</','<\\/') if os.path.exists(dp) else ''
 tp=os.path.join(W,'welt_daten','welt_themen.json'); thi=thd=''
 if os.path.exists(tp):
     import json as _j; _t=_j.load(open(tp)); thd=_j.dumps(_t.pop('ebenen'),ensure_ascii=False,separators=(',',':')).replace('</','<\\/'); thi=_j.dumps(_t,ensure_ascii=False,separators=(',',':')).replace('</','<\\/')
-blk=f'<script type="application/json" id="weltdaten">{daten}</script>\n<script type="text/plain" id="weltrelief">{rel}</script>\n<script type="text/plain" id="welthoehe">{hoe}</script>\n'+(f'<script type="application/json" id="weltfein">{fein}</script>\n' if fein else '')+(f'<script type="application/json" id="weltdetail">{det}</script>\n' if det else '')+(f'<script type="application/json" id="weltthemen-index">{thi}</script>\n<script type="application/json" id="weltthemen">{thd}</script>\n' if thi else '')+f'<script id="welt-modul">{modul}</script>\n'
-s=re.sub(r'<script type="application/json" id="weltdaten">.*?</script>\n(<script type="text/plain" id="weltrelief">.*?</script>\n)?(<script type="text/plain" id="welthoehe">.*?</script>\n)?(<script type="application/json" id="weltfein">.*?</script>\n)?(<script type="application/json" id="weltdetail">.*?</script>\n)?(<script type="application/json" id="weltthemen-index">.*?</script>\n<script type="application/json" id="weltthemen">.*?</script>\n)?<script id="welt-modul">.*?</script>\n','',s,flags=re.S)
+blk=f'<script type="application/json" id="weltdaten">{daten}</script>\n<script type="text/plain" id="weltrelief">{rel}</script>\n<script type="text/plain" id="welthoehe">{hoe}</script>\n'+zus+(f'<script type="application/json" id="weltfein">{fein}</script>\n' if fein else '')+(f'<script type="application/json" id="weltdetail">{det}</script>\n' if det else '')+(f'<script type="application/json" id="weltthemen-index">{thi}</script>\n<script type="application/json" id="weltthemen">{thd}</script>\n' if thi else '')+f'<script id="welt-modul">{modul}</script>\n'
+s=re.sub(r'<script type="application/json" id="weltdaten">.*?</script>\n(<script type="text/plain" id="weltrelief">.*?</script>\n)?(<script type="text/plain" id="welthoehe">.*?</script>\n)?(<script type="text/plain" id="weltwolken">.*?</script>\n)?(<script type="text/plain" id="weltnacht">.*?</script>\n)?(<script type="application/json" id="weltfein">.*?</script>\n)?(<script type="application/json" id="weltdetail">.*?</script>\n)?(<script type="application/json" id="weltthemen-index">.*?</script>\n<script type="application/json" id="weltthemen">.*?</script>\n)?<script id="welt-modul">.*?</script>\n','',s,flags=re.S)
 i=s.index('<script type="application/json" id="daten">'); s=s[:i]+blk+s[i:]
 if 'window.QW_DATEN=D;' not in s: s=s.replace("const D = JSON.parse(document.getElementById('daten').textContent);","const D = JSON.parse(document.getElementById('daten').textContent); window.QW_DATEN=D;",1)
 if 'data-ziel="welt"' not in s: s=s.replace('<button data-ziel="teil-A">A · Autoren</button>','<button data-ziel="teil-A">A · Autoren</button>\n      <button data-ziel="welt" class="welt-knopf">🌍 Weltkarte</button>',1)

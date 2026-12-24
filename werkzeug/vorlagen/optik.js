@@ -10,6 +10,7 @@ window.QWOptik=(function(){
       const [t,ende,n,at]=m, selbst=/\/\s*$/.test(at); A+=s.slice(p,m.index); p=re.lastIndex;
       if(ende){ const v=st.pop(); if(fest.test(n)) zu--; A+=t; if(v==='g'&&!zu) B+=t; continue; }
       if(n==='text'&&!zu&&!selbst){ const e=s.indexOf('</text>',p); if(e<0) return null; B+=t+s.slice(p,e)+'</text>'; p=re.lastIndex=e+7; continue; }
+      if(!zu&&n==='g'&&/class="mk"/.test(at)){ const e=s.indexOf('</g>',p); if(e<0) return null; B+=s.slice(m.index,e+4); p=re.lastIndex=e+4; continue; }
       A+=t;
       if(!zu&&n==='g') B+=t.replace(/\s(id|filter)="[^"]*"/g,'');
       else if(!zu&&/^(animate|animateTransform|animateMotion|set)$/.test(n)&&st[st.length-1]==='g'){ if(!selbst) return null; B+=t; }
@@ -57,7 +58,7 @@ window.QWOptik=(function(){
     if(!D) bauen(); merker=knopf||null;
     D.querySelector('#lp-t').textContent=(s.getAttribute('aria-label')||'Zeichnung').replace(/^Zeichnung:\s*/,'');
     const k=s.cloneNode(true); k.removeAttribute('style'); k.querySelectorAll('[filter^="url(#st"]').forEach(g=>g.removeAttribute('filter')); k.querySelectorAll('filter[id^="st"]').forEach(f=>f.remove());
-    B.innerHTML=''; B.appendChild(k); B.className='lp-bild illu';
+    B.innerHTML=''; B.appendChild(k); B.className='lp-bild illu'+(fig.classList.contains('illu-dia')?' lp-dia':'');
     const o=fig.querySelector('ol'); L.innerHTML=o?o.innerHTML:''; L.hidden=!o;
     document.documentElement.style.overflow='hidden'; D.showModal(); T.style.opacity=1; setTimeout(()=>{ T.style.opacity=0; },2600);
     const fw=F.clientWidth, fh=F.clientHeight, pass=Math.min(fw/vb.width,fh/vb.height)*.97; W=vb.width*pass; H=vb.height*pass; B.style.width=W+'px'; B.style.height=H+'px';
@@ -70,6 +71,17 @@ window.QWOptik=(function(){
   function paare(P){ const kurz=([k,v])=>String(v).replace(/\{\{[^|]*\||\}\}|\*\*|\]\([^)]*\)|\[/g,'').length<=26&&k.length<=20, o=[]; for(let i=0;i<P.length;i++){ if(kurz(P[i])&&P[i+1]&&kurz(P[i+1])){ o.push('kz li','kz'); i++; } else o.push(''); } return o; }
   /* Fund des Tages: jeden Tag ein anderer Eintrag mit Bild (Teile P, S, G, R, B) */
   function fund(L){ if(!L.length) return null; const t=new Date(), n=Math.floor(Date.UTC(t.getFullYear(),t.getMonth(),t.getDate())/864e5); return L[(n*37+11)%L.length]; }
+  /* Gemeinsame Diagramm-Optik: diese Zeichnungen sind Diagramme oder Schemata – glatt, ohne Buntstift-Korn, eine Farbpalette */
+  const DIAG=new RegExp('^('+['rasten','brauablauf','boden_anteile','bodenleben','ph_band','n_kreislauf','n_huegel','kompost_phasen','fruchtfolge','vit_balken','tabak_zeitplan','tabak_kurve','hanf_(zeitplan|tag|cannabinoide|hormone|spektrum|licht|phytochrom)','storl_(mindmap|weg|kette|gruen|weltbild)','tinktur_polar','aussaat_.*','magnesium_balken','salicin_weg','hefe_temperatur','.*_zeitstrahl','.*_laender','(suizid|demenz|krim)_.*','de_staatsformen','kanzler_balken','bundestag_sitze','gg_aufbau','partei_schritte','gicht_(purinweg|skala|purine|purinliste|stress|naturstoffe)','purin_grundgeruest','ern_(blutzucker|gewichtsverlauf|fettsaeuren)','mn_(vitd|netz)','gudwis_.*','regenauer_.*','merscher_.*','pol_.*','aut_(goethe_leben|wolff_tag|nehls_rad)','chemtrails_sichtweisen','gantefoer_co2fluss','kowallik_.*','drewermann_.*','jebsen_stationen','huether_(kohaerenz|flucht)','huetherp_.*','lausen_.*','ganser_dragon','giganten_.*','guerot_.*','kremer_.*','masterpeace_.*','kontrolle_.*','trump_.*','iran_hebel','sozialismus_.*','krah_.*','wisnewski_.*','schrang_.*','pohlmann.*','leppe_.*','schoening_.*','enquete_.*','corona2_meningokokken','realtalk25_.*','grenzwerte_.*','schmidt_.*','matze_.*','summit_.*','jost_verwicklung','mausfeldp_.*','mkenfm_.*','machteliten_.*','kenfmp_.*','senf_.*','dokusp_.*','naza_.*'].join('|')+')$');
+  const istDiagramm=id=>DIAG.test(id);
+  /* Bedeutungsfarben (Parteien, Ampel, Lichtspektrum, pH) bleiben, wie sie sind */
+  const EIGEN=/^(bundestag|kanzler|partei|gichtskala|gichtpurin|hanfspektrum|hanfphytochrom|phband|nazarechnung)/;
+  const TON=[10,34,52,104,170,210,268,334], FM={};
+  function farbe(c,fig){ if(!/^#[0-9a-f]{3,6}$/i.test(c)||EIGEN.test(fig||'')) return c; if(FM[c]) return FM[c]; let h=c.slice(1); if(h.length===3) h=[...h].map(x=>x+x).join('');
+    let [r,g,b]=[0,2,4].map(i=>parseInt(h.substr(i,2),16)/255); const mx=Math.max(r,g,b), mn=Math.min(r,g,b), d=mx-mn; let l=(mx+mn)/2, s=d?d/(1-Math.abs(2*l-1)):0; if(d<.09||s<.12) return FM[c]=c;
+    let t=mx===r?((g-b)/d+6)%6:mx===g?(b-r)/d+2:(r-g)/d+4; t*=60; const ab=x=>Math.min(Math.abs(x-t),360-Math.abs(x-t)); t=TON.reduce((a,x)=>ab(x)<ab(a)?x:a);
+    s=Math.min(s,l>.75?.45:.5); if(l<.75) l=Math.max(.34,Math.min(.6,l)); const k=(1-Math.abs(2*l-1))*s, x=k*(1-Math.abs((t/60)%2-1)), m=l-k/2, q=[[k,x,0],[x,k,0],[0,k,x],[0,x,k],[x,0,k],[k,0,x]][Math.floor(t/60)%6];
+    return FM[c]='#'+q.map(v=>Math.round((v+m)*255).toString(16).padStart(2,'0')).join(''); }
   const knopf=()=>`<button type="button" class="illu-gross">${LUPE}Vergrößern</button>`;
-  return {trennen,ruhig,fuellen,leisten,paare,fund,knopf,oeffnen};
+  return {trennen,ruhig,fuellen,leisten,paare,fund,knopf,oeffnen,istDiagramm,farbe};
 })();

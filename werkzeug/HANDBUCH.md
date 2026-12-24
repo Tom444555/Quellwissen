@@ -289,6 +289,14 @@ Alles steht an **einer** Stelle: `quelle/gruenwissen.html`, Skript `<script id="
 - **Durchsicht:** `NODE_PATH=$(npm root -g) node werkzeug/durchsicht.js 390 light && python3 werkzeug/durchsicht_auswerten.py 390 light` prüft in rund 40 Sekunden alle 181 Seiten mit 1.080 Reitern (auch `390 dark`, `360 light`, `1280 light`). Vor jedem Veröffentlichen einmal laufen lassen.
 - **Text:** Verweise dürfen geschweifte Klammern enthalten (`{{a:ungeskriptet|{ungeskriptet} (A-08)}}`); Fußzeile zeigt das Datum des neuesten Eintrags in `neu`.
 
+## Naturnaher Zeichenstil und Diagramm-Optik (seit 24.12.2026 mittags)
+- **Stand:** im Zweig `optik-dezember` und in der Vorschau; live erst nach Toms „Veröffentliche“.
+- **Zeichenstil:** `werkzeug/vorlagen/natur.js` (Block `NATUR-ANFANG/ENDE` im Modul `IL`), Einbau `python3 werkzeug/vorlagen/natur_einbauen.py` nach `optik_einbauen.py`. Licht immer von links oben. Die alten Helfer (`blatt`, `stiel`, `korb`, `stern`, `erde`, `pfahl`, `aehre` …) heißen gleich, zeichnen aber Nerven, Wölbung, Schatten, Krume und Steine.
+- **Neue Bausteine:** `pilzhut(x,y,w,h,farbe,{lam,flocken,glanz})`, `pilzstiel(x,oben,unten,w,{ring,knolle})`, `rinde(p0,p1,p2,p3,w,farbe,{warzen})`, `zapfen(x,y,w,h,farbe)`, `glocke(x,y,l,w,winkel,farbe,{roehre,kelch,staub})`, `krone(x,y,rx,ry,farbe,flach)`. Zufall in Bausteinen über `hz(a,b,k)`, nicht über `rnd()`. Kleine Punkte mit `data-s="1"` bekommen keinen Verlauf (spart Umfang).
+- **Ausgearbeitete Motive:** `natur_motive.py` tauscht Teile einzelner Zeichnungen (wiederholbar).
+- **Diagramme:** Namen in `DIAG` (`optik.js`) sind Diagramme oder Schemata: Karte wie `ku-fig`, normale Schrift, kein Korn, Farben über `QWOptik.farbe()` (acht Farbtöne). Neue gezeichnete Diagramme dort eintragen. Bedeutungsfarben (Parteien, Ampel, Spektrum, pH) stehen in `EIGEN` und bleiben unverändert.
+- **Weltkarte:** `welt_daten/relief.webp` (8192×4096), `wolken.jpg`, `nacht.jpg`, gebaut mit `welt_daten/prep/welt_bilder_prep.py` aus gemeinfreien Bildern (NASA Blue Marble und Nachtlichter, Natural Earth/Tom Patterson, NOAA ETOPO1). Handys nutzen 4096 Bildpunkte Breite.
+
 ## Übergabe 11.11.2026 (Abend)
 - Stand: Commit „Erde in neuer Qualität …“ auf main; Artefakt Version 70. A-08 `ungeskriptet` enthält Gudwis, Merscher, Regenauer. Zeichnungen und Verläufe überall nachgeholt, neue Optik, QW_KONFIG, Seiten `#neu` und `#skills`, Weltkarte mit WebGL.
 - Wartet auf Transkripte von Tom (a-Shell, `python3 transkript.py <ID>`): KPeTQYdof7Q, T4GHSolVGyE, KlDkL8W2kPk. Ob sie zu {ungeskriptet} gehören, erst am Transkript-Kopf prüfen; sonst eigener Autor oder neuer Sammeleintrag.
