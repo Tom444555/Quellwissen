@@ -2136,7 +2136,7 @@ function kurseHolen(R, erzwingen) {
   if (typeof navigator !== 'undefined' && navigator.onLine === false) { if (erzwingen) kursStatus(R, 'Keine Internetverbindung – es bleiben die bisherigen Kurse.'); return; }
   KURS_LAEUFT = true;
   var ctrl = typeof AbortController === 'function' ? new AbortController() : null, to = setTimeout(function () { if (ctrl) ctrl.abort(); }, 8000);
-  fetch('https://api.frankfurter.app/latest?from=EUR', ctrl ? { signal: ctrl.signal } : {}).then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }).then(function (j) {
+  fetch('https://api.frankfurter.dev/v1/latest?base=EUR', ctrl ? { signal: ctrl.signal } : {}).then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }).then(function (j) {
     if (!j || !j.rates || !j.rates.USD) throw new Error('unerwartete Antwort');
     ST.kurse = { datum: j.date, rates: j.rates, geholt: Date.now() }; sichern(true);
     if (R.isConnected) { kurseAuffrischen(R); }
