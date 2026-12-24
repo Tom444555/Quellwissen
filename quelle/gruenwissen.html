@@ -1969,6 +1969,7 @@ details[open]>summary>.ue-pf{transform:rotate(225deg);margin-bottom:-4px}
 .eintrag.hat-bild .e-text{padding:14px 16px 16px;display:grid;gap:8px;align-content:start;min-width:0}
 .e-bild{display:block;height:148px;background:var(--tafel);border-bottom:1px solid color-mix(in srgb,var(--line) 70%,transparent);overflow:hidden}
 .e-bild svg{display:block;width:100%;height:100%;padding:10px 14px}
+.stack.raster>.eintrag{align-content:start}
 .eintrag h3 a{color:inherit;text-decoration:none}
 @media (min-width:760px){.stack.raster{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:stretch}.stack.raster>.eintrag.ziel,.stack.raster>.eintrag:has(>figure){grid-column:1/-1}}
 @media (hover:hover){.eintrag.hat-bild .e-bild svg{transition:transform .35s ease}.eintrag.hat-bild:hover .e-bild svg{transform:scale(1.03)}}
@@ -2099,6 +2100,7 @@ window.QW_KONFIG={
  /* WAS IST NEU (Seite #neu, Karte auf der Startseite). Neuester Eintrag OBEN einfügen:
     {d:'JJJJ-MM-TT', t:'Titel', k:'Kurztext (ein Satz)', h:'#sprungziel' (darf fehlen), art:'Autor'|'Kapitel'|'Optik'|… (kleines Etikett)} */
  neu:[
+  {d:'2026-12-24', t:'Zeichnungen vergrößern, Karten mit Bild', k:'Jede Zeichnung lässt sich antippen und mit zwei Fingern zoomen, die Beschriftung ist schärfer. Themenlisten zeigen Bilder, die Startseite einen „Fund des Tages“, und auf den Seiten kommt der Inhalt früher.', h:'#start', art:'Optik'},
   {d:'2026-12-23', t:'Gurken-Kartoffel-Salat mit Ofenkartoffeln', k:'Neues Rezept R-28 nach Toms Notiz: Kartoffelwürfel aus dem Backofen mit Gurke, roten Zwiebeln, Dill und einer leichten Soße aus saurer Sahne und Zitrone – mit Bildleiste, Varianten und Küchenchemie.', h:'#r-ofengurkensalat', art:'Inhalt'},
   {d:'2026-12-20', t:'Burger Buns und Burgersoße', k:'Neues Rezept R-27 nach Bildschirmfotos: weiche Hamburgerbrötchen mit Sesam (8 Stück) und eine würzige Burgersoße – mit Bildleisten, Tipps und Küchenchemie.', h:'#r-burgerbuns', art:'Inhalt'},
   {d:'2026-12-20', t:'Grünkernbratlinge', k:'Neues Rezept R-26 nach Toms Notiz (Grünkernschrot, Brühe, Ei, Quark), ergänzt um Gewürze, Bratzeiten, Varianten und die Küchenchemie dahinter.', h:'#r-gruenkernbratlinge', art:'Inhalt'},
@@ -15795,7 +15797,8 @@ const klar = t => inline(t).replace(/<\/?a\b[^>]*>/g,'');
 function zielLink(ref){ // "p01#rezepte-salz"
   const [pid, rest] = ref.split('#');
   const pf = D.pflanzen.find(p=>p.id===pid);
-  let label = pf ? pf.name : pid;
+  const tm = !pf && /^([a-z])-(.+)$/.exec(pid), te = tm && teilArr(tm[1].toUpperCase()).find(x=>x.id===tm[2]);
+  let label = pf ? pf.name : te ? (te.name||te.titel) : pid;
   if(rest && pf){
     const [rid, ...e] = rest.split('-'); const eid = e.join('-');
     const r = pf.reiter.find(x=>x.id===rid);
@@ -16547,7 +16550,7 @@ function teilSeite(teil, ziel){
   const kachel = e => teil==='A'
     ? `<a class="teilkarte" href="#a-${e.id}"><div class="eyebrow">${esc(e.nr)}</div><h3>${esc(e.name)}</h3><div class="botan">${esc(e.botan)}</div><p>${klar(e.kurz)}</p></a>`
     : `<a class="teilkarte" href="#${e.id}">${e.illu?`<div class="mini">${IL.mini(e.illu,e.name)}</div>`:''}<div class="eyebrow">${esc(e.nr)}</div><h3>${esc(e.name)}</h3><div class="botan">${esc(e.botan)}</div><p>${klar(e.kurz)}</p></a>`;
-  const eintrag = e => { const mb=e.reiter&&e.illu&&IL.has(e.illu); return `<article class="eintrag${ziel===e.id?' ziel':''}${mb?' hat-bild':''}" id="${pre}${e.id}">${mb?`<a class="e-bild" href="#${pre}${e.id}" tabindex="-1" aria-hidden="true" data-bild="${esc(e.illu)}"></a><div class="e-text">`:''}<h3>${mb?`<a href="#${pre}${e.id}">${esc(e.titel)}</a>`:esc(e.titel)}</h3>${teil==='B'&&!e.reiter&&e.illu&&ziel===e.id?IL.figur(e.illu,e.titel):''}<p>${inline(e.text)}</p>${teil==='B'&&!e.reiter&&e.illu&&ziel!==e.id&&IL.has(e.illu)?`<details class="b-tafel" data-illu="${esc(e.illu)}" data-titel="${esc(e.titel)}"><summary class="knopf">Stoff-Tafel zeigen</summary></details>`:''}${e.stichworte?`<div class="liste-links">${e.stichworte.slice(0,mb?5:99).map(s=>`<span class="chip">${esc(s)}</span>`).join('')}</div>`:''}${e.pflanzen&&e.pflanzen.length?`<div class="liste-links"><span class="eyebrow" style="align-self:center">Vorkommen</span>${e.pflanzen.map(zielLink).join('')}</div>`:''}${teil!=='B'&&!e.reiter&&e.illu&&IL.has(e.illu)?IL.figur(e.illu,e.titel):''}${e.reiter?`<p class="eintrag-auf"><a href="#${pre}${e.id}-${e.reiter[0].id}"><strong>Ganzes Kapitel öffnen →</strong></a> <span class="klein">${e.reiter.length} Reiter: ${e.reiter.map(r=>esc(r.titel)).join(', ')}</span></p>`:''}${mb?'</div>':''}</article>`; };
+  const eintrag = e => { const mb=e.reiter&&e.illu&&IL.has(e.illu); return `<article class="eintrag${ziel===e.id?' ziel':''}${mb?' hat-bild':''}" id="${pre}${e.id}">${mb?`<a class="e-bild" href="#${pre}${e.id}" tabindex="-1" aria-hidden="true" data-bild="${esc(e.illu)}"></a><div class="e-text">`:''}<h3>${mb?`<a href="#${pre}${e.id}">${esc(e.titel)}</a>`:esc(e.titel)}</h3>${teil==='B'&&!e.reiter&&e.illu&&ziel===e.id?IL.figur(e.illu,e.titel):''}<p>${inline(e.text)}</p>${teil==='B'&&!e.reiter&&e.illu&&ziel!==e.id&&IL.has(e.illu)?`<details class="b-tafel" data-illu="${esc(e.illu)}" data-titel="${esc(e.titel)}"><summary class="knopf">Stoff-Tafel zeigen</summary></details>`:''}${e.stichworte?`<div class="liste-links">${e.stichworte.slice(0,mb?5:99).map(s=>`<span class="chip">${esc(s)}</span>`).join('')}</div>`:''}${e.pflanzen&&e.pflanzen.length?`<div class="liste-links"><span class="eyebrow" style="align-self:center">${teil==='R'?'Siehe auch':'Vorkommen'}</span>${e.pflanzen.map(zielLink).join('')}</div>`:''}${teil!=='B'&&!e.reiter&&e.illu&&IL.has(e.illu)?IL.figur(e.illu,e.titel):''}${e.reiter?`<p class="eintrag-auf"><a href="#${pre}${e.id}-${e.reiter[0].id}"><strong>Ganzes Kapitel öffnen →</strong></a> <span class="klein">${e.reiter.length} Reiter: ${e.reiter.map(r=>esc(r.titel)).join(', ')}</span></p>`:''}${mb?'</div>':''}</article>`; };
   const karten = teil==='A'||teil==='P';
   const gt = (g,n) => `<h2 class="gruppen-titel" id="gr-${teil}-${n}">${esc(g.t)} <span>${g.items.length}</span></h2>`;
   let liste;
