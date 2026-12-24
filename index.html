@@ -13,7 +13,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Quellwissen">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="qw-stand" content="202612240939">
+<meta name="qw-stand" content="202612240957">
 <script>
 if("serviceWorker" in navigator){addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){});});}
 addEventListener("load",function(){try{var s=document.querySelector("meta[name=qw-stand]").content,a=localStorage.getItem("qw-stand");if(a&&a!==s){var d=document.createElement("div");d.id="qw-neu";d.textContent="Neue Version geladen";document.body.appendChild(d);setTimeout(function(){d.remove();},4000);}localStorage.setItem("qw-stand",s);}catch(e){}});
@@ -15679,7 +15679,8 @@ const klar = t => inline(t).replace(/<\/?a\b[^>]*>/g,'');
 function zielLink(ref){ // "p01#rezepte-salz"
   const [pid, rest] = ref.split('#');
   const pf = D.pflanzen.find(p=>p.id===pid);
-  let label = pf ? pf.name : pid;
+  const tm = !pf && /^([a-z])-(.+)$/.exec(pid), te = tm && teilArr(tm[1].toUpperCase()).find(x=>x.id===tm[2]);
+  let label = pf ? pf.name : te ? (te.name||te.titel) : pid;
   if(rest && pf){
     const [rid, ...e] = rest.split('-'); const eid = e.join('-');
     const r = pf.reiter.find(x=>x.id===rid);
@@ -16431,7 +16432,7 @@ function teilSeite(teil, ziel){
   const kachel = e => teil==='A'
     ? `<a class="teilkarte" href="#a-${e.id}"><div class="eyebrow">${esc(e.nr)}</div><h3>${esc(e.name)}</h3><div class="botan">${esc(e.botan)}</div><p>${klar(e.kurz)}</p></a>`
     : `<a class="teilkarte" href="#${e.id}">${e.illu?`<div class="mini">${IL.mini(e.illu,e.name)}</div>`:''}<div class="eyebrow">${esc(e.nr)}</div><h3>${esc(e.name)}</h3><div class="botan">${esc(e.botan)}</div><p>${klar(e.kurz)}</p></a>`;
-  const eintrag = e => `<article class="eintrag${ziel===e.id?' ziel':''}" id="${pre}${e.id}"><h3>${esc(e.titel)}</h3>${teil==='B'&&!e.reiter&&e.illu&&ziel===e.id?IL.figur(e.illu,e.titel):''}<p>${inline(e.text)}</p>${teil==='B'&&!e.reiter&&e.illu&&ziel!==e.id&&IL.has(e.illu)?`<details class="b-tafel" data-illu="${esc(e.illu)}" data-titel="${esc(e.titel)}"><summary class="knopf">Stoff-Tafel zeigen</summary></details>`:''}${e.stichworte?`<div class="liste-links">${e.stichworte.map(s=>`<span class="chip">${esc(s)}</span>`).join('')}</div>`:''}${e.pflanzen&&e.pflanzen.length?`<div class="liste-links"><span class="eyebrow" style="align-self:center">Vorkommen</span>${e.pflanzen.map(zielLink).join('')}</div>`:''}${teil!=='B'&&!e.reiter&&e.illu&&IL.has(e.illu)?IL.figur(e.illu,e.titel):''}${e.reiter?`<p class="eintrag-auf"><a href="#${pre}${e.id}-${e.reiter[0].id}"><strong>Ganzes Kapitel öffnen →</strong></a> <span class="klein">${e.reiter.length} Reiter: ${e.reiter.map(r=>esc(r.titel)).join(', ')}</span></p>`:''}</article>`;
+  const eintrag = e => `<article class="eintrag${ziel===e.id?' ziel':''}" id="${pre}${e.id}"><h3>${esc(e.titel)}</h3>${teil==='B'&&!e.reiter&&e.illu&&ziel===e.id?IL.figur(e.illu,e.titel):''}<p>${inline(e.text)}</p>${teil==='B'&&!e.reiter&&e.illu&&ziel!==e.id&&IL.has(e.illu)?`<details class="b-tafel" data-illu="${esc(e.illu)}" data-titel="${esc(e.titel)}"><summary class="knopf">Stoff-Tafel zeigen</summary></details>`:''}${e.stichworte?`<div class="liste-links">${e.stichworte.map(s=>`<span class="chip">${esc(s)}</span>`).join('')}</div>`:''}${e.pflanzen&&e.pflanzen.length?`<div class="liste-links"><span class="eyebrow" style="align-self:center">${teil==='R'?'Siehe auch':'Vorkommen'}</span>${e.pflanzen.map(zielLink).join('')}</div>`:''}${teil!=='B'&&!e.reiter&&e.illu&&IL.has(e.illu)?IL.figur(e.illu,e.titel):''}${e.reiter?`<p class="eintrag-auf"><a href="#${pre}${e.id}-${e.reiter[0].id}"><strong>Ganzes Kapitel öffnen →</strong></a> <span class="klein">${e.reiter.length} Reiter: ${e.reiter.map(r=>esc(r.titel)).join(', ')}</span></p>`:''}</article>`;
   const karten = teil==='A'||teil==='P';
   const gt = (g,n) => `<h2 class="gruppen-titel" id="gr-${teil}-${n}">${esc(g.t)} <span>${g.items.length}</span></h2>`;
   let liste;
