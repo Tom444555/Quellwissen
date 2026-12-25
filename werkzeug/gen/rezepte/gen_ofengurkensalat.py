@@ -35,7 +35,27 @@ rezept = R("rezept", "Rezept",
         ["4", "Fürs Dressing saure Sahne, Mayo (oder leichte Salatcreme), Zitronensaft und Kräuter mit Salz und Pfeffer vermengen.", "", "Mit Salz sparsam sein: Kartoffeln und Mayo sind schon gesalzen."],
         ["5", "Die Gurke entkernen und in kleine Würfel schneiden, die Zwiebel fein hacken, den Knoblauch pressen.", "", "Längs halbieren, dann lassen sich die Kerne mit einem Löffel herausschaben."],
         ["6", "Alles mit dem Dressing vermischen.", "", "Die Kartoffeln erst kurz vor dem Essen dazugeben, wenn sie nicht mehr dampfen – oder neben die Gurkencreme legen. So bleiben sie knusprig."]), stapel=True),
-    hin("**Herkunft:** Zutaten, Mengen und Zubereitung stammen von zwei Bildschirmfotos (24. und 25.12.2026). Die Spalte „Hinweis“ ist [Ergänzung]. Noch nicht nachgekocht."))
+    hin("**Herkunft:** Zutaten, Mengen und Zubereitung stammen von zwei Bildschirmfotos (24. und 25.12.2026). Die Spalte „Hinweis“ ist [Ergänzung]. Am 25.12.2026 hat Tom das Rezept nachgekocht: Zeichnungen und seine Würzung stehen im Reiter „Nachgekocht“."))
+
+F = lambda n, t, x: {"id": "ofengurkensalat_s%d" % n, "titel": t, "text": x}
+koch = R("nachgekocht", "Nachgekocht",
+    txt("Am 25.12.2026 hat Tom das Rezept gekocht und die Kartoffeln kräftiger gewürzt als die Vorlage. Die Zeichnungen sind nach seinen Fotos entstanden. Zum Vergrößern antippen."),
+    {"typ": "bildschritte", "eintraege": [
+        F(1, "Kartoffeln und Gurke würfeln", "Kartoffeln und Gurke sind geschält und klein gewürfelt."),
+        F(2, "Gurke entkernen", "So viel weiches, wässriges Inneres kommt heraus. Es bleibt draußen, damit das Dressing nicht dünn wird."),
+        F(3, "Öl über die Kartoffeln geben", "Die Würfel liegen in einer Dose mit Deckel."),
+        F(4, "Gewürze bereitstellen", "Paprika edelsüß, Curry, granulierter Knoblauch und Kräutersalz. Die Mengen sind nicht notiert ❓."),
+        F(5, "Kartoffeln würzen", "Alles mischen, bis jeder Würfel rundum gefärbt ist. [Ergänzung] In der geschlossenen Dose geht das gut durch Schütteln."),
+        F(6, "Backen", "Auf Backpapier im Ofen. Zeit und Temperatur laut Rezept: 220 °C Ober-/Unterhitze, 35–40 Min."),
+        F(7, "Frische Kräuter", "Je ein Bund Dill und glatte Petersilie statt TK-Kräutern. Wie viel davon hineinkam, ist nicht notiert ❓."),
+        F(8, "Kräuter hacken", "Dill fein, Petersilie etwas gröber."),
+        F(9, "Kräuter ins Dressing geben", "Deutlich mehr Kräuter als in der Vorlage – das Dressing wird davon grün."),
+        F(10, "Alles mischen", "Fertig: Kartoffeln, Gurke und rote Zwiebel im Kräuterdressing.")]},
+    dict(tab(["Was", "Vorlage", "Toms Version"],
+        ["Kartoffeln würzen", "nur Salz", "Kräutersalz, Paprika edelsüß, Curry, granulierter Knoblauch"],
+        ["Schale", "keine Angabe", "Kartoffeln und Gurke geschält"],
+        ["Kräuter", "4–5 Zweige Dill, je 1 EL TK-Petersilie und Schnittlauch", "viel frischer Dill und glatte Petersilie"]), stapel=True),
+    hin("**[Ergänzung] Richtwert zum Nachwürzen** für 600 g Kartoffeln, nicht von Tom: 1 TL Paprika edelsüß, ½ TL Curry, ½ TL granulierter Knoblauch, ½–1 TL Kräutersalz. Das Dressing dann vorsichtig salzen. Paprika wird bei großer Hitze schnell dunkel und bitter, deshalb ab etwa 30 Min. nachsehen."))
 
 tipps = R("tipps", "Tipps & Varianten",
     abs_("Abwandeln [Ergänzung]", [
@@ -43,7 +63,7 @@ tipps = R("tipps", "Tipps & Varianten",
         "**Schärfer:** 1 TL scharfer Senf, etwas Chili oder Meerrettich in die Soße.",
         "**Mit sauren Gurken:** 3–4 Stück aus dem Glas klein würfeln und untermischen, dann weniger Zitronensaft nehmen.",
         "**Milder:** Gehackte Zwiebel 10 Minuten in Zitronensaft und einer Prise Salz ziehen lassen.",
-        "**Würziger vom Blech:** Paprikapulver zum Öl geben oder die Knoblauchzehe in der Schale mitbacken und zerdrückt in die Soße rühren – das schmeckt milder als roh.",
+        "**Würziger vom Blech:** Kartoffeln wie im Reiter „Nachgekocht“ würzen oder die Knoblauchzehe in der Schale mitbacken und zerdrückt in die Soße rühren – das schmeckt milder als roh.",
         "**Weniger wässrig:** Gurkenwürfel mit ½ TL Salz 10 Minuten ziehen lassen und leicht ausdrücken, dann das Dressing weniger salzen.",
         "**Sattmacher:** hart gekochte Eier, Feta oder Räucherlachs dazu.",
         "**Weitere Kräuter:** Kresse oder etwas Minze."]),
@@ -79,6 +99,7 @@ quellen = R("quellen", "Quellen",
     q(["Bildschirmfoto von Tom, 24.12.2026: Zutatenliste mit Mengen", ""],
       ["Bildschirmfoto von Tom, 25.12.2026: Zubereitung (Herkunft des Rezepts nicht sichtbar ❓)", ""],
       ["Toms Notiz vom 23.12.2026: erste Zutatenliste, Kartoffeln gewürfelt aus dem Backofen", ""],
+      ["Neun Fotos von Tom, 25.12.2026 (Vorlage für die Zeichnungen im Reiter „Nachgekocht“)", ""],
       ["Madame Cuisine: Backkartoffel-Salat mit Gurke und Feta (Würfelgröße, Backzeit)", MC],
       ["lecker.de: Kartoffelsalat aus dem Ofen (Temperatur, Backzeit, saure Sahne)", LE],
       ["REWE: Knusper-Kartoffelsalat (Gurke, rote Zwiebel, Dill, Petersilie, Zitrone)", RE],
@@ -93,7 +114,7 @@ quellen = R("quellen", "Quellen",
 e = {"id": "ofengurkensalat", "nr": "R-28", "titel": "Gurken-Kartoffel-Salat mit Ofenkartoffeln",
     "illu": "ofengurkensalat_bild", "fotos": [],
     "text": "Geröstete Kartoffelwürfel aus dem Backofen mit frischer Gurke, roter Zwiebel und Dill in einer Knoblauch-Zitronen-Creme aus saurer Sahne und Mayo oder leichter Salatcreme.",
-    "stichworte": ["Kartoffelsalat", "Gurkensalat", "Gurken-Kartoffel-Salat", "Ofenkartoffeln", "Kartoffelwürfel", "Backofen", "Salatcreme", "Mayonnaise", "Knoblauch", "rote Zwiebel", "Dill", "Petersilie", "Schnittlauch", "Zitrone", "saure Sahne", "Beilage", "Grillen", "vegetarisch"],
+    "stichworte": ["Kartoffelsalat", "Gurkensalat", "Gurken-Kartoffel-Salat", "Ofenkartoffeln", "Kartoffelwürfel", "Backofen", "Paprika", "Curry", "Kräutersalz", "Salatcreme", "Mayonnaise", "Knoblauch", "rote Zwiebel", "Dill", "Petersilie", "Schnittlauch", "Zitrone", "saure Sahne", "Beilage", "Grillen", "vegetarisch"],
     "pflanzen": [],
     "kurz": "Ofen auf 220 °C Ober-/Unterhitze vorheizen. 600 g Kartoffeln klein würfeln, salzen, mit 1 EL Öl vermengen und 35–40 Min. knusprig backen. 200 g saure Sahne, 100 g Mayo oder leichte Salatcreme, 30 ml Zitronensaft, Dill und weitere Kräuter, Salz und Pfeffer verrühren. 1 Salatgurke entkernen und klein würfeln, ½ rote Zwiebel fein hacken, 1 Knoblauchzehe pressen und alles mit dem Dressing vermischen.",
     "steckbrief": [
@@ -102,7 +123,8 @@ e = {"id": "ofengurkensalat", "nr": "R-28", "titel": "Gurken-Kartoffel-Salat mit
         ["Art", "Salat, lauwarm oder kalt; vegetarisch (Etikett von Mayo oder Salatcreme prüfen)"],
         ["Ofen", "220 °C Ober-/Unterhitze, 35–40 Min."],
         ["Geräte", "Backblech, Backpapier, große Schüssel, Knoblauchpresse"],
+        ["Nachgekocht", "25.12.2026 von Tom"],
         ["Quelle", "Zwei Bildschirmfotos von Tom, Hinweise ergänzt"]],
-    "reiter": [rezept, tipps, chemie, quellen]}
+    "reiter": [rezept, koch, tipps, chemie, quellen]}
 json.dump(e, open('/home/claude/scratch/gks/ofengurkensalat.json', 'w'), ensure_ascii=False)
 print('ok')
