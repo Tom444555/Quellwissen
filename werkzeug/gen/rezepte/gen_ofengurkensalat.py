@@ -39,23 +39,23 @@ rezept = R("rezept", "Rezept",
 
 F = lambda n, t, x: {"id": "ofengurkensalat_s%d" % n, "titel": t, "text": x}
 koch = R("nachgekocht", "Nachgekocht",
-    txt("Am 25.12.2026 hat Tom das Rezept gekocht und die Kartoffeln kräftiger gewürzt als die Vorlage. Die Zeichnungen sind nach seinen Fotos entstanden. Zum Vergrößern antippen."),
+    txt("Am 25.12.2026 hat Tom das Rezept gekocht und die Kartoffeln kräftiger gewürzt als die Vorlage. Sein Urteil: „hat sehr gut geschmeckt“. Die Zeichnungen sind nach seinen Fotos entstanden. Zum Vergrößern antippen."),
     {"typ": "bildschritte", "eintraege": [
         F(1, "Kartoffeln und Gurke würfeln", "Kartoffeln und Gurke sind geschält und klein gewürfelt."),
         F(2, "Gurke entkernen", "So viel weiches, wässriges Inneres kommt heraus. Es bleibt draußen, damit das Dressing nicht dünn wird."),
         F(3, "Öl über die Kartoffeln geben", "Die Würfel liegen in einer Dose mit Deckel."),
-        F(4, "Gewürze bereitstellen", "Paprika edelsüß, Curry, granulierter Knoblauch und Kräutersalz. Die Mengen sind nicht notiert ❓."),
+        F(4, "Gewürze bereitstellen", "Paprika edelsüß, Curry, granulierter Knoblauch und Kräutersalz. Die Mengen stehen unten."),
         F(5, "Kartoffeln würzen", "Alles mischen, bis jeder Würfel rundum gefärbt ist. [Ergänzung] In der geschlossenen Dose geht das gut durch Schütteln."),
-        F(6, "Backen", "Auf Backpapier im Ofen. Zeit und Temperatur laut Rezept: 220 °C Ober-/Unterhitze, 35–40 Min."),
+        F(6, "Backen", "Auf Backpapier im Ofen. 220 °C Ober-/Unterhitze, 35–40 Min., wie in der Vorlage."),
         F(7, "Frische Kräuter", "Je ein Bund Dill und glatte Petersilie statt TK-Kräutern. Wie viel davon hineinkam, ist nicht notiert ❓."),
         F(8, "Kräuter hacken", "Dill fein, Petersilie etwas gröber."),
         F(9, "Kräuter ins Dressing geben", "Deutlich mehr Kräuter als in der Vorlage – das Dressing wird davon grün."),
         F(10, "Alles mischen", "Fertig: Kartoffeln, Gurke und rote Zwiebel im Kräuterdressing.")]},
     dict(tab(["Was", "Vorlage", "Toms Version"],
-        ["Kartoffeln würzen", "nur Salz", "Kräutersalz, Paprika edelsüß, Curry, granulierter Knoblauch"],
+        ["Kartoffeln würzen", "nur Salz", "1 TL Paprika edelsüß, ½ TL Curry, ½ TL granulierter Knoblauch, ½–1 TL Kräutersalz"],
         ["Schale", "keine Angabe", "Kartoffeln und Gurke geschält"],
         ["Kräuter", "4–5 Zweige Dill, je 1 EL TK-Petersilie und Schnittlauch", "viel frischer Dill und glatte Petersilie"]), stapel=True),
-    hin("**[Ergänzung] Richtwert zum Nachwürzen** für 600 g Kartoffeln, nicht von Tom: 1 TL Paprika edelsüß, ½ TL Curry, ½ TL granulierter Knoblauch, ½–1 TL Kräutersalz. Das Dressing dann vorsichtig salzen. Paprika wird bei großer Hitze schnell dunkel und bitter, deshalb ab etwa 30 Min. nachsehen."))
+    hin("**Gewürze für 600 g Kartoffeln, mit dem Teelöffel gemessen:** 1 TL Paprika edelsüß, ½ TL Curry, ½ TL granulierter Knoblauch, ½–1 TL Kräutersalz. Von Tom bestätigt. [Ergänzung] Das Dressing dann vorsichtig salzen. Paprika wird bei großer Hitze schnell dunkel und bitter, deshalb ab etwa 30 Min. nachsehen."))
 
 tipps = R("tipps", "Tipps & Varianten",
     abs_("Abwandeln [Ergänzung]", [
@@ -123,7 +123,7 @@ e = {"id": "ofengurkensalat", "nr": "R-28", "titel": "Gurken-Kartoffel-Salat mit
         ["Art", "Salat, lauwarm oder kalt; vegetarisch (Etikett von Mayo oder Salatcreme prüfen)"],
         ["Ofen", "220 °C Ober-/Unterhitze, 35–40 Min."],
         ["Geräte", "Backblech, Backpapier, große Schüssel, Knoblauchpresse"],
-        ["Nachgekocht", "25.12.2026 von Tom"],
+        ["Nachgekocht", "25.12.2026 von Tom: sehr gut"],
         ["Quelle", "Zwei Bildschirmfotos von Tom, Hinweise ergänzt"]],
     "reiter": [rezept, koch, tipps, chemie, quellen]}
 json.dump(e, open('/home/claude/scratch/gks/ofengurkensalat.json', 'w'), ensure_ascii=False)
